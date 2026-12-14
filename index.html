@@ -3,77 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080f25">
+<meta name="theme-color" content="#fff8f1">
 <title>FirstWish — 把心意，做成一份礼物</title>
 <meta name="description" content="用 FirstWish 制作专属互动贺卡与个性化礼物包装纸，让每一份心意都值得被记住。">
 <link rel="stylesheet" href="/lib/ui.css">
 <style>
-:root{--night:#080f25;--night2:#101c3a;--ink:#f7f5f2;--muted:#b7b9c8;--lav:#aaa5c1;--rose:#efb2b4;--line:rgba(255,255,255,.16);--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Times New Roman","Noto Serif SC",serif}
+:root{--cream:#fff8f1;--paper:#fffdf9;--peach:#f7d8c8;--pink:#edb8b7;--rose:#c97e82;--lilac:#d9d2ef;--lav:#9b8fc2;--mint:#d7e8dc;--ink:#453b42;--muted:#897b7b;--line:#eee2d9;--serif:Georgia,"Noto Serif SC","Songti SC",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.page{position:relative;overflow:hidden;min-height:100vh;background:radial-gradient(ellipse at 12% 9%,rgba(34,76,145,.42),transparent 35%),radial-gradient(ellipse at 88% 28%,rgba(105,84,138,.22),transparent 32%),linear-gradient(135deg,#070d20 0%,#101a36 48%,#080e22 100%)}
-.page:before,.page:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(55px);opacity:.42}
-.page:before{width:360px;height:360px;left:-180px;top:18%;background:#174e91}
-.page:after{width:420px;height:420px;right:-240px;top:46%;background:#51436e}
-.shell{position:relative;z-index:1;max-width:1380px;margin:auto;padding:30px 34px 70px}
-.stage{position:relative;min-height:min(690px,78vw);height:min(690px,78vh);min-height:570px;border:9px solid rgba(255,255,255,.94);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#c9c3d4 0%,#aaa6bd 53%,#8f8da9 100%);box-shadow:0 28px 100px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.45)}
-.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 35%,rgba(28,35,68,.1));pointer-events:none}
-.nav{position:absolute;z-index:5;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px;background:#090a0e;border:1px solid rgba(255,255,255,.15);border-radius:17px;box-shadow:0 9px 28px rgba(20,19,31,.2)}
-.brand{display:flex;align-items:center;justify-content:center;width:43px;height:39px;margin-right:7px;text-decoration:none;color:#f2d7a5;font:italic 22px var(--serif)}
-.nav a:not(.brand){padding:12px 17px;text-decoration:none;color:#b7b5bd;font-size:11px;transition:color .2s,background .2s;border-radius:11px}
-.nav a:not(.brand):hover{color:#fff;background:rgba(255,255,255,.1)}
-.nav .nav-cta{background:#fff!important;color:#15151a!important;font-weight:650}
-.art{position:absolute;inset:90px 7% 76px;display:grid;place-items:center}
-.tube-art{width:min(100%,980px);height:100%;overflow:visible;filter:drop-shadow(0 22px 22px rgba(24,30,59,.25));animation:drift 8s ease-in-out infinite}
-.tube-shadow{fill:none;stroke:#171d39;stroke-width:66;stroke-linecap:round;stroke-linejoin:round;opacity:.32;filter:blur(8px)}
-.tube{fill:none;stroke:url(#tubeGradient);stroke-width:54;stroke-linecap:round;stroke-linejoin:round}
-.tube-highlight{fill:none;stroke:url(#shineGradient);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
-.tube-edge{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
-.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff 0%,#e5d9e7 13%,#9b9bbd 44%,#353f6c 72%,#151e3d 100%);box-shadow:inset -7px -9px 15px rgba(5,12,34,.45),0 12px 22px rgba(20,25,54,.2)}
-.orb.one{width:22px;height:22px;right:7%;top:22%;background:radial-gradient(circle at 30% 25%,#fff1ee,#e9a9b4 28%,#783d69 76%)}
-.orb.two{width:13px;height:13px;left:7%;bottom:16%}
-.orb.three{width:8px;height:8px;right:23%;bottom:10%;background:#f1e4d0}
-.stage-label{position:absolute;z-index:3;top:51%;transform:translateY(-50%);color:#fff;font-size:12px;font-weight:550;letter-spacing:.09em;text-shadow:0 1px 12px rgba(31,35,66,.25)}
-.stage-label.left{left:1.2%}.stage-label.right{right:1.2%;text-align:right}
-.stage-bottom{position:absolute;z-index:4;left:34px;right:34px;bottom:26px;display:flex;justify-content:space-between;align-items:end;color:#fff}
-.stage-title{font:500 clamp(28px,4.5vw,56px)/1.08 var(--serif);letter-spacing:-.04em;text-shadow:0 2px 20px rgba(35,36,67,.16)}
-.stage-title span{display:block;font:500 12px/1.6 var(--sans);letter-spacing:.18em;margin-top:12px}
-.stage-note{font-size:10px;letter-spacing:.16em;opacity:.82}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:25px;padding:62px 4px 24px}
-.kicker{font-size:10px;letter-spacing:.22em;color:#d6b4c5;font-weight:700}
-.intro h1{font:500 clamp(29px,4vw,43px)/1.2 var(--serif);letter-spacing:-.025em;margin:10px 0 0}
-.intro p{max-width:390px;margin:0 0 4px;color:#b8bdcd;font-size:13px;line-height:1.9}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tool{display:block;min-width:0;text-decoration:none;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));transition:transform .25s,border-color .25s,background .25s}
-.tool:hover{transform:translateY(-4px);border-color:rgba(240,202,218,.55);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
-.preview{height:245px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#77718e,#252c50 72%,#171f3b)}
+.page{position:relative;overflow:hidden;min-height:100vh;background:radial-gradient(ellipse at 8% 7%,rgba(249,218,203,.55),transparent 31%),radial-gradient(ellipse at 94% 17%,rgba(221,214,243,.55),transparent 30%),linear-gradient(180deg,#fffaf5 0%,#fff8f1 55%,#fbf4ed 100%)}
+.page:before,.page:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.42}
+.page:before{width:280px;height:280px;left:-190px;top:36%;background:#f2c9bd}
+.page:after{width:330px;height:330px;right:-240px;top:58%;background:#dcd3f0}
+.shell{position:relative;z-index:1;max-width:1240px;margin:auto;padding:25px 34px 54px}
+.nav{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(216,194,181,.48)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:12px 12px 14px 14px;display:grid;place-items:center;background:linear-gradient(145deg,#efc0b6,#d98e91);color:#fff;font:italic 21px var(--serif);box-shadow:inset 2px 2px 5px rgba(255,255,255,.65),0 5px 12px rgba(186,126,124,.18);transform:rotate(-5deg)}
+.brand-name{font:600 19px var(--serif);letter-spacing:.02em}
+.nav-right{display:flex;align-items:center;gap:27px}
+.nav-right a{font-size:12px;color:#817477;text-decoration:none;transition:color .2s}
+.nav-right a:hover{color:var(--rose)}
+.nav-right .nav-cta{padding:10px 17px;border-radius:99px;background:#493f48;color:white;box-shadow:0 5px 12px rgba(73,63,72,.13)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;min-height:530px;padding:54px 0 40px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#b47b7c;font-size:10px;font-weight:700;letter-spacing:.2em}
+.eyebrow:before{content:"";width:23px;height:1px;background:currentColor}
+.hero h1{font:500 clamp(43px,5.5vw,69px)/1.18 var(--serif);letter-spacing:-.055em;margin:19px 0 17px;color:#4c4047}
+.hero h1 em{font-style:normal;color:#c27f83;position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:2px;right:0;bottom:-4px;height:8px;background:linear-gradient(90deg,rgba(238,190,181,.0),rgba(238,190,181,.65),rgba(238,190,181,0));border-radius:50%;transform:rotate(-2deg)}
+.lead{font-size:14px;line-height:2;color:#897d7c;max-width:430px}
+.hero-actions{display:flex;align-items:center;gap:16px;margin-top:27px;flex-wrap:wrap}
+.primary-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:99px;background:#4c4149;color:#fff;text-decoration:none;font-size:12px;box-shadow:0 9px 20px rgba(76,65,73,.15);transition:transform .2s,box-shadow .2s}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 13px 25px rgba(76,65,73,.2)}
+.primary-btn span{font-size:17px;color:#f4c9bd}
+.text-link{font-size:12px;color:#8b7e7c;text-decoration:none}
+.trust{display:flex;gap:17px;flex-wrap:wrap;margin-top:28px;color:#a3938d;font-size:10px}
+.trust span{display:flex;align-items:center;gap:6px}.trust i{font-style:normal;color:#c98b8c}
+.hero-art{height:420px;position:relative;display:grid;place-items:center;isolation:isolate}
+.art-glow{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(241,214,207,.75) 0%,rgba(232,222,238,.45) 52%,rgba(255,248,241,0) 72%);z-index:-2}
+.art-orbit{position:absolute;width:410px;height:210px;border:1px solid rgba(189,160,175,.28);border-radius:50%;transform:rotate(-24deg);z-index:-1}
+.art-orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#d9a6a5;top:20px;right:65px;box-shadow:0 0 0 7px rgba(217,166,165,.13)}
+.gift-scene{position:relative;width:320px;height:310px;perspective:850px;animation:giftFloat 6s ease-in-out infinite}
+.gift-shadow{position:absolute;width:235px;height:40px;left:43px;bottom:26px;border-radius:50%;background:rgba(126,94,101,.15);filter:blur(15px);transform:rotate(-8deg)}
+.gift-box{position:absolute;width:205px;height:153px;left:58px;top:117px;border-radius:13px 13px 20px 20px;background:linear-gradient(135deg,#e9a8a4 0%,#d88c91 50%,#c77c83 100%);transform:rotateX(-8deg) rotateY(-17deg) rotateZ(-7deg);box-shadow:inset 13px 9px 20px rgba(255,255,255,.3),inset -12px -12px 22px rgba(130,64,81,.13),16px 22px 35px rgba(151,99,103,.2)}
+.gift-box:before{content:"";position:absolute;left:84px;top:0;width:38px;height:100%;background:linear-gradient(90deg,#f7d8c1,#fff0dc 48%,#e9c2ad);box-shadow:inset 1px 0 3px rgba(255,255,255,.7)}
+.gift-lid{position:absolute;z-index:3;width:226px;height:43px;left:47px;top:100px;border-radius:10px;background:linear-gradient(135deg,#f3c5b7,#e8a6a5 62%,#d98f94);transform:rotateX(13deg) rotateY(-17deg) rotateZ(-7deg);box-shadow:inset 8px 7px 12px rgba(255,255,255,.42),7px 11px 16px rgba(137,80,89,.16)}
+.gift-lid:after{content:"";position:absolute;left:94px;top:0;width:37px;height:100%;background:linear-gradient(90deg,#f8e5d0,#fff3e1,#e8c7ad)}
+.ribbon-loop{position:absolute;z-index:4;left:132px;top:40px;width:68px;height:83px;border:15px solid #f4d9bd;border-radius:75% 75% 18% 75%;transform:rotate(19deg);filter:drop-shadow(3px 5px 3px rgba(135,89,83,.12));box-shadow:inset 3px 3px 5px rgba(255,255,255,.7)}
+.ribbon-loop.two{left:181px;top:40px;transform:scaleX(-1) rotate(19deg);border-color:#f7e3ca}
+.ribbon-knot{position:absolute;z-index:5;left:169px;top:91px;width:27px;height:25px;border-radius:9px 13px 9px 13px;background:linear-gradient(135deg,#fff0d9,#e6bd9e);transform:rotate(25deg);box-shadow:3px 5px 7px rgba(126,84,72,.18)}
+.pearl{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#f9e4db 20%,#d9b4c7 64%,#a98eaa 100%);box-shadow:inset -4px -5px 8px rgba(100,73,100,.13),0 8px 16px rgba(132,105,125,.14)}
+.p1{width:37px;height:37px;right:35px;top:72px}.p2{width:19px;height:19px;left:24px;top:178px;background:radial-gradient(circle at 30% 25%,#fff,#e7e3f7 30%,#aaa2d0 75%)}
+.p3{width:13px;height:13px;right:60px;bottom:65px;background:radial-gradient(circle at 30% 25%,#fff,#f6d9a9 55%,#d8a87c)}
+.star{position:absolute;color:#c99c9b;text-shadow:0 2px 8px rgba(201,156,155,.3);animation:twinkle 3.2s ease-in-out infinite}
+.st1{left:42px;top:69px;font-size:24px}.st2{right:20px;top:190px;font-size:17px;animation-delay:1s}.st3{left:81px;bottom:50px;font-size:14px;animation-delay:1.7s}
+.art-note{position:absolute;bottom:4px;right:15px;font:italic 12px var(--serif);color:#a78e8e;letter-spacing:.04em}
+.section{padding:26px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.2em;color:#b98283;font-weight:700}
+.section-head h2{font:500 27px var(--serif);margin:7px 0 0}
+.section-head p{font-size:12px;color:#9a8c88;margin:0 0 3px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.tool{display:block;min-width:0;text-decoration:none;background:rgba(255,253,249,.86);border:1px solid #eee2da;border-radius:17px;overflow:hidden;box-shadow:0 9px 26px rgba(126,91,78,.045);transition:transform .25s,box-shadow .25s,border-color .25s}
+.tool:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(126,91,78,.1);border-color:#e3c9c1}
+.preview{height:250px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#f2e6ed,#e7e0ee 62%,#d8dbe9)}
 .preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}
 .preview iframe.on{opacity:1}
 .preview canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
-.corner{position:absolute;z-index:4;left:16px;top:15px;padding:6px 9px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(9,14,31,.32);backdrop-filter:blur(8px);font:9px var(--sans);letter-spacing:.13em;color:#fff}
-.tool-copy{padding:21px 22px 23px}
+.corner{position:absolute;z-index:4;left:15px;top:14px;padding:6px 9px;border:1px solid rgba(255,255,255,.7);border-radius:99px;background:rgba(255,253,249,.72);backdrop-filter:blur(8px);font:9px var(--sans);letter-spacing:.12em;color:#8e7a7c}
+.tool-copy{padding:20px 21px 22px}
 .tool-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.tool h2{font:500 23px var(--serif);margin:0}
-.arrow{width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;font-size:17px;color:#f1c4c7;transition:background .2s,color .2s}
-.tool:hover .arrow{background:#f1c4c7;color:#10172c}
-.tool-copy p{margin:10px 0 15px;color:#b9bdcd;font-size:12px;line-height:1.9;max-width:490px}
+.tool h3{font:500 22px var(--serif);margin:0}
+.arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid #eadbd3;border-radius:50%;font-size:17px;color:#bd8083;transition:background .2s,color .2s}
+.tool:hover .arrow{background:#c77f83;color:white}
+.tool-copy p{margin:9px 0 14px;color:#938583;font-size:12px;line-height:1.9;max-width:480px}
 .tags{display:flex;gap:7px;flex-wrap:wrap}
-.tags span{padding:5px 9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.09);border-radius:99px;color:#d2d1dc;font-size:10px}
-.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:#929bb4;font-size:10px;letter-spacing:.06em}
-.footer strong{font:italic 17px var(--serif);color:#e8d6dc}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-10px,0) rotate(1deg)}}
+.tags span{padding:5px 9px;background:#f8eee8;border-radius:99px;color:#a18680;font-size:10px}
+.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:33px;padding-top:18px;border-top:1px solid #ecdfd7;color:#aa9992;font-size:10px;letter-spacing:.04em}
+.footer strong{font:600 16px var(--serif);color:#8e7074}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1deg)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
 @media(max-width:760px){
- .shell{padding:12px 12px 45px}.stage{height:580px;min-height:0;border-width:5px;border-radius:14px}
- .nav{top:12px;padding:4px;border-radius:13px;gap:0}.brand{width:32px;height:34px;font-size:18px;margin-right:2px}
- .nav a:not(.brand){padding:10px 9px;font-size:10px}.nav .nav-cta{padding:10px 12px!important}
- .art{inset:115px 1% 105px}.tube-art{width:120%;max-width:none}
- .stage-label{top:auto;bottom:76px;transform:none;font-size:9px}.stage-label.left{left:12px}.stage-label.right{right:12px}
- .stage-bottom{left:17px;right:17px;bottom:17px}.stage-title{font-size:34px}.stage-title span{font-size:9px;margin-top:7px}.stage-note{font-size:8px}
- .intro{display:block;padding:43px 4px 18px}.intro p{margin-top:13px;font-size:12px}
- .tools{grid-template-columns:1fr;gap:13px}.preview{height:205px}.tool-copy{padding:18px}.tool h2{font-size:21px}
- .footer{align-items:flex-start;flex-direction:column;gap:8px}
+ .shell{padding:15px 17px 34px}.nav{height:52px}.nav-right{gap:13px}.nav-right a{font-size:10px}.nav-right .nav-cta{padding:8px 12px}
+ .hero{grid-template-columns:1fr;gap:0;padding:39px 0 25px}.hero-copy{order:1}.hero-art{order:0;height:280px;margin-bottom:18px}.hero h1{font-size:45px;margin:14px 0}.lead{font-size:13px}
+ .art-glow{width:260px;height:260px}.art-orbit{width:290px;height:150px}.gift-scene{transform:scale(.78)}.p1{right:9%;top:36px}
+ .hero-actions{margin-top:21px}.trust{margin-top:21px}
+ .section-head{align-items:start;flex-direction:column;gap:6px}.section-head h2{font-size:24px}.tools{grid-template-columns:1fr;gap:14px}.preview{height:215px}.tool-copy{padding:17px 18px 19px}
+ .footer{align-items:flex-start;flex-direction:column;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -81,62 +98,48 @@ a{color:inherit}
 <body>
 <div class="page">
 <div class="shell">
-  <section class="stage" aria-label="FirstWish 品牌主视觉">
-    <nav class="nav" aria-label="主导航">
-      <a class="brand" href="/" aria-label="FirstWish 首页">✳</a>
-      <a href="#create">Create</a><a href="#about">About</a><a class="nav-cta" href="#create">Make a wish</a>
-    </nav>
-    <div class="art" aria-hidden="true">
-      <svg class="tube-art" viewBox="0 0 1000 480" role="img" aria-label="虹彩玻璃质感的立体管状艺术">
-        <defs>
-          <linearGradient id="tubeGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f8f4f1"/><stop offset=".13" stop-color="#8babc9"/><stop offset=".28" stop-color="#182f61"/>
-            <stop offset=".43" stop-color="#8dd2d3"/><stop offset=".56" stop-color="#d5b5d0"/><stop offset=".68" stop-color="#233d6b"/>
-            <stop offset=".82" stop-color="#d9c7ad"/><stop offset="1" stop-color="#17264b"/>
-          </linearGradient>
-          <linearGradient id="shineGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#b6f4f0" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
-        </defs>
-        <path class="tube-shadow" d="M95 285 C25 190 105 90 205 142 C300 190 240 345 350 340 C455 336 435 125 545 130 C655 135 590 340 710 330 C825 320 800 170 900 180"/>
-        <path class="tube" d="M95 285 C25 190 105 90 205 142 C300 190 240 345 350 340 C455 336 435 125 545 130 C655 135 590 340 710 330 C825 320 800 170 900 180"/>
-        <path class="tube-highlight" d="M95 285 C25 190 105 90 205 142 C300 190 240 345 350 340 C455 336 435 125 545 130 C655 135 590 340 710 330 C825 320 800 170 900 180"/>
-        <path class="tube-edge" d="M95 285 C25 190 105 90 205 142 C300 190 240 345 350 340 C455 336 435 125 545 130 C655 135 590 340 710 330 C825 320 800 170 900 180"/>
-        <path d="M225 142 C265 159 281 197 269 233" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
-        <path d="M545 130 C592 135 615 173 610 207" fill="none" stroke="#fff" stroke-width="3" opacity=".65" stroke-linecap="round"/>
-        <circle cx="95" cy="285" r="28" fill="url(#tubeGradient)" stroke="#dfe9ed" stroke-width="3"/>
-        <circle cx="900" cy="180" r="28" fill="url(#tubeGradient)" stroke="#dfe9ed" stroke-width="3"/>
-        <circle cx="95" cy="285" r="12" fill="#1a2a50" opacity=".85"/><circle cx="900" cy="180" r="12" fill="#1a2a50" opacity=".85"/>
-      </svg>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="/" aria-label="FirstWish 首页"><span class="brand-mark">F</span><span class="brand-name">FirstWish</span></a>
+    <div class="nav-right"><a href="#create">探索作品</a><a href="#about">关于我们</a><a class="nav-cta" href="#create">开始创作 ↗</a></div>
+  </nav>
+
+  <header class="hero" id="about">
+    <div class="hero-copy">
+      <div class="eyebrow">A LITTLE MAGIC, MADE BY YOU</div>
+      <h1>让心意，<br><em>变成看得见的惊喜。</em></h1>
+      <p class="lead">把想说的话、想送出的祝福，变成一份独一无二的小礼物。制作一张会动的贺卡，或设计专属于 TA 的包装纸，让平凡的日子也闪闪发光。</p>
+      <div class="hero-actions"><a class="primary-btn" href="#create">开始制作 <span>↗</span></a><a class="text-link" href="#create">看看可以创造什么 →</a></div>
+      <div class="trust"><span><i>✦</i> 简单上手</span><span><i>✦</i> 专属定制</span><span><i>✦</i> 一键分享</span></div>
     </div>
-    <span class="stage-label left">A SMALL GESTURE</span><span class="stage-label right">A LASTING MEMORY</span>
-    <span class="orb one"></span><span class="orb two"></span><span class="orb three"></span>
-    <div class="stage-bottom"><div class="stage-title">FirstWish<span>MAKE SOMETHING MEANINGFUL.</span></div><div class="stage-note">A CREATIVE GIFT STUDIO · EST. 2026</div></div>
-  </section>
+    <div class="hero-art" aria-label="漂浮的立体礼物盒与梦幻装饰">
+      <div class="art-glow"></div><div class="art-orbit"></div>
+      <div class="gift-scene" aria-hidden="true"><div class="gift-shadow"></div><div class="gift-box"></div><div class="gift-lid"></div><div class="ribbon-loop"></div><div class="ribbon-loop two"></div><div class="ribbon-knot"></div></div>
+      <span class="pearl p1"></span><span class="pearl p2"></span><span class="pearl p3"></span>
+      <span class="star st1">✧</span><span class="star st2">✦</span><span class="star st3">✳</span>
+      <div class="art-note">A little gift, a lot of feeling.</div>
+    </div>
+  </header>
 
-  <section class="intro" id="about">
-    <div><div class="kicker">TURN A THOUGHT INTO A GIFT</div><h1>把心意，做成一份独一无二的礼物。</h1></div>
-    <p>一份祝福不必很复杂。选一张卡片，写下只想对 TA 说的话；或亲手设计包装，让惊喜从打开之前就开始。</p>
-  </section>
-
-  <main id="create">
+  <main class="section" id="create">
+    <div class="section-head"><div><div class="kicker">MAKE IT PERSONAL</div><h2>挑一种方式，送出你的心意</h2></div><p>从灵感到成品，只需要几分钟。</p></div>
     <section class="tools" aria-label="礼物制作工具">
       <a class="tool" href="/card/">
-        <div class="preview" id="cardShot"><span class="corner">01 / DIGITAL GREETING</span></div>
-        <div class="tool-copy"><div class="tool-top"><h2>制作一张专属贺卡</h2><span class="arrow">↗</span></div>
+        <div class="preview" id="cardShot"><span class="corner">01 / INTERACTIVE CARD</span></div>
+        <div class="tool-copy"><div class="tool-top"><h3>制作一张专属贺卡</h3><span class="arrow">↗</span></div>
           <p>挑选喜欢的互动模板，写下名字与祝福。生成专属链接，让 TA 亲手打开这份惊喜。</p>
           <div class="tags"><span>互动动画</span><span>多款模板</span><span>专属祝福</span></div>
         </div>
       </a>
       <a class="tool" href="/wrap/">
-        <div class="preview" id="wrapShot"><span class="corner">02 / PERSONAL WRAP</span></div>
-        <div class="tool-copy"><div class="tool-top"><h2>设计一张专属包装纸</h2><span class="arrow">↗</span></div>
+        <div class="preview" id="wrapShot"><span class="corner">02 / CUSTOM GIFT WRAP</span></div>
+        <div class="tool-copy"><div class="tool-top"><h3>设计一张专属包装纸</h3><span class="arrow">↗</span></div>
           <p>选择喜欢的图案，加入 TA 的照片，制作可打印的包装纸，让礼物从外到内都独一无二。</p>
           <div class="tags"><span>照片定制</span><span>多款花纹</span><span>PDF 打印</span></div>
         </div>
       </a>
     </section>
   </main>
-  <footer class="footer"><strong>FirstWish</strong><span>把心意，变成值得珍藏的时刻。</span><span>MADE WITH CARE · FOR SOMEONE SPECIAL</span></footer>
+  <footer class="footer"><strong>FirstWish</strong><span>让每一份心意，都有自己的模样。</span><span>MADE WITH LOVE · FOR SOMEONE SPECIAL</span></footer>
 </div>
 </div>
 <script src="/lib/wrap-pattern.js"></script>
