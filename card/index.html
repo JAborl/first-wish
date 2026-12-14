@@ -3,54 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>做一张会动的生日贺卡</title>
+<title>FirstWish · 制作专属贺卡</title>
 <link rel="stylesheet" href="/lib/ui.css">
 <style>
-.wrap{ max-width:480px; margin:0 auto; padding:14px 16px 40px; }
-.tpls{ display:flex; gap:18px; overflow-x:auto; border-bottom:1px solid var(--line); margin:2px 0 14px; scrollbar-width:none; }
-.tpls::-webkit-scrollbar{ display:none; }
-.tpl{ flex:none; position:relative; border:0; background:none; padding:0 0 10px; font-size:15px; color:var(--mute); white-space:nowrap; cursor:pointer; }
-.tpl i{ font:11.5px var(--mono); font-style:normal; margin-right:4px; color:var(--soft); }
-.tpl:hover{ color:var(--ink); }
-.tpl.on{ color:var(--ink); font-weight:600; }
-.tpl.on::after{ content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--ink); }
-.tpl.done::before{ content:''; position:absolute; top:2px; right:-7px; width:6px; height:6px; border-radius:50%; background:var(--accent); }
-.prev{ display:none; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px; padding:9px 12px; border-radius:10px; background:var(--bg); color:var(--ink2); font-size:14px; }
-.prev.on{ display:flex; }
-.prev button{ border:0; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:0; }
-
-.preview{ position:relative; border-radius:var(--radius); overflow:hidden; height:min(68vh,600px); background:var(--tint); border:1px solid var(--line); }
-.preview iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; transition:opacity .28s ease; }
-.preview iframe.loading{ opacity:0; pointer-events:none; }
-.loading-pill{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; padding:6px 12px; border-radius:8px; background:#fff; color:var(--mute); font:12.5px var(--mono); letter-spacing:.06em; opacity:0; transition:opacity .2s; pointer-events:none; }
-.loading-pill.on{ opacity:1; }
-.flip{ position:absolute; right:10px; bottom:10px; z-index:2; font-size:13.5px; padding:7px 13px; border-radius:8px; border:0; background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); cursor:pointer; }
-.play{ font-size:12.5px; color:var(--mute); margin:10px 2px 16px; line-height:1.5; }
-
-.pick{ display:flex; align-items:center; gap:12px; }
-.thumb{ width:52px; height:56px; border-radius:8px; background:var(--bg) center/cover no-repeat; flex:none; border:1px solid var(--line); }
-
-#result{ display:none; }
-#result .link{ font:12px/1.5 var(--mono); resize:none; word-break:break-all; }
-.row{ display:flex; gap:10px; margin-top:10px; }
-.row > *{ flex:1; text-align:center; }
-
-@media (min-width:900px){
-  .wrap{ max-width:1180px; display:grid; gap:0 32px; grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr); grid-template-areas:"head head" "stage tpls" "stage side"; grid-template-rows:auto auto 1fr; padding-top:24px; }
-  .head{ grid-area:head; margin-bottom:6px; }
-  .tpls{ grid-area:tpls; margin-top:4px; }
-  .stage{ grid-area:stage; position:sticky; top:20px; align-self:start; }
-  .side{ grid-area:side; }
-  .side .panel:first-child{ margin-top:0; }
-  .preview{ height:calc(100vh - 190px); min-height:520px; max-height:820px; }
-}
+:root{--bg:#fff8f1;--card:rgba(255,253,249,.94);--line:#eee1d8;--line2:#f4ebe5;--ink:#493f46;--ink2:#786c70;--mute:#9b8d8c;--soft:#b9aaa5;--accent:#c77f83;--tint:#f1e8ee;--field:#fffaf6;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0!important;padding:24px 18px 50px!important;background:radial-gradient(ellipse at 8% 0%,rgba(249,218,203,.48),transparent 30%),radial-gradient(ellipse at 94% 18%,rgba(221,214,243,.4),transparent 28%),#fff8f1!important;color:var(--ink)!important;font-family:var(--sans)!important;line-height:1.6}
+.wrap{max-width:480px;margin:0 auto;padding:0}.top{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);letter-spacing:.1em;color:#a58f8e}.top a{color:#9b7e80;text-decoration:none}
+h1{font:500 34px/1.2 Georgia,"Noto Serif SC","Songti SC",serif!important;letter-spacing:-.035em;margin:17px 0 7px!important;color:#493f46}.sub{font-size:13px;color:#8c7d7c;line-height:1.8;margin:0 0 19px}
+.tpls{display:flex;gap:19px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 15px;scrollbar-width:none}.tpls::-webkit-scrollbar{display:none}
+.tpl{flex:none;position:relative;border:0;background:none;padding:0 0 11px;font-size:13px;color:#a29491;white-space:nowrap;cursor:pointer}.tpl i{font:10px var(--mono);font-style:normal;margin-right:5px;color:#c0aaa2}.tpl:hover,.tpl.on{color:#493f46}.tpl.on{font-weight:650}.tpl.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#c77f83;border-radius:2px}.tpl.done:before{content:"";position:absolute;top:2px;right:-7px;width:6px;height:6px;border-radius:50%;background:#d59a96}
+.prev{display:none;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;padding:10px 13px;border-radius:12px;background:#f8eee8;color:#806e6d;font-size:12px}.prev.on{display:flex}.prev button{border:0;background:none;color:#b87579;font:inherit;font-weight:650;cursor:pointer;padding:0}
+.preview{position:relative;border-radius:18px;overflow:hidden;height:min(68vh,600px);min-height:360px;background:linear-gradient(145deg,#f6e5e2,#e9e3f0 65%,#e2e9e5);border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 36px rgba(126,91,78,.1),inset 0 0 0 1px rgba(196,168,165,.12)}
+.preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;transition:opacity .28s ease}.preview iframe.loading{opacity:0;pointer-events:none}
+.loading-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:7px 13px;border-radius:99px;background:rgba(255,253,249,.9);color:#9b8584;font:11px var(--mono);letter-spacing:.04em;box-shadow:0 4px 16px rgba(100,70,70,.08);opacity:0;transition:opacity .2s;pointer-events:none}.loading-pill.on{opacity:1}
+.flip{position:absolute;right:12px;bottom:12px;z-index:2;font-size:12px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.8);background:rgba(255,253,249,.92);color:#594a50;font-weight:650;box-shadow:0 3px 12px rgba(70,50,50,.12);cursor:pointer;backdrop-filter:blur(8px)}
+.play{font-size:11px;color:#9c8d8b;margin:9px 3px 15px;line-height:1.6}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;margin-top:12px;box-shadow:0 8px 24px rgba(126,91,78,.045)}.field+.field{margin-top:17px;padding-top:17px;border-top:1px solid var(--line2)}
+.label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:650;margin-bottom:9px;color:#554950}.label small{font-weight:400;color:#a09290;font-size:11px;text-align:right}.label .idx{font:10px var(--mono);color:#c58b8b;margin-right:7px}
+.seg{display:flex;background:#f4ece7;border:1px solid #eee2dc;border-radius:11px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 0;font-size:12px;color:#8e8080;cursor:pointer}.seg button.on{background:#fffdfa;color:#59484f;font-weight:650;box-shadow:0 2px 7px rgba(97,69,67,.09)}.seg button small{display:block;font-size:10px;color:#a99b98;font-weight:400}
+input[type=text],textarea{width:100%;font:14px var(--sans);padding:11px 12px;border-radius:10px;border:1px solid #eaded7;background:#fffaf6;color:#493f46}textarea{resize:vertical;line-height:1.65}input[type=text]:focus,textarea:focus{outline:none;border-color:#d59a96;background:#fff;box-shadow:0 0 0 3px rgba(199,127,131,.12)}
+.opt{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:10px;color:#786c70;cursor:pointer}.opt input{width:16px;height:16px;accent-color:#c77f83}
+.go{width:100%;margin-top:17px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;letter-spacing:.02em;padding:13px;border-radius:11px;border:0;background:#51454d;color:#fff;cursor:pointer;transition:transform .18s,box-shadow .18s}.go:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(81,69,77,.16)}.go:disabled{opacity:.45}
+.btn-ghost{font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid #eaded7;background:#fffdfa;color:#594b51;cursor:pointer;text-decoration:none}.btn-ghost:hover{border-color:#d6aaa4}
+.status{font-size:12px;color:#9b8d8c;text-align:center;min-height:1.6em;margin-top:8px}.status.err{color:#d36f72}.row{display:flex;gap:9px;margin-top:10px}.row>*{flex:1;text-align:center}#result .link{font:11px/1.5 var(--mono);resize:none;word-break:break-all}
+.secure{display:flex;gap:10px;font-size:11px;color:#9a8d8b;line-height:1.7;margin:13px 2px 0}.secure i{font:10px var(--mono);font-style:normal;color:#bd8585;flex:none;padding-top:1px;letter-spacing:.06em}
+@media(min-width:900px){body{padding:30px 32px 45px!important}.wrap{max-width:1180px;display:grid;gap:0 30px;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);grid-template-areas:"head head" "stage tpls" "stage side";grid-template-rows:auto auto 1fr}.head{grid-area:head;margin-bottom:8px}.tpls{grid-area:tpls;margin-top:3px}.stage{grid-area:stage;position:sticky;top:22px;align-self:start}.side{grid-area:side}.side .panel:first-child{margin-top:0}.preview{height:calc(100vh - 205px);min-height:510px;max-height:820px}}
+@media(max-width:600px){body{padding:16px 14px 36px!important}h1{font-size:30px!important}.preview{height:min(64vh,520px);min-height:330px}.panel{padding:15px;border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="head">
     <div class="top"><a href="/">← 首页</a><span>01 / CARD</span></div>
-    <h1>做一张生日贺卡</h1>
+    <h1>制作一张专属贺卡</h1>
     <div class="sub">选一个模板，填上内容，生成链接发给 TA。对方点开就能亲手玩。</div>
   </header>
 
