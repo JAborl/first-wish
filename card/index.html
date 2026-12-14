@@ -33,7 +33,7 @@ input[type=text],textarea{width:100%;font:14px var(--sans);padding:11px 12px;bor
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
 /* Final UX pass: clear photo picker, balanced desktop layout, accessible controls */
-.pick{display:flex;align-items:center;gap:13px;min-height:82px;padding:10px;border:1px solid #eee2dc;border-radius:13px;background:linear-gradient(135deg,#fffdf9,#fbf3ee)}
+.form-heading{display:flex;flex-direction:column;gap:4px;margin:1px 2px 17px;padding:0 0 15px;border-bottom:1px solid #f0e5df}.form-heading span{font:9px var(--mono);letter-spacing:.2em;color:#bd8585}.form-heading strong{font:500 21px/1.4 Georgia,"Songti SC",serif;color:#51454d}.form-heading small{font-size:11px;color:#a09290}.pick{display:flex;align-items:center;gap:13px;min-height:82px;padding:10px;border:1px solid #eee2dc;border-radius:13px;background:linear-gradient(135deg,#fffdf9,#fbf3ee)}
 .pick .thumb{position:relative;flex:0 0 68px;width:68px;height:68px;overflow:hidden;border:1px solid #eadbd3;border-radius:10px;background:radial-gradient(circle at 50% 38%,#f8e5d9 0 18%,transparent 19%),linear-gradient(145deg,#f5e8df,#e8dce7);background-size:cover;background-position:center;box-shadow:inset 0 0 0 4px #ffffff9c}
 .pick .thumb:after{content:"PHOTO";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:8px var(--mono);letter-spacing:.16em;color:#9d7c78}
 .pick .thumb[style*="background-image"]{border-color:#fff;box-shadow:0 3px 12px #70514a22}
@@ -76,6 +76,7 @@ input[type=text],textarea{width:100%;font:14px var(--sans);padding:11px 12px;bor
 
   <section class="side">
     <div class="panel" id="form">
+      <div class="form-heading"><span>02 / PERSONALIZE</span><strong>写下你的心意</strong><small>选择模板后，填写专属祝福与署名。</small></div>
       <div class="prev" id="prev"><span>这款已经生成过一张</span><button id="prevBtn">查看链接</button></div>
       <div id="fields"></div>
       <button class="go" id="go">生成贺卡链接</button>
@@ -227,10 +228,10 @@ function renderFields(){
       const isAge=f.type==='age';
       wrap.innerHTML=`<div class="label"><span>${no}${f.label}</span><small></small></div>${f.type==='long'?`<textarea rows="4" maxlength="${f.max}"></textarea>`:`<input type="text" maxlength="${f.max}">`}`;
       const inp=wrap.querySelector('input,textarea'), cnt=wrap.querySelector('small');
-      inp.placeholder=f.ph||''; inp.value=v[f.k]||'';
+      inp.placeholder=f.ph||''; inp.value=v[f.k]||''; inp.setAttribute('aria-label',f.label);
       if(isAge){ inp.inputMode='numeric'; }
       const count=()=>{ cnt.textContent=isAge?'1–99，不填就是 18':`${[...inp.value].length}/${f.max}`; }; count();
-      inp.oninput=()=>{ if(isAge) inp.value=inp.value.replace(/\D/g,'').replace(/^0+/,''); v[f.k]=inp.value; count(); send(); };
+      inp.oninput=()=>{ if(isAge) inp.value=inp.value.replace(/\D/g,'').replace(/^0+/,''); v[f.k]=inp.value; count(); send(); };\n      if(isAge) inp.onblur=()=>{ if(inp.value){ inp.value=String(Math.min(99,Math.max(1,Number(inp.value)||1))); v[f.k]=inp.value; count(); send(); } };
     }
     box.append(wrap);
   });
@@ -263,6 +264,7 @@ async function preparePhoto(file,ratio){
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
+  if(f.size>20*1024*1024){ setStatus('照片不能超过 20 MB，请换一张图片',true); e.target.value=''; return; }
   try{
     photoFile=f;
     for(const t of TEMPLATES) if(t!==tpl && vals[t.id]) delete vals[t.id].photo;
