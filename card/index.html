@@ -159,7 +159,8 @@
     ['vinyl','生日黑胶','轻点唱片，播放生日旋律'],
     ['cake','烛光派对','逐一点击三支蜡烛，许愿后收下祝福'],
     ['shell','深海珍珠','轻触贝壳，打开藏着祝福的珍珠']
-  ]) TEMPLATES.push({id,name,play,fields:[
+  ]) TEMPLATES.push({id,name,play:play+'。直接拖动立体卡片可上下左右旋转',fields:[
+    {k:'photo',type:'photo',label:'照片（选填）',ratio:4/5},
     {k:'name',type:'text',label:'写给谁',max:12,required:true},
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用这张卡的专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
