@@ -59,6 +59,36 @@ canvas{z-index:6;pointer-events:none}
 @media(max-height:650px){.book{height:min(62vw,270px)}.pg{padding:15px}.pg img{height:105px}.pg .bless{margin-top:8px}}
 </style>
 <link rel="stylesheet" href="/lib/card-polish.css?v=1">
+<style id="firstwish-premium-redesign">
+
+/* FIRSTWISH / 05 — THE KEEPSAKE LIBRARY */
+#stage{background:radial-gradient(ellipse at 50% 0%,#5b5968 0,#33313f 50%,#1d2029 100%)!important}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,#d4c3a51c,transparent 45%),radial-gradient(circle at 12% 15%,#f4dfb4 0 1px,transparent 2px),radial-gradient(circle at 88% 22%,#fff 0 1px,transparent 2px);background-size:auto,150px 140px,180px 160px;pointer-events:none}
+#stage:after{content:"A SMALL BOOK OF BIG FEELINGS";position:absolute;top:8%;left:0;right:0;text-align:center;font:8px ui-monospace,monospace;letter-spacing:.28em;color:#e3d4b7a8;pointer-events:none}
+.scene{z-index:1}
+.book{width:min(94vw,500px)!important;height:min(72vw,350px)!important;max-height:68vh!important;filter:drop-shadow(0 32px 38px #08090f99)!important}
+.spread{border-radius:3px!important;background:#f5eee1!important;border:1px solid #c8b99e!important;box-shadow:0 22px 55px #0008!important}
+.pg{padding:25px 22px!important;background:linear-gradient(145deg,#fffdf6,#eee5d6)!important}
+.pg.left{border-right:1px solid #d6c9b4!important}
+.pg.left:before,.pg.right:before{inset:12px!important;border:1px solid #d7c6a8!important}
+.pg img{height:clamp(125px,27vh,185px)!important;object-fit:cover!important;border:7px solid #fffdf7!important;border-radius:1px!important;box-shadow:0 15px 28px #44372924!important}
+.pg:has(img:not([src])):after{top:27px!important;width:calc(100% - 50px)!important;height:clamp(125px,27vh,185px)!important;background:linear-gradient(145deg,#f3e6d0,#d8c6ac)!important;border:7px solid #fffdf7!important;color:#826f54!important;box-shadow:0 15px 28px #44372924!important}
+.pg .cap{font:italic 13px Georgia,serif!important;color:#8e785a!important}
+.pg .title{font:8px ui-monospace,monospace!important;letter-spacing:.24em!important;color:#927c5d!important}
+.pg .bless{font:14px/2 Georgia,"Songti SC",serif!important;color:#5d5a51!important;margin-top:20px!important}
+.pg .from{font:italic 13px Georgia,serif!important;color:#8e785a!important}
+.cover{border-radius:3px!important;background:linear-gradient(145deg,#5d5963,#343440 65%,#252833)!important;border:1px solid #cbb98e!important;box-shadow:0 20px 50px #0008!important}
+.cover:before{inset:13px!important;border:1px solid #d8c49a99!important;box-shadow:inset 0 0 0 5px #ffffff0a!important}
+.cover:after{font:8px ui-monospace,monospace!important;letter-spacing:.24em!important;color:#d7c49c!important}
+.cover .ttl{font:500 26px Georgia,"Songti SC",serif!important;letter-spacing:.12em!important;color:#f6ecd8}
+.cover .sub{font:8px ui-monospace,monospace!important;letter-spacing:.2em!important;color:#d6c9b3!important}
+.cover .bigstar{font-size:42px!important;color:#e5c98f!important;text-shadow:0 0 28px #d9bd8266!important}
+.spine{background:linear-gradient(#bca77c,#7c6b50,#bca77c)!important;width:3px!important;box-shadow:0 0 7px #453a2b55}
+canvas{z-index:6!important}
+.openbtn{background:#f7f0e3!important;color:#45414a!important;border:1px solid #d4c5a8!important}
+@media(max-width:420px){.book{height:min(78vw,315px)!important}.pg{padding:16px 13px!important}.pg .bless{font-size:12px!important;margin-top:13px!important}.pg img{height:115px!important}}
+
+</style>
 </head>
 <body>
 <div id="stage">
