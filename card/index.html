@@ -31,6 +31,29 @@ input[type=text],textarea{width:100%;font:14px var(--sans);padding:11px 12px;bor
 @media(min-width:900px){body{padding:30px 32px 45px!important}.wrap{max-width:1180px;display:grid;gap:0 30px;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);grid-template-areas:"head head" "stage tpls" "stage side";grid-template-rows:auto auto 1fr}.head{grid-area:head;margin-bottom:8px}.tpls{grid-area:tpls;margin-top:3px}.stage{grid-area:stage;position:sticky;top:22px;align-self:start}.side{grid-area:side}.side .panel:first-child{margin-top:0}.preview{height:calc(100vh - 205px);min-height:510px;max-height:820px}}
 @media(max-width:600px){body{padding:16px 14px 36px!important}h1{font-size:30px!important}.preview{height:min(64vh,520px);min-height:330px}.panel{padding:15px;border-radius:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Final UX pass: clear photo picker, balanced desktop layout, accessible controls */
+.pick{display:flex;align-items:center;gap:13px;min-height:82px;padding:10px;border:1px solid #eee2dc;border-radius:13px;background:linear-gradient(135deg,#fffdf9,#fbf3ee)}
+.pick .thumb{position:relative;flex:0 0 68px;width:68px;height:68px;overflow:hidden;border:1px solid #eadbd3;border-radius:10px;background:radial-gradient(circle at 50% 38%,#f8e5d9 0 18%,transparent 19%),linear-gradient(145deg,#f5e8df,#e8dce7);background-size:cover;background-position:center;box-shadow:inset 0 0 0 4px #ffffff9c}
+.pick .thumb:after{content:"PHOTO";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:8px var(--mono);letter-spacing:.16em;color:#9d7c78}
+.pick .thumb[style*="background-image"]{border-color:#fff;box-shadow:0 3px 12px #70514a22}
+.pick .thumb[style*="background-image"]:after{display:none}
+.pick .btn-ghost{font-size:12px;padding:10px 15px;background:#fffdfa;border-color:#e8d8cf}
+.field .label .required{font:9px var(--mono);letter-spacing:.08em;color:#bd8585;margin-left:7px}
+.opt{font-size:11px}
+.opt input{accent-color:#c77f83}
+.go:focus-visible,.btn-ghost:focus-visible,.tpl:focus-visible,.flip:focus-visible{outline:3px solid #dca4a1;outline-offset:3px}
+@media(min-width:900px){
+ body{background:radial-gradient(ellipse at 4% 0%,#f7e4da 0,transparent 30%),radial-gradient(ellipse at 98% 22%,#e9e1ee 0,transparent 28%),#fff9f4!important}
+ .wrap{max-width:1160px;gap:0 34px;grid-template-columns:minmax(0,1.24fr) minmax(360px,.9fr)}
+ .preview{border-radius:20px}
+ .side{min-width:0}
+ .panel{padding:21px;border-radius:18px}
+}
+@media(max-width:600px){
+ .pick{min-height:74px;padding:8px}
+ .pick .thumb{flex-basis:58px;width:58px;height:58px}
+}
 </style>
 </head>
 <body>
@@ -191,12 +214,15 @@ function renderFields(){
     const no=`<span class="idx">${String(fi+1).padStart(2,'0')}</span>`;
     const wrap=document.createElement('div'); wrap.className='field';
     if(f.type==='photo'){
-      wrap.innerHTML=`<div class="label"><span>${no}${f.label}</span></div>
-        <div class="pick"><div class="thumb"></div><button class="btn-ghost">${v.photo?'换一张':'选一张照片'}</button></div>`
-        +(f.cutout?`<label class="opt"><input type="checkbox"> 给人像描一圈白边（贴纸效果）</label>`:'');
+      wrap.innerHTML=`<div class="label"><span>${no}${f.label}${f.required?'<b class="required">必选</b>':''}</span></div>
+        <div class="pick"><div class="thumb" aria-label="照片预览"></div><button type="button" class="btn-ghost">${v.photo?'更换照片':'选择照片'}</button></div>`
+        +(f.cutout?`<label class="opt"><input type="checkbox" ${v.cutout?'checked':''}> 给人像描一圈白边（贴纸效果）</label>`:'');
       const thumb=wrap.querySelector('.thumb');
-      if(v.photo){ thumb.style.backgroundImage=`url("${v.photo}")`; }
-      wrap.querySelector('button').onclick=()=>$('file').click();
+      if(v.photo){ thumb.style.backgroundImage=`url("${v.photo}")`; thumb.setAttribute('role','img'); thumb.setAttribute('aria-label','已选择照片'); }
+      const pickBtn=wrap.querySelector('button');
+      pickBtn.onclick=()=>$('file').click();
+      const cutout=wrap.querySelector('input[type="checkbox"]');
+      if(cutout) cutout.onchange=()=>{ v.cutout=cutout.checked; send(); };
     } else {
       const isAge=f.type==='age';
       wrap.innerHTML=`<div class="label"><span>${no}${f.label}</span><small></small></div>${f.type==='long'?`<textarea rows="4" maxlength="${f.max}"></textarea>`:`<input type="text" maxlength="${f.max}">`}`;
@@ -217,7 +243,7 @@ async function processPhoto(t){
   const v=vals[t.id]; processing++; $('go').disabled=true;
   try{
     setStatus('正在处理照片…');
-    v.photo=await preparePhoto(photoFile, pf.ratio); v.cutout=true;
+    v.photo=await preparePhoto(photoFile, pf.ratio); if(pf.cutout && typeof v.cutout!=='boolean') v.cutout=true;
     if($('status').textContent==='正在处理照片…') setStatus('');
   } finally{ if(--processing===0) $('go').disabled=false; }
 }
