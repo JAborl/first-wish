@@ -82,7 +82,7 @@ html.lite .cf{box-shadow:none}
 html.lite .pop.bk{display:none}
 </style>
 <link rel="stylesheet" href="/lib/card-ui.css">
-</head>
+<script defer src="/lib/interact.js"></script></head>
 <body>
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -684,7 +684,7 @@ function layout(now){
   hx+=(hoverX-hx)*.06;hy+=(hoverY-hy)*.06;
   const pitch=lerp(-72,-18,e)+userPitch*e+hy*3*e;
   let yaw=lerp(-4,0,e)+userYaw*(.25+.75*e)+idle+hx*7*e;
-  const [ylo,yhi]=yawRange();YLO=ylo;YHI=yhi;yaw=clamp(yaw,ylo,yhi);
+  
   const fy=lerp(0,-150,e),fz=lerp(D/2,178,e);
   cam.style.transform=`translateY(-26px) scale(${S}) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(0,${-fy}px,${-fz}px)`;
 }
@@ -692,7 +692,7 @@ function layout(now){
 // 手机（和 Safari）给立体小件排前后，看的是每块的中心离眼睛多远，不是逐个像素比。
 // 数字很宽、站在人像后面：视角转太多时，数字一边的中心会比人像中心更近 → 数字被画到人像前面。
 // 这里算出「后面那块的中心始终比前面那块远」的转角范围，转动只在这个范围里。
-let YLO=-42,YHI=42;
+window.resetCard=()=>{userYaw=userPitch=0};
 function yawRange(){let lo=-42,hi=42;const m=18;
   for(const p of POPS){if(p===kid||p.f.style.visibility==='hidden')continue;
     if(Math.abs(p.x-kid.x)>=(p.w+kid.w)/2)continue;
@@ -718,12 +718,12 @@ let histGuard=false;
 addEventListener('popstate',()=>{histGuard=false});   // 垫层被退掉后，下次碰卡片再垫；连按两次返回照样能离开
 function guardHistory(){if(histGuard||window.parent!==window)return;histGuard=true;try{history.pushState({cardGuard:1},'',location.href)}catch(_){}}
 // 刚打开的一小会儿不接手指：从工作台点「打开看看」时，那一下点击可能会漏到新页面上，把贺卡直接翻开
-vp.addEventListener('pointerdown',e=>{if(performance.now()<900)return;if(e.pointerType!=='mouse')guardHistory();down={x:e.clientX,y:e.clientY,yaw:userYaw,pitch:userPitch,moved:false};vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')guardHistory();down={x:e.clientX,y:e.clientY,yaw:userYaw,pitch:userPitch,moved:false};vp.setPointerCapture(e.pointerId)});
 vp.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){hoverX=e.clientX/innerWidth-.5;hoverY=e.clientY/innerHeight-.5}
   if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;
   if(!down.moved&&Math.hypot(dx,dy)>6){down.moved=true;vp.classList.add('drag')}
-  if(down.moved){userYaw=clamp(down.yaw+dx*.28,YLO-3,YHI+3);userPitch=clamp(down.pitch-dy*.1,-9,14)}});
+  if(down.moved){userYaw=down.yaw+dx*360/Math.min(430,innerWidth);userPitch=down.pitch-dy*360/Math.min(430,innerHeight)}});
 const endDrag=e=>{if(!down)return;const d=down;down=null;vp.classList.remove('drag');
   if(!d.moved){const t=document.elementFromPoint(e.clientX,e.clientY);
     if(!isOpen)setOpen(true)}};
@@ -839,7 +839,7 @@ BAKE.run();
 const fromTag=document.createElement('div');fromTag.className='from-tag';floor.querySelector('.sheet').append(fromTag);
 CardHost.start(d=>{ if('photo' in d) setKidPhoto(d.photo,d.cutout,d.hat); if('age' in d) setAge(d.age);
   if(d.open!==undefined&&d.open!==isOpen) setOpen(d.open);
-  if('from' in d){ fromTag.textContent=d.from?'from '+d.from:''; fromTag.classList.toggle('on',!!d.from); } });
+  if('from' in d){ fromTag.textContent=[d.name?'To '+d.name:'',d.from?'from '+d.from:''].filter(Boolean).join(' · '); fromTag.style.fontSize=fromTag.textContent.length>20?'21px':'28px'; fromTag.classList.toggle('on',!!fromTag.textContent); } });
 
 /* ---------- confetti：在三维里飘落，落到卡片底板 / 桌面上停住 ---------- */
 const COLS=['#1e3a74','#3d74c4','#8fbbe8','#ffffff','#c9d1db','#e8cf7f','#b9d4f2'];let bits=[];
@@ -865,7 +865,7 @@ function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;
   if(th<0){th=0;vel=0}
   document.body.classList.toggle('lowfold',th<48);
   if(isOpen&&th>84&&!confettiFired){confettiFired=true;burst()}
-  if(!down){userYaw*=.992;userPitch*=.99}
+
   layout(now);stepConfetti(dt);requestAnimationFrame(frame)}
 addEventListener('resize',resize);resize();layout(last);requestAnimationFrame(frame);
 </script>

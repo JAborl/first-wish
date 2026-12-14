@@ -24,7 +24,7 @@
 .prev button{ border:0; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:0; white-space:nowrap; }
 
 .preview{ position:relative; border-radius:16px; overflow:hidden; height:min(68vh, 600px); background:var(--tint); }
-.preview iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; transition:opacity .28s ease; }
+.preview iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; transition:opacity .12s ease; }
 .preview iframe.loading{ opacity:0; pointer-events:none; }
 .loading-pill{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; padding:6px 12px; border-radius:8px;
   background:#fff; color:var(--mute); font:12.5px var(--mono); letter-spacing:.08em; opacity:0; transition:opacity .2s; pointer-events:none; }
@@ -57,6 +57,7 @@
   .side .panel:first-child{ margin-top:0; }
   .preview{ height:calc(100vh - 170px); min-height:520px; max-height:820px; }
 }
+.tpls{flex-wrap:wrap;gap:6px 15px;overflow:visible}.tpl{font-size:14px;padding:5px 0 8px}.tpl i{font-size:10px}
 </style>
 </head>
 <body>
@@ -110,45 +111,59 @@
   /* ---------- 模板和它们能填的内容 ---------- */
   const TEMPLATES = [
     { id: 'popup', name: '3D 贺卡', flip: true,
-      play: '点卡片翻开，按住拖动可以转动视角（封面和里面的数字都会变成填的年龄）',
+      play: '点卡片翻开，上下左右拖动可转满 360°，点回正恢复（封面和里面的数字都会变成填的年龄）',
       fields: [
         { k: 'photo', type: 'photo', label: '照片', ratio: 189 / 297, required: true, cutout: true },
         { k: 'age', type: 'age', label: '几岁生日', max: 2, ph: '18' },
-        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: 'xiaoma' }
+        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: '汉堡包' }
       ] },
     { id: 'wish', name: '星星许愿',
       play: '按住帽尖的星星许愿，再把星星连起来',
       fields: [
-        { k: 'name', type: 'text', label: '写给谁', max: 8, ph: '小明', required: true },
+        { k: 'name', type: 'text', label: '写给谁', max: 8, ph: '披萨', required: true },
         { k: 'wish', type: 'text', label: '最后出现的一句话', max: 50, ph: '许的愿，星星都记下了' },
-        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: 'xiaoma' }
+        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: '汉堡包' }
       ] },
     { id: 'puppy', name: '小狗送礼物',
       play: '往上拉小狗的帽子，卡片翻开后名字会写出来',
       fields: [
-        { k: 'name', type: 'text', label: '写给谁', max: 8, ph: '小明', required: true },
+        { k: 'name', type: 'text', label: '写给谁', max: 8, ph: '披萨', required: true },
         { k: 'blessing', type: 'long', label: '卡片下半截的祝福语', max: 100, ph: '想对 TA 说的话，50～100 字最合适' },
-        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: 'xiaoma' }
+        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: '汉堡包' }
       ] },
     { id: 'hollow', name: '星星彩带', flip: true,
       play: '点卡片，两扇门会打开，星星彩带从中间撒出来',
       fields: [
         { k: 'photo', type: 'photo', label: '照片', ratio: 1, required: true },
-        { k: 'name', type: 'text', label: '写给谁', max: 10, ph: '小明' },
+        { k: 'name', type: 'text', label: '写给谁', max: 10, ph: '披萨' },
         { k: 'blessing', type: 'long', label: '中间的祝福语', max: 100, ph: '想对 TA 说的话，50～100 字最合适' },
         { k: 'caption', type: 'text', label: '照片下面写一句', max: 16, ph: 'my favorite person ♡' },
-        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: 'xiaoma' }
+        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: '汉堡包' }
       ] },
     { id: 'star', name: '星星相册', flip: true,
       play: '点卡片可以翻开，手指划过能拨动星星',
       fields: [
         { k: 'photo', type: 'photo', label: '照片', ratio: 52 / 56, required: true },
-        { k: 'caption', type: 'text', label: '照片下面写一句', max: 16, ph: 'To 小明，十八岁快乐' },
+        { k: 'caption', type: 'text', label: '照片下面写一句', max: 16, ph: '十八岁快乐' },
         { k: 'blessing', type: 'long', label: '右页的祝福语', max: 100, ph: '想对 TA 说的话，50～100 字最合适' },
-        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: 'xiaoma' }
+        { k: 'from', type: 'text', label: '署名（from 谁）', max: 10, ph: '汉堡包' }
       ] }
   ];
 
+  for(const t of TEMPLATES.filter(t=>['popup','star'].includes(t.id))){
+    t.fields.unshift({k:'name',type:'text',label:'写给谁',max:8,required:true});
+  }
+  for(const [id,name,play] of [
+    ['bloom','秘密花园','轻触花蕾，让一束花为 TA 盛开'],
+    ['orbit','月球来信','点亮月亮，读一封来自太空的信'],
+    ['vinyl','生日黑胶','轻点唱片，播放生日旋律'],
+    ['cake','烛光派对','逐一点击三支蜡烛，许愿后收下祝福'],
+    ['shell','深海珍珠','轻触贝壳，打开藏着祝福的珍珠']
+  ]) TEMPLATES.push({id,name,play,fields:[
+    {k:'name',type:'text',label:'写给谁',max:12,required:true},
+    {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用这张卡的专属祝福'},
+    {k:'from',type:'text',label:'署名',max:12}
+  ]});
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张
   const target = () => pending || frame;
@@ -172,7 +187,7 @@
   }
   addEventListener('message', e => {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'card-state' || !target() || e.source !== target().contentWindow) return;
-    open = !!e.data.open;
+    open = !!e.data.open; target().dataset.open=open?'1':'0';
     $('flip').textContent = open ? '合上' : '翻开看看';
   });
   addEventListener('message', e => {
@@ -181,14 +196,22 @@
     if (!f || e.source !== f.contentWindow) return;
     ready = true; open = false; $('flip').textContent = '翻开看看';
     send();
-    setTimeout(() => reveal(f), 180);   // 等内容填好、画完一帧再露出来
+    f.dataset.ready="1";requestAnimationFrame(()=>reveal(f));   // 等内容填好、画完一帧再露出来
   });
 
   /* ---------- 切换预览：新贺卡在后面加载好了再淡入，不让人看到半成品 ---------- */
+  const recent=new Map();
   function mountFrame(id){
+    const cached=recent.get(id);
+    if(cached){
+      if(pending)pending.remove();
+      recent.delete(id);pending=cached;ready=true;open=cached.dataset.open==='1';
+      $('flip').textContent=open?'合上':'翻开看看';
+      cached.style.display='';send();reveal(cached);return;
+    }
     if (pending) pending.remove();
     const f = document.createElement('iframe');
-    f.title = '贺卡预览'; f.className = 'loading';
+    f.dataset.id=id; f.title = '贺卡预览'; f.className = 'loading';
     f.src = `/${id}/?preview`;
     $('preview').insertBefore(f, $('loading'));
     pending = f; ready = false;
@@ -203,17 +226,23 @@
     $('loading').classList.remove('on');
     const old = frame; frame = f;
     f.classList.remove('loading');
-    if (old) setTimeout(() => old.remove(), 320);
-    if (!prefetched){   // 第一张显示出来后，把其他贺卡提前下载好，之后切换更快
+    if(old){
+      old.style.display='none';
+      if(old.dataset.ready && old.dataset.id!==f.dataset.id){
+        recent.set(old.dataset.id,old);
+        if(recent.size>2){const key=recent.keys().next().value;recent.get(key).remove();recent.delete(key)}
+      } else old.remove();
+    }
+    if (!prefetched && !navigator.connection?.saveData){   // 第一张显示出来后，把其他贺卡提前下载好，之后切换更快
       prefetched = true;
       for (const t of TEMPLATES){
-        const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `/${t.id}/?preview`;
+        if(t===tpl)continue; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `/${t.id}/?preview`;
         document.head.append(l);
       }
     }
   }
   $('flip').onclick = () => {
-    open = !open;
+    open = !open; if(target()){target().dataset.open=open?'1':'0';target().contentWindow.cardTone?.(open?660:392)}
     $('flip').textContent = open ? '合上' : '翻开看看';
     send({ open });
   };
@@ -231,14 +260,14 @@
     }
   }
   async function choose(t){
-    tpl = t; vals[t.id] = vals[t.id] || {};
+    tpl = t; vals[t.id] = vals[t.id] || {name:'披萨',from:'汉堡包'};
     ready = false;
     mountFrame(t.id);
     $('flip').style.display = t.flip ? '' : 'none';
     $('play').textContent = '预览里可以直接玩：' + t.play;
     renderTabs(); renderFields(); setStatus(''); showPanel();
     const pf = t.fields.find(f => f.type === 'photo');
-    if (pf && pf.cutout) import('/lib/cutout.js').then(m => m.warmUp()).catch(() => {});   // 提前加载识别程序
+    if (pf && pf.cutout && !navigator.connection?.saveData) setTimeout(()=>{if(t===tpl)import('/lib/cutout.js').then(m => m.warmUp()).catch(() => {})},900);
     // 换到另一个也要照片的模板时，沿用刚才选的照片，按新模板的要求重新处理
     if (pf && photoFile && !vals[t.id].photo){
       await processPhoto(t);
@@ -312,8 +341,8 @@
           const mod = await import('/lib/cutout.js');
           const r = await mod.cutoutPerson(await loadImage(file), pf.ratio);
           if (r){ v.photo = r.dataURL; v.cutout = true; v.hat = r.hat; setStatus(''); return; }
-          setStatus('没认出照片里的人，先用原图了');
-        } catch (e) { setStatus('抠图没成功，先用原图了'); }
+          setStatus('未识别到人物，请换一张主体清晰、背景简单的单人照，当前使用原图');
+        } catch (e) { setStatus('识别程序加载失败，请检查网络后重新勾选自动抠图，当前使用原图'); }
       } else setStatus('正在处理照片…');
       v.photo = await preparePhoto(file, pf.ratio); v.cutout = false; v.hat = null;
       if ($('status').textContent === '正在处理照片…') setStatus('');
@@ -374,8 +403,8 @@
     }
     $('go').disabled = true; setStatus('正在加密并上传…');
     try {
-      const link = await CardCrypto.upload(data, tpl.id);
-      links[tpl.id] = link; view[tpl.id] = 'result'; showPanel(); renderTabs();
+      const current=tpl; const link = await CardCrypto.upload(data, current.id);
+      links[current.id] = link; view[current.id] = 'result'; if(current!==tpl){renderTabs();return} showPanel(); renderTabs();
       setStatus('');
       $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {

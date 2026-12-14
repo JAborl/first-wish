@@ -271,7 +271,7 @@
       if (head) head.isHead = true;
       if (state.photos.includes(p)) setStatus(head ? '' : '没认出照片里的脸，先用圆形贴纸了');
     } catch (e) {
-      p.head = null; setStatus('抠图没成功，先用圆形贴纸了');
+      p.head = null; setStatus('识别程序加载失败，请联网重试，当前使用圆形贴纸');
     } finally {
       if (--busy === 0) $('go').disabled = false;
     }

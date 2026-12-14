@@ -68,7 +68,7 @@
         <div>
           <h2>做一张生日贺卡</h2>
           <p>填上名字和祝福，生成一条链接发给 TA，点开就能翻、能玩。</p>
-          <div class="chips"><span>3D 立体</span><span>星星许愿</span><span>小狗送礼物</span><span>放照片</span></div>
+          <div class="chips"><span>10 款互动贺卡</span><span>360° 旋转</span><span>生日音效</span></div>
         </div>
         <div class="go">去做贺卡 <span class="arr">→</span></div>
       </div>
@@ -158,7 +158,7 @@
   const shot = document.getElementById('cardShot');
   const f = document.createElement('iframe');
   f.title = '贺卡预览'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-  f.src = '/popup/?preview';
+  f.src = '/popup/?preview&cover';
   shot.prepend(f);
   const show = () => f.classList.add('on');
   setTimeout(show, 5000);                       // 兜底：太久没准备好也先露出来

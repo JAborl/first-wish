@@ -227,7 +227,7 @@ body{
 </style>
 <link rel="stylesheet" href="/lib/card-ui.css">
 <style>:root:root{--cu-bg:radial-gradient(120% 90% at 50% 38%,#f8f6fd 0%,#e6e1f4 55%,#cec6e8 100%)}</style>
-</head>
+<script defer src="/lib/interact.js"></script></head>
 <body>
 <div class="sun"></div>
 
@@ -465,7 +465,7 @@ body{
     const cap = document.createElement('div'); cap.className = 'cap';
     el.append(ph, cap);
     Object.assign(polaroid, { el, ph, cap });
-    setPhoto(data.photo); setCaption(data.caption || '');
+    setPhoto(data.photo); setCaption([data.name?'To '+data.name:'',data.caption].filter(Boolean).join(' · '));
     return el;
   }
 
@@ -605,7 +605,7 @@ body{
       if (e.origin !== location.origin || !e.data || e.data.type !== 'card-preview') return;
       const d = e.data;
       if ('photo' in d) setPhoto(d.photo);
-      if ('caption' in d) setCaption(d.caption || '');
+      if ('caption' in d || 'name' in d) setCaption([d.name?'To '+d.name:'',d.caption].filter(Boolean).join(' · '));
       if ('blessing' in d) setBlessing(d.blessing);
       if ('from' in d) setFrom(d.from);
       if (d.open !== undefined && d.open !== open) toggle();

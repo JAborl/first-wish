@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,var(--light),var(--deep));color:var(--ink);font:15px system-ui;overflow:hidden}
+.bloom{--light:#fff8ed;--deep:#e6b5ab;--ink:#702b40}
+.orbit{--light:#394681;--deep:#0b102b;--ink:#fff1c6}
+.vinyl{--light:#ffce81;--deep:#d55941;--ink:#401f29}
+.cake{--light:#fff0f6;--deep:#c6afe8;--ink:#633974}
+.shell{--light:#328f9d;--deep:#032c4b;--ink:#fff5df}
+.keepsake{width:min(91vw,430px);height:min(81dvh,660px);border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:48% 48% 22px 22px / 20% 20% 22px 22px;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:clamp(16px,4vh,34px) 6% 14px;background:#ffffff0b;box-shadow:0 20px 60px #14112818,inset 0 0 40px #ffffff1a;text-align:center;position:relative}
+header{display:flex;gap:12px;align-items:center;font:10px Georgia;letter-spacing:2px}
+h1{font:600 clamp(17px,3.6vh,26px)/1.3 Georgia,serif;margin:8px 0 0;word-break:break-all}
+button{border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;padding:0}
+#art{width:100%;flex:1;min-height:0;position:relative}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 8px #20203626)}
+#action{border:1px solid;border-radius:28px;font:13px system-ui;padding:8px 20px;letter-spacing:1px}
+section{max-width:100%;margin:5px auto 12px;max-height:32%;overflow:auto}
+p{white-space:pre-line;overflow-wrap:anywhere;font:clamp(13px,2.2vh,17px)/1.6 Georgia,serif;margin:0}
+#signature{font:italic 14px Georgia,serif;margin-top:6px}
+.open section{animation:appear .75s both}
+.float{animation:float 4s ease-in-out infinite}
+.spin,.petal,.lid,.pearl,.flame,.sat{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.2,.8,.25,1.3),opacity .5s}
+.petal{transform:scale(.32)}.open .petal{transform:scale(1)}
+.open .spin{animation:spin 4s linear infinite}
+.open .sat{transform:translate(144px,-35px) rotate(36deg)}
+.open .lid{transform:translateY(-35px) scaleY(.45)}
+.open .pearl{transform:translateY(-33px) scale(1.35)}
+.flame{animation:float .7s ease infinite alternate}.out{opacity:0}
+.twinkle{animation:shine 2s ease-in-out infinite alternate}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{to{opacity:.16}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
