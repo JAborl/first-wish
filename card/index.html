@@ -102,28 +102,28 @@ input[type=text],textarea{width:100%;font:14px var(--sans);padding:11px 12px;bor
 <script>
 addEventListener('dragstart', e => e.preventDefault(), true);
 const TEMPLATES = [
-  { id:'popup', name:'3D 贺卡', flip:true,
+  { id:'popup', name:'奶油蛋糕', flip:true,
     play:'点卡片翻开，按住拖动可以转动视角（封面和里面的数字会用你填的年龄）',
     fields:[
       { k:'photo', type:'photo', label:'照片', ratio:189/297, required:true, cutout:true },
       { k:'age', type:'age', label:'几岁生日', max:2, ph:'18' },
       { k:'from', type:'text', label:'署名（from 谁）', max:10, ph:'xiaoma' }
     ]},
-  { id:'wish', name:'星星许愿',
+  { id:'wish', name:'星空许愿',
     play:'按住帽尖的星星许愿，松手后把星星连成星座',
     fields:[
       { k:'name', type:'text', label:'写给谁', max:8, ph:'小明', required:true },
       { k:'wish', type:'text', label:'最后出现的一句话', max:50, ph:'许的愿，星星都记下了' },
       { k:'from', type:'text', label:'署名（from 谁）', max:10, ph:'xiaoma' }
     ]},
-  { id:'puppy', name:'小狗送礼物',
+  { id:'puppy', name:'小狗送惊喜',
     play:'往上拉小狗的帽子，卡片翻开后名字会写出来',
     fields:[
       { k:'name', type:'text', label:'写给谁', max:8, ph:'小明', required:true },
       { k:'blessing', type:'long', label:'卡片下半截的祝福语', max:100, ph:'想对 TA 说的话，50～100 字最合适' },
       { k:'from', type:'text', label:'署名（from 谁）', max:10, ph:'xiaoma' }
     ]},
-  { id:'hollow', name:'星星彩带', flip:true,
+  { id:'hollow', name:'梦幻双开彩带', flip:true,
     play:'点卡片，两扇门会打开，星星彩带从中间撒出来',
     fields:[
       { k:'photo', type:'photo', label:'照片', ratio:1, required:true },
@@ -132,7 +132,7 @@ const TEMPLATES = [
       { k:'caption', type:'text', label:'照片下面写一句', max:16, ph:'my favorite person ♡' },
       { k:'from', type:'text', label:'署名（from 谁）', max:10, ph:'xiaoma' }
     ]},
-  { id:'star', name:'星星相册', flip:true,
+  { id:'star', name:'时光珍藏相册', flip:true,
     play:'点卡片可以翻开，手指划过能拨动星星',
     fields:[
       { k:'photo', type:'photo', label:'照片', ratio:52/56, required:true },
