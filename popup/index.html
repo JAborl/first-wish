@@ -45,6 +45,17 @@
 .pop-illustration .gift:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:#f8e5dc}
 .pop-illustration .gift:after{content:"";position:absolute;left:9px;top:-8px;width:14px;height:9px;border:3px solid #f8e5dc;border-radius:90% 90% 0 90%}
 @keyframes flicker{to{transform:rotate(35deg) scale(.82);opacity:.8}}
+.pop-illustration .balloon{position:absolute;top:12px;width:24px;height:31px;border-radius:50% 50% 46% 46%;background:linear-gradient(120deg,#fff9,#e8b3c0 55%,#d58c9b);box-shadow:inset -4px -3px 8px #9e617333;animation:floaty 2.8s ease-in-out infinite alternate}
+.pop-illustration .balloon:after{content:"";position:absolute;left:50%;top:30px;height:35px;border-left:1px solid #b98e89}
+.pop-illustration .b1{left:6px}.pop-illustration .b2{left:34px;top:26px;transform:scale(.78);background:linear-gradient(120deg,#fff9,#e9d4a0 60%,#c9a36c);animation-delay:.6s}
+.pop-illustration .bunny{position:absolute;left:15px;bottom:6px;width:43px;height:43px;border-radius:48% 48% 42% 42%;background:#fffaf0;box-shadow:inset -5px -4px 8px #c9a99555,0 5px 12px #9b665522;z-index:3}
+.pop-illustration .bunny:before,.pop-illustration .bunny:after{content:"";position:absolute;top:-28px;width:13px;height:34px;border-radius:80% 80% 45% 45%;background:linear-gradient(90deg,#fffaf0,#edc5c3);border:1px solid #e8d3c8}
+.pop-illustration .bunny:before{left:5px;transform:rotate(-13deg)}.pop-illustration .bunny:after{right:5px;transform:rotate(13deg)}
+.pop-illustration .bunny i{position:absolute;top:17px;left:12px;width:4px;height:5px;border-radius:50%;background:#76575b}
+.pop-illustration .bunny i:nth-child(2){left:27px}
+.pop-illustration .bunny b{position:absolute;left:19px;top:25px;width:6px;height:4px;border-radius:50%;background:#d88e91}
+@keyframes floaty{to{transform:translateY(-7px) rotate(4deg)}}
+
 @media(max-height:650px){.card3d{height:78vh;width:min(65vw,300px)}.pop-illustration{height:83px;transform:scale(.82);margin:0 auto}.inside .msg{margin-top:8px}}
 </style>
 <style id="firstwish-art-direction">
@@ -81,7 +92,7 @@
   <div class="scene" id="scene">
     <div class="card3d" id="card">
       <div class="page inside">
-        <div class="pop-illustration" aria-hidden="true"><span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span><span class="flame"></span><span class="cake"></span><span class="gift"></span></div>
+        <div class="pop-illustration" aria-hidden="true"><span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span><span class="flame"></span><span class="cake"></span><span class="gift"></span><span class="balloon b1"></span><span class="balloon b2"></span><span class="bunny"><i></i><i></i><b></b></span></div>
         <div class="hbd">Happy Birthday</div>
         <div class="heart">♡</div>
         <div class="big" id="iAge">18</div>
