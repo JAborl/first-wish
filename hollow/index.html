@@ -14,6 +14,9 @@
   .to{ font:600 11px monospace; letter-spacing:.18em; text-transform:uppercase; color:#9c7bd6; }
   .name{ font-size:22px; font-weight:800; color:#5a3fa6; margin:2px 0 10px; }
   .ph{ width:min(48vw,150px); height:min(48vw,150px); object-fit:cover; border-radius:12px; box-shadow:0 6px 16px rgba(90,60,150,.22); border:3px solid #fff; outline:3px solid #e6d9ff; }
+  .inner:has(.ph:not([src])) .ph{visibility:hidden}
+  .inner:has(.ph:not([src])){position:relative}
+  .inner:has(.ph:not([src])):after{content:"✧\A\A A MOMENT\A TO REMEMBER";white-space:pre;position:absolute;top:31%;left:50%;transform:translateX(-50%);width:148px;height:148px;border:1px solid #c7b5e5;background:radial-gradient(circle at 50% 38%,#fff 0 7%,transparent 7.5%),radial-gradient(ellipse at 50% 55%,#d8c8eb 0 25%,transparent 25.5%),linear-gradient(145deg,#f7efff,#e6d8f1);display:grid;place-items:center;text-align:center;color:#8d77ad;font:9px/1.8 monospace;letter-spacing:.15em;box-shadow:0 15px 27px #5e45882e}
   .cap{ margin-top:8px; font:italic 14px Georgia,serif; color:#8a6fc4; }
   .bless{ margin-top:14px; font-size:14.5px; line-height:1.75; color:#3d3a37; max-width:30ch; }
   .from{ margin-top:auto; padding-top:14px; font:italic 14px Georgia,serif; color:#9c7bd6; }
