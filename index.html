@@ -3,150 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>给 TA 准备一份生日惊喜</title>
-<meta name="description" content="做一张会动的生日贺卡，或者一张印着 TA 照片的包装纸。">
+<meta name="theme-color" content="#fff8f1">
+<title>FirstWish — 把心意，做成一份礼物</title>
+<meta name="description" content="用 FirstWish 制作专属互动贺卡与个性化礼物包装纸，让每一份心意都值得被记住。">
 <link rel="stylesheet" href="/lib/ui.css">
 <style>
-.wrap{ max-width:480px; margin:0 auto; }
-.hero{ margin-top:18px; }
-.hero h1{ font-size:30px; line-height:1.22; margin-top:8px; }
-.hero .lead{ font-size:14.5px; color:var(--ink2); margin-top:8px; }
-.art{ height:190px; position:relative; margin:6px 0 16px; }
-.art canvas{ position:absolute; inset:0; width:100%; height:100%; }
-.art .cap{ position:absolute; right:0; bottom:-16px; font:11px var(--mono); letter-spacing:.1em; color:var(--mute); }
-.tools{ display:grid; gap:14px; margin-top:18px; }
-.tool{ display:block; text-decoration:none; color:inherit; background:var(--card); border-radius:18px; overflow:hidden; transition:transform .2s; }
-.tool:hover{ transform:translateY(-2px); }
-.tool .pv{ height:230px; background:var(--tint); position:relative; overflow:hidden; }
-.tool .pv iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; opacity:0; transition:opacity .4s; }
-.tool .pv iframe.on{ opacity:1; }
-.tool .pv canvas{ position:absolute; inset:0; width:100%; height:100%; transition:opacity .6s; }
-.tool .pv .corner{ position:absolute; right:12px; top:10px; z-index:2; font:12px var(--mono); letter-spacing:.1em; color:var(--ink2); background:rgba(255,255,255,.88); padding:3px 7px; border-radius:5px; }
-.tool .in{ padding:16px 18px 18px; }
-.tool h2{ font-size:20px; letter-spacing:-.01em; }
-.tool p{ font-size:14.5px; color:var(--ink2); line-height:1.7; margin-top:4px; }
-.chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.chips span{ font:12.5px var(--mono); letter-spacing:.04em; color:var(--ink2); padding:3px 8px; border-radius:6px; background:var(--bg); }
-.tool .go{ margin-top:14px; }
-.tool .go .arr{ font-family:var(--mono); font-weight:400; }
-.foot{ margin-top:22px; display:flex; justify-content:space-between; gap:12px; font:12.5px var(--mono); color:var(--mute); letter-spacing:.04em; line-height:1.7; }
-@media (min-width: 860px){
-  body{ padding:28px 48px 44px; }
-  .wrap{ max-width:1180px; }
-  .hero{ display:grid; grid-template-columns:1fr 1.05fr; gap:28px; align-items:end; margin-top:14px; }
-  .hero h1{ font-size:46px; line-height:1.15; margin-top:10px; }
-  .hero .lead{ font-size:16px; }
-  .art{ height:240px; margin:0; } .art .cap{ bottom:-4px; }
-  .tools{ grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
-  .tool .pv{ height:300px; }
-  .tool .in{ display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:end; padding:18px 20px 20px; }
-  .tool .go{ width:auto; margin-top:0; padding:11px 18px; }
+:root{--cream:#fff8f1;--paper:#fffdf9;--peach:#f7d8c8;--pink:#edb8b7;--rose:#c97e82;--lilac:#d9d2ef;--lav:#9b8fc2;--mint:#d7e8dc;--ink:#453b42;--muted:#897b7b;--line:#eee2d9;--serif:Georgia,"Noto Serif SC","Songti SC",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.page{position:relative;overflow:hidden;min-height:100vh;background:radial-gradient(ellipse at 8% 7%,rgba(249,218,203,.55),transparent 31%),radial-gradient(ellipse at 94% 17%,rgba(221,214,243,.55),transparent 30%),linear-gradient(180deg,#fffaf5 0%,#fff8f1 55%,#fbf4ed 100%)}
+.page:before,.page:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.42}
+.page:before{width:280px;height:280px;left:-190px;top:36%;background:#f2c9bd}
+.page:after{width:330px;height:330px;right:-240px;top:58%;background:#dcd3f0}
+.shell{position:relative;z-index:1;max-width:1240px;margin:auto;padding:25px 34px 54px}
+.nav{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(216,194,181,.48)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:12px 12px 14px 14px;display:grid;place-items:center;background:linear-gradient(145deg,#efc0b6,#d98e91);color:#fff;font:italic 21px var(--serif);box-shadow:inset 2px 2px 5px rgba(255,255,255,.65),0 5px 12px rgba(186,126,124,.18);transform:rotate(-5deg)}
+.brand-name{font:600 19px var(--serif);letter-spacing:.02em}
+.nav-right{display:flex;align-items:center;gap:27px}
+.nav-right a{font-size:12px;color:#817477;text-decoration:none;transition:color .2s}
+.nav-right a:hover{color:var(--rose)}
+.nav-right .nav-cta{padding:10px 17px;border-radius:99px;background:#493f48;color:white;box-shadow:0 5px 12px rgba(73,63,72,.13)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;min-height:530px;padding:54px 0 40px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#b47b7c;font-size:10px;font-weight:700;letter-spacing:.2em}
+.eyebrow:before{content:"";width:23px;height:1px;background:currentColor}
+.hero h1{font:500 clamp(43px,5.5vw,69px)/1.18 var(--serif);letter-spacing:-.055em;margin:19px 0 17px;color:#4c4047}
+.hero h1 em{font-style:normal;color:#c27f83;position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:2px;right:0;bottom:-4px;height:8px;background:linear-gradient(90deg,rgba(238,190,181,.0),rgba(238,190,181,.65),rgba(238,190,181,0));border-radius:50%;transform:rotate(-2deg)}
+.lead{font-size:14px;line-height:2;color:#897d7c;max-width:430px}
+.hero-actions{display:flex;align-items:center;gap:16px;margin-top:27px;flex-wrap:wrap}
+.primary-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:99px;background:#4c4149;color:#fff;text-decoration:none;font-size:12px;box-shadow:0 9px 20px rgba(76,65,73,.15);transition:transform .2s,box-shadow .2s}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 13px 25px rgba(76,65,73,.2)}
+.primary-btn span{font-size:17px;color:#f4c9bd}
+.text-link{font-size:12px;color:#8b7e7c;text-decoration:none}
+.trust{display:flex;gap:17px;flex-wrap:wrap;margin-top:28px;color:#a3938d;font-size:10px}
+.trust span{display:flex;align-items:center;gap:6px}.trust i{font-style:normal;color:#c98b8c}
+.hero-art{height:420px;position:relative;display:grid;place-items:center;isolation:isolate}
+.art-glow{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(241,214,207,.75) 0%,rgba(232,222,238,.45) 52%,rgba(255,248,241,0) 72%);z-index:-2}
+.art-orbit{position:absolute;width:410px;height:210px;border:1px solid rgba(189,160,175,.28);border-radius:50%;transform:rotate(-24deg);z-index:-1}
+.art-orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#d9a6a5;top:20px;right:65px;box-shadow:0 0 0 7px rgba(217,166,165,.13)}
+.gift-scene{position:relative;width:320px;height:310px;perspective:850px;animation:giftFloat 6s ease-in-out infinite}
+.gift-shadow{position:absolute;width:235px;height:40px;left:43px;bottom:26px;border-radius:50%;background:rgba(126,94,101,.15);filter:blur(15px);transform:rotate(-8deg)}
+.gift-box{position:absolute;width:205px;height:153px;left:58px;top:117px;border-radius:13px 13px 20px 20px;background:linear-gradient(135deg,#e9a8a4 0%,#d88c91 50%,#c77c83 100%);transform:rotateX(-8deg) rotateY(-17deg) rotateZ(-7deg);box-shadow:inset 13px 9px 20px rgba(255,255,255,.3),inset -12px -12px 22px rgba(130,64,81,.13),16px 22px 35px rgba(151,99,103,.2)}
+.gift-box:before{content:"";position:absolute;left:84px;top:0;width:38px;height:100%;background:linear-gradient(90deg,#f7d8c1,#fff0dc 48%,#e9c2ad);box-shadow:inset 1px 0 3px rgba(255,255,255,.7)}
+.gift-lid{position:absolute;z-index:3;width:226px;height:43px;left:47px;top:100px;border-radius:10px;background:linear-gradient(135deg,#f3c5b7,#e8a6a5 62%,#d98f94);transform:rotateX(13deg) rotateY(-17deg) rotateZ(-7deg);box-shadow:inset 8px 7px 12px rgba(255,255,255,.42),7px 11px 16px rgba(137,80,89,.16)}
+.gift-lid:after{content:"";position:absolute;left:94px;top:0;width:37px;height:100%;background:linear-gradient(90deg,#f8e5d0,#fff3e1,#e8c7ad)}
+.ribbon-loop{position:absolute;z-index:4;left:132px;top:40px;width:68px;height:83px;border:15px solid #f4d9bd;border-radius:75% 75% 18% 75%;transform:rotate(19deg);filter:drop-shadow(3px 5px 3px rgba(135,89,83,.12));box-shadow:inset 3px 3px 5px rgba(255,255,255,.7)}
+.ribbon-loop.two{left:181px;top:40px;transform:scaleX(-1) rotate(19deg);border-color:#f7e3ca}
+.ribbon-knot{position:absolute;z-index:5;left:169px;top:91px;width:27px;height:25px;border-radius:9px 13px 9px 13px;background:linear-gradient(135deg,#fff0d9,#e6bd9e);transform:rotate(25deg);box-shadow:3px 5px 7px rgba(126,84,72,.18)}
+.pearl{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#f9e4db 20%,#d9b4c7 64%,#a98eaa 100%);box-shadow:inset -4px -5px 8px rgba(100,73,100,.13),0 8px 16px rgba(132,105,125,.14)}
+.p1{width:37px;height:37px;right:35px;top:72px}.p2{width:19px;height:19px;left:24px;top:178px;background:radial-gradient(circle at 30% 25%,#fff,#e7e3f7 30%,#aaa2d0 75%)}
+.p3{width:13px;height:13px;right:60px;bottom:65px;background:radial-gradient(circle at 30% 25%,#fff,#f6d9a9 55%,#d8a87c)}
+.star{position:absolute;color:#c99c9b;text-shadow:0 2px 8px rgba(201,156,155,.3);animation:twinkle 3.2s ease-in-out infinite}
+.st1{left:42px;top:69px;font-size:24px}.st2{right:20px;top:190px;font-size:17px;animation-delay:1s}.st3{left:81px;bottom:50px;font-size:14px;animation-delay:1.7s}
+.art-note{position:absolute;bottom:4px;right:15px;font:italic 12px var(--serif);color:#a78e8e;letter-spacing:.04em}
+.section{padding:26px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.2em;color:#b98283;font-weight:700}
+.section-head h2{font:500 27px var(--serif);margin:7px 0 0}
+.section-head p{font-size:12px;color:#9a8c88;margin:0 0 3px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.tool{display:block;min-width:0;text-decoration:none;background:rgba(255,253,249,.86);border:1px solid #eee2da;border-radius:17px;overflow:hidden;box-shadow:0 9px 26px rgba(126,91,78,.045);transition:transform .25s,box-shadow .25s,border-color .25s}
+.tool:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(126,91,78,.1);border-color:#e3c9c1}
+.preview{height:250px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#f2e6ed,#e7e0ee 62%,#d8dbe9)}
+.preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.preview iframe.on{opacity:1}
+.preview canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+.corner{position:absolute;z-index:4;left:15px;top:14px;padding:6px 9px;border:1px solid rgba(255,255,255,.7);border-radius:99px;background:rgba(255,253,249,.72);backdrop-filter:blur(8px);font:9px var(--sans);letter-spacing:.12em;color:#8e7a7c}
+.tool-copy{padding:20px 21px 22px}
+.tool-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.tool h3{font:500 22px var(--serif);margin:0}
+.arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid #eadbd3;border-radius:50%;font-size:17px;color:#bd8083;transition:background .2s,color .2s}
+.tool:hover .arrow{background:#c77f83;color:white}
+.tool-copy p{margin:9px 0 14px;color:#938583;font-size:12px;line-height:1.9;max-width:480px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tags span{padding:5px 9px;background:#f8eee8;border-radius:99px;color:#a18680;font-size:10px}
+.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:33px;padding-top:18px;border-top:1px solid #ecdfd7;color:#aa9992;font-size:10px;letter-spacing:.04em}
+.footer strong{font:600 16px var(--serif);color:#8e7074}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1deg)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+@media(max-width:760px){
+ .shell{padding:15px 17px 34px}.nav{height:52px}.nav-right{gap:13px}.nav-right a{font-size:10px}.nav-right .nav-cta{padding:8px 12px}
+ .hero{grid-template-columns:1fr;gap:0;padding:39px 0 25px}.hero-copy{order:1}.hero-art{order:0;height:280px;margin-bottom:18px}.hero h1{font-size:45px;margin:14px 0}.lead{font-size:13px}
+ .art-glow{width:260px;height:260px}.art-orbit{width:290px;height:150px}.gift-scene{transform:scale(.78)}.p1{right:9%;top:36px}
+ .hero-actions{margin-top:21px}.trust{margin-top:21px}
+ .section-head{align-items:start;flex-direction:column;gap:6px}.section-head h2{font-size:24px}.tools{grid-template-columns:1fr;gap:14px}.preview{height:215px}.tool-copy{padding:17px 18px 19px}
+ .footer{align-items:flex-start;flex-direction:column;gap:7px}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><span>BIRTHDAY KIT</span><span>01 贺卡　02 包装纸</span></div>
-  <header class="hero">
-    <div>
-      <div class="idx" style="letter-spacing:.12em;color:var(--mute)">FOR SOMEONE YOU LIKE</div>
-      <h1>给 TA 准备一份<br>生日惊喜</h1>
-      <div class="lead">一张会动的贺卡，或者一张印着 TA 照片的包装纸。</div>
+<div class="page">
+<div class="shell">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="/" aria-label="FirstWish 首页"><span class="brand-mark">F</span><span class="brand-name">FirstWish</span></a>
+    <div class="nav-right"><a href="#create">探索作品</a><a href="#about">关于我们</a><a class="nav-cta" href="#create">开始创作 ↗</a></div>
+  </nav>
+
+  <header class="hero" id="about">
+    <div class="hero-copy">
+      <div class="eyebrow">A LITTLE MAGIC, MADE BY YOU</div>
+      <h1>让心意，<br><em>变成看得见的惊喜。</em></h1>
+      <p class="lead">把想说的话、想送出的祝福，变成一份独一无二的小礼物。制作一张会动的贺卡，或设计专属于 TA 的包装纸，让平凡的日子也闪闪发光。</p>
+      <div class="hero-actions"><a class="primary-btn" href="#create">开始制作 <span>↗</span></a><a class="text-link" href="#create">看看可以创造什么 →</a></div>
+      <div class="trust"><span><i>✦</i> 简单上手</span><span><i>✦</i> 专属定制</span><span><i>✦</i> 一键分享</span></div>
     </div>
-    <div class="art" aria-hidden="true"><canvas id="giftArt"></canvas><div class="cap">FIG. 01 — GIFT, IN GLYPHS</div></div>
+    <div class="hero-art" aria-label="漂浮的立体礼物盒与梦幻装饰">
+      <div class="art-glow"></div><div class="art-orbit"></div>
+      <div class="gift-scene" aria-hidden="true"><div class="gift-shadow"></div><div class="gift-box"></div><div class="gift-lid"></div><div class="ribbon-loop"></div><div class="ribbon-loop two"></div><div class="ribbon-knot"></div></div>
+      <span class="pearl p1"></span><span class="pearl p2"></span><span class="pearl p3"></span>
+      <span class="star st1">✧</span><span class="star st2">✦</span><span class="star st3">✳</span>
+      <div class="art-note">A little gift, a lot of feeling.</div>
+    </div>
   </header>
-  <main class="tools">
-    <a class="tool" href="/card/">
-      <div class="pv" id="cardShot"><span class="corner">01 / CARD</span></div>
-      <div class="in"><div>
-        <h2>做一张生日贺卡</h2>
-        <p>填上名字和祝福，生成一条链接发给 TA，点开就能翻、能玩。</p>
-        <div class="chips"><span>3D 立体</span><span>星星许愿</span><span>小狗送礼物</span><span>放照片</span></div>
-      </div><div class="go">去做贺卡 <span class="arr">→</span></div></div>
-    </a>
-    <a class="tool" href="/wrap/">
-      <div class="pv" id="wrapShot"><span class="corner">02 / WRAPPING PAPER</span></div>
-      <div class="in"><div>
-        <h2>做一张包装纸</h2>
-        <p>选花纹、放 TA 的照片，下载 PDF 拿去打印，包一份独一无二的礼物。</p>
-        <div class="chips"><span>自动抠头像</span><span>11 款花纹</span><span>A4 / A3</span></div>
-      </div><div class="go">去做包装纸 <span class="arr">→</span></div></div>
-    </a>
+
+  <main class="section" id="create">
+    <div class="section-head"><div><div class="kicker">MAKE IT PERSONAL</div><h2>挑一种方式，送出你的心意</h2></div><p>从灵感到成品，只需要几分钟。</p></div>
+    <section class="tools" aria-label="礼物制作工具">
+      <a class="tool" href="/card/">
+        <div class="preview" id="cardShot"><span class="corner">01 / INTERACTIVE CARD</span></div>
+        <div class="tool-copy"><div class="tool-top"><h3>制作一张专属贺卡</h3><span class="arrow">↗</span></div>
+          <p>挑选喜欢的互动模板，写下名字与祝福。生成专属链接，让 TA 亲手打开这份惊喜。</p>
+          <div class="tags"><span>互动动画</span><span>多款模板</span><span>专属祝福</span></div>
+        </div>
+      </a>
+      <a class="tool" href="/wrap/">
+        <div class="preview" id="wrapShot"><span class="corner">02 / CUSTOM GIFT WRAP</span></div>
+        <div class="tool-copy"><div class="tool-top"><h3>设计一张专属包装纸</h3><span class="arrow">↗</span></div>
+          <p>选择喜欢的图案，加入 TA 的照片，制作可打印的包装纸，让礼物从外到内都独一无二。</p>
+          <div class="tags"><span>照片定制</span><span>多款花纹</span><span>PDF 打印</span></div>
+        </div>
+      </a>
+    </section>
   </main>
-  <div class="foot"><span>内容在你手机上加密后才上传 · 链接 7 天后自动失效</span><span>2026</span></div>
+  <footer class="footer"><strong>FirstWish</strong><span>让每一份心意，都有自己的模样。</span><span>MADE WITH LOVE · FOR SOMEONE SPECIAL</span></footer>
+</div>
 </div>
 <script src="/lib/wrap-pattern.js"></script>
 <script>
 (() => {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const fit = (c, el) => { const r = el.getBoundingClientRect(); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); return [c.width, c.height]; };
-  // 先画一个有明暗的礼物盒，再按格子深浅换成符号（半调）
-  function giftShape(g, w, h){
-    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-    const s = h / 330, cx = w * .5, y0 = h * .6;
-    const box = (x, y, bw, bh, a, b) => { const gr = g.createLinearGradient(x, y, x + bw, y + bh); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(x, y, bw, bh); };
-    g.save(); g.translate(cx, y0); g.scale(s, s);
-    const sh = g.createRadialGradient(0, 112, 5, 0, 112, 170); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = sh; g.fillRect(-190, 92, 380, 46);
-    box(-118, -36, 236, 140, '#a2a2a2', '#5c5c5c');
-    box(-132, -78, 264, 46, '#8c8c8c', '#505050');
-    box(-20, -78, 40, 182, '#000', '#111');
-    box(-132, -62, 264, 15, '#000', '#111');
-    for (const k of [-1, 1]){
-      g.save(); g.translate(k * 56, -118); g.rotate(k * -.38);
-      g.beginPath(); g.ellipse(0, 0, 60, 36, 0, 0, 6.28);
-      const rg = g.createRadialGradient(-k * 14, -10, 4, 0, 0, 64); rg.addColorStop(0, '#9a9a9a'); rg.addColorStop(1, '#101010');
-      g.fillStyle = rg; g.fill();
-      g.beginPath(); g.ellipse(4 * k, 0, 26, 12, 0, 0, 6.28); g.fillStyle = '#fff'; g.fill(); g.restore();
-      g.save(); g.translate(k * 34, -60); g.rotate(k * .5); g.fillStyle = '#151515'; g.fillRect(-9, 0, 18, 58); g.restore();
-    }
-    g.beginPath(); g.arc(0, -104, 22, 0, 6.28); g.fillStyle = '#000'; g.fill(); g.restore();
-    g.fillStyle = '#222';
-    for (const [x, y, r] of [[.14, .2, 13], [.86, .18, 10], [.9, .58, 7], [.09, .66, 8], [.72, .08, 6], [.27, .08, 5]]) {
-      g.save(); g.translate(x * w, y * h); g.beginPath();
-      for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, rr = i % 2 ? r * s * .32 : r * s; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
-      g.fill(); g.restore();
-    }
-  }
-  function glyphArt(canvas, shape, cell){
-    const [w, h] = fit(canvas, canvas.parentElement); if (!w || !h) return;
-    const off = document.createElement('canvas'); off.width = w; off.height = h;
-    const g = off.getContext('2d'); shape(g, w, h);
-    const px = g.getImageData(0, 0, w, h).data, c = canvas.getContext('2d');
-    c.clearRect(0, 0, w, h);
-    const S = cell * dpr, GL = ['', '·', '·', '+', '○', '□', '▲', '■'];
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    for (let y = S / 2; y < h; y += S) for (let x = S / 2; x < w; x += S){
-      let sum = 0, n = 0;
-      for (let dy = -S / 3; dy <= S / 3; dy += S / 3) for (let dx = -S / 3; dx <= S / 3; dx += S / 3){
-        const i = (Math.min(h - 1, Math.round(y + dy)) * w + Math.min(w - 1, Math.round(x + dx))) * 4; sum += px[i]; n++;
-      }
-      const dark = 1 - sum / n / 255, k = Math.min(GL.length - 1, Math.floor(dark * GL.length * 1.05));
-      if (!k) continue;
-      if (k === GL.length - 1){ c.fillStyle = '#1765f5'; c.fillRect(x - S * .36, y - S * .36, S * .72, S * .72); continue; }
-      c.fillStyle = k <= 2 ? '#a9c3f2' : k <= 4 ? '#5f93f0' : '#1765f5';
-      c.font = `${S * (k <= 2 ? .9 : .78)}px ${getComputedStyle(document.body).getPropertyValue('--mono')}`;
-      c.fillText(GL[k], x, y + S * .04);
-    }
-  }
-  glyphArt(document.getElementById('giftArt'), giftShape, 7);
-  let lastW = innerWidth;
-  addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40){ lastW = innerWidth; glyphArt(document.getElementById('giftArt'), giftShape, 7); } });
-
-  // 01 贺卡：把 3D 贺卡 iframe 嵌进来当预览
   const shot = document.getElementById('cardShot');
-  const f = document.createElement('iframe'); f.title = '贺卡预览'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-  f.src = '/popup/?preview'; shot.prepend(f);
-  const show = () => f.classList.add('on'); setTimeout(show, 5000);
-  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.type !== 'card-ready' || e.source !== f.contentWindow) return; setTimeout(show, 200); });
-
-  // 02 包装纸：几款花纹轮流淡入淡出
+  const frame = document.createElement('iframe');
+  frame.title = '互动贺卡模板预览'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
+  frame.src = '/popup/?preview'; shot.prepend(frame);
+  const reveal = () => frame.classList.add('on');
+  const fallback = setTimeout(reveal, 6500);
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== 'card-ready') return;
+    clearTimeout(fallback); setTimeout(reveal, 180);
+  });
   const WP = window.WrapPattern, box = document.getElementById('wrapShot');
-  const keys = WP.KEYS.slice(0, 8); const cache = {};
-  function paint(k){ if (cache[k]) return cache[k]; const r = box.getBoundingClientRect(); const pxmm = 2.6 * dpr; const c = WP.toCanvas({ style: k }, pxmm, r.width * dpr / pxmm, r.height * dpr / pxmm, 6, 4); c.style.opacity = 0; return cache[k] = c; }
-  let i = 0, cur = null;
-  function next(){ const c = paint(keys[i % keys.length]); i++; box.insertBefore(c, box.querySelector('.corner')); requestAnimationFrame(() => { c.style.opacity = 1; if (cur && cur !== c) cur.style.opacity = 0; cur = c; }); }
-  next(); setInterval(next, 2600);
+  if (!WP || !box) return;
+  const keys = WP.KEYS.slice(0, 8); let index = 0, current = null;
+  const cache = new Map();
+  function getPattern(key) {
+    if (cache.has(key)) return cache.get(key);
+    const rect = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), unit = 2.5 * dpr;
+    const canvas = WP.toCanvas({style:key}, unit, rect.width*dpr/unit, rect.height*dpr/unit, 6, 4);
+    canvas.style.opacity = '0'; canvas.style.transition = 'opacity .6s'; cache.set(key, canvas); return canvas;
+  }
+  function rotatePattern() {
+    const canvas = getPattern(keys[index++ % keys.length]); box.insertBefore(canvas, box.querySelector('.corner'));
+    requestAnimationFrame(() => { canvas.style.opacity = '1'; if (current && current !== canvas) current.style.opacity = '0'; current = canvas; });
+  }
+  rotatePattern(); setInterval(rotatePattern, 3000);
 })();
 </script>
 </body>

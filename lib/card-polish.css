@@ -1,0 +1,73 @@
+/* FirstWish card finishing pass — tactile, editorial, responsive */
+:root{color-scheme:light}
+#stage{isolation:isolate}
+#stage canvas{pointer-events:none}
+.openbtn{
+  bottom:max(26px,env(safe-area-inset-bottom))!important;
+  min-width:148px;padding:13px 23px!important;border:1px solid #ffffffa8!important;
+  border-radius:999px!important;font:600 13px/1.2 system-ui,sans-serif!important;
+  letter-spacing:.06em;box-shadow:0 12px 34px #17142630, inset 0 1px #ffffff!important;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease!important;
+}
+.openbtn:active{transform:translateX(-50%) scale(.97)}
+.boot{font-size:13px;letter-spacing:.04em;backdrop-filter:blur(12px)}
+.tip,.hint{max-width:calc(100vw - 36px);white-space:nowrap;letter-spacing:.04em;box-shadow:0 8px 28px #20182b16}
+button{ -webkit-tap-highlight-color:transparent }
+img{ -webkit-user-drag:none }
+/* 01 — Heirloom photo card */
+#stage:has(.card3d){background-image:radial-gradient(ellipse at 50% 50%,#fff9ee00 38%,#9a69501a 100%)}
+.card3d{filter:drop-shadow(0 28px 36px #4e302b38)}
+.card3d .inside{border:1px solid #e9d9c3}
+.card3d .msg{max-width:25ch}
+.card3d .cover{backface-visibility:hidden}
+.polaroid{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card3d:not(.open) .polaroid{transform:rotate(-2deg) translateY(-2px)}
+.card3d .polaroid img{background:#eee5dc}
+/* 02 — Celestial wish */
+#stage:has(.reveal){background-image:radial-gradient(ellipse at 50% 100%,#d8c2ff20,transparent 52%)}
+.reveal{box-sizing:border-box;max-height:72dvh;overflow:auto}
+.reveal .name{overflow-wrap:anywhere}
+.reveal .line{max-width:28ch;margin-left:auto;margin-right:auto}
+#cv{touch-action:none}
+/* 03 — Little companion */
+#stage:has(#pName){background-image:radial-gradient(ellipse at 50% 100%,#fff9e8 0,transparent 56%)}
+.panel{box-sizing:border-box;max-height:min(48dvh,360px);overflow:auto;padding-bottom:max(26px,env(safe-area-inset-bottom))!important;
+  border:1px solid #fff9!important;border-bottom:0!important;box-shadow:0 -16px 50px #805b3d24!important}
+.panel .name{overflow-wrap:anywhere}
+.panel .bless{max-width:34ch;margin-left:auto;margin-right:auto}
+.tip{top:max(24px,env(safe-area-inset-top))!important}
+/* 04 — Dream doors */
+.card{filter:drop-shadow(0 28px 34px #4a347333)}
+.inner{box-sizing:border-box;border:1px solid #fff!important}
+.inner .name{overflow-wrap:anywhere}
+.inner .bless{max-width:28ch}
+.door{background:linear-gradient(145deg,#f5edff 0%,#cdb9f4 38%,#9275ce 100%)!important;
+  box-shadow:inset 0 0 0 9px #ffffff20,inset 0 0 0 10px #fff9}
+.door:after{content:"✧";align-items:center;justify-content:center;color:#fff7;font:70px Georgia,serif;
+  text-shadow:0 8px 24px #60468a55}
+.dl:after{content:"✦"}
+.dr:after{content:"✧"}
+.seal{border:1px solid #e7d6ff!important;box-shadow:0 8px 22px #4d367344!important}
+/* 05 — Memory book */
+.book{perspective:1800px}
+.spread{border:1px solid #eadcc9}
+.pg{min-width:0;overflow:hidden}
+.pg .cap,.pg .bless{overflow-wrap:anywhere}
+.cover{backface-visibility:hidden}
+#fx{pointer-events:none}
+/* Small screens and reduced motion */
+@media(max-width:520px){
+  .openbtn{bottom:max(18px,env(safe-area-inset-bottom))!important}
+  .reveal{width:min(88%,370px);padding:25px 20px 22px}
+  .panel{width:min(92%,390px);border-radius:24px 24px 0 0!important}
+  .card{width:min(86vw,340px);height:min(100vw,420px)}
+  .book{width:min(94vw,460px)}
+}
+@media(max-height:620px){
+  .openbtn{bottom:12px!important;padding:10px 18px!important}
+  .panel{max-height:42dvh}
+  .reveal{padding:18px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

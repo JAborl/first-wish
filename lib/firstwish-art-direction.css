@@ -1,0 +1,118 @@
+/* FIRSTWISH — new art direction system. Each experience has its own visual world. */
+:root{--fw-ink:#171923;--fw-serif:"Iowan Old Style",Georgia,"Noto Serif SC",serif}
+#stage{overflow:hidden}
+#stage:before{z-index:0}
+#stage .scene,#stage #cv,#stage #fx{position:absolute}
+.openbtn{z-index:12!important;min-width:156px!important;padding:14px 24px!important;border-radius:5px!important;font:700 10px/1.2 ui-monospace,monospace!important;letter-spacing:.2em!important;text-transform:uppercase;backdrop-filter:blur(18px);transition:transform .3s,background .3s!important}
+.openbtn:hover{transform:translateX(-50%) translateY(-3px)!important}
+.boot{z-index:20!important}
+
+/* 01 — THE BIRTHDAY ISSUE: ink, vermilion, oversized editorial typography */
+body:has(.card3d) #stage{background:radial-gradient(ellipse at 50% 45%,#482b39 0,#211b29 56%,#11131d 100%)!important}
+body:has(.card3d) #stage:before{inset:0!important;opacity:1!important;background:linear-gradient(90deg,transparent 49.8%,#ffffff0b 50%,transparent 50.2%),radial-gradient(circle at 15% 20%,#e7b36a88 0 1px,transparent 2px),radial-gradient(circle at 85% 80%,#e7b36a66 0 1px,transparent 2px)!important;background-size:auto,90px 90px,130px 130px!important}
+body:has(.card3d) .card3d{width:min(76vw,390px)!important;height:min(112vw,510px)!important;max-height:74vh!important;filter:drop-shadow(0 42px 70px #05040caa)}
+body:has(.card3d) .cover{background:linear-gradient(150deg,#ff5a3d 0%,#df352d 46%,#8d2535 100%)!important;border:0!important;color:#fff8e9}
+body:has(.card3d) .cover:before{inset:17px!important;border:1px solid #ffd5a77a!important;border-radius:0!important;box-shadow:inset 0 0 0 7px #ffffff0b!important}
+body:has(.card3d) .cover:after{content:"THE BIRTHDAY ISSUE  /  FW—001"!important;color:#ffe3c5!important;bottom:35px!important;font-size:8px!important;letter-spacing:.28em!important}
+body:has(.card3d) .polaroid{background:transparent!important;border:0!important;box-shadow:none!important;transform:rotate(-4deg) scale(1.06)!important;padding:0!important}
+body:has(.card3d) .polaroid:not(.has-photo){width:74%!important;min-height:270px!important;background:linear-gradient(145deg,#f4c7a0,#e68c74)!important;display:grid!important;place-items:center!important}
+body:has(.card3d) .polaroid:not(.has-photo):before{inset:0!important;background:linear-gradient(145deg,#ffd9ae,#ee967a)!important;border:0!important}
+body:has(.card3d) .polaroid:not(.has-photo):after{content:"MAKE A WISH\A THEN MAKE IT COUNT."!important;top:40%!important;color:#762b36!important;font:900 19px/1.5 Georgia,serif!important;letter-spacing:.04em!important}
+body:has(.card3d) .polaroid img{width:min(58vw,225px)!important;height:min(64vw,260px)!important;object-fit:cover}
+body:has(.card3d) .caphint{color:#ffe3c5!important;letter-spacing:.3em!important}
+body:has(.card3d) .inside{background:linear-gradient(145deg,#fff4df,#f4d7bd)!important;border:0!important}
+body:has(.card3d) .inside:before{inset:15px!important;border:1px solid #b65c4c!important;border-radius:0!important}
+body:has(.card3d) .inside .big{font:italic 500 clamp(70px,18vw,100px)/.9 var(--fw-serif)!important;color:#c43b36!important}
+body:has(.card3d) .inside .hbd{color:#a24c43!important;letter-spacing:.35em!important}
+body:has(.card3d) .inside .msg{font:16px/1.9 var(--fw-serif)!important;color:#573b3c!important}
+body:has(.card3d) .openbtn{background:#f8d7b3!important;color:#762d36!important;border:1px solid #ffebd4!important}
+
+/* 02 — ORBITAL LETTER: immersive planetarium with a luminous message */
+body:has(.reveal) #stage{background:radial-gradient(ellipse at 50% 55%,#303b70 0,#171d3b 48%,#080d20 100%)!important}
+body:has(.reveal) #stage:before{content:"";inset:0!important;background:radial-gradient(ellipse at 50% 52%,#a4b9ff1b,transparent 35%),radial-gradient(circle at 18% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 76% 70%,#b9d7ff 0 1px,transparent 2px),radial-gradient(circle at 60% 14%,#ffe6b2 0 1px,transparent 2px)!important;background-size:auto,110px 110px,170px 170px,230px 230px!important}
+body:has(.reveal) #stage:after{width:min(82vw,580px)!important;height:min(82vw,580px)!important;top:49%!important;border:1px solid #a9c4ff38!important;box-shadow:0 0 0 24px #a9c4ff09,0 0 0 74px #a9c4ff06,0 0 100px #7189ed24,inset 0 0 80px #9db7ff12!important}
+body:has(.reveal) #cv{filter:drop-shadow(0 0 17px #9fc5ff99)!important}
+body:has(.reveal) .reveal{width:min(82%,430px)!important;border-radius:2px!important;background:linear-gradient(145deg,#17264be8,#10172feF)!important;border:1px solid #a8c9ed80!important;box-shadow:0 28px 100px #020714a6,inset 0 0 0 7px #ffffff08!important;padding:42px 30px!important}
+body:has(.reveal) .reveal:before{color:#f6d99c!important;letter-spacing:.42em!important}
+body:has(.reveal) .reveal .name{font-size:clamp(30px,7vw,42px)!important;color:#fff1cb!important;letter-spacing:.08em!important}
+body:has(.reveal) .reveal .line{font-size:16px!important;color:#d9e6ff!important}
+body:has(.reveal) .reveal .from{color:#f0cb8d!important}
+body:has(.reveal) .tip{background:#0d173bbd!important;border:1px solid #b3caff70!important;border-radius:3px!important;color:#e9efff!important;letter-spacing:.2em!important}
+body:has(.reveal) .tip:before{content:"✧  ";color:#f6d99c}
+ 
+/* 03 — LITTLE SUN: playful art-toy world, citrus and soft sculptural surfaces */
+body:has(#pName) #stage{background:radial-gradient(ellipse at 50% 5%,#fff6c9 0,#f5e9a9 42%,#a9c7a0 100%)!important}
+body:has(#pName) #stage:before{inset:0!important;background:radial-gradient(circle at 12% 20%,#fff 0 3px,transparent 4px),radial-gradient(circle at 84% 30%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 15% 78%,#789d7455 0 3px,transparent 4px)!important;background-size:150px 160px!important}
+body:has(#pName) #cv{filter:drop-shadow(0 22px 26px #6b785044)!important}
+body:has(#pName) .panel{width:min(88%,420px)!important;bottom:26px!important;border-radius:7px!important;background:#fffdf0!important;border:1px solid #fff!important;outline:2px solid #8aa879!important;box-shadow:0 24px 65px #405b3b40!important;padding:30px 28px 27px!important}
+body:has(#pName) .panel:before{background:#fffdf0!important;border-color:#8aa879!important}
+body:has(#pName) .panel:after{content:"✳  LITTLE SUN CLUB"!important;color:#a1b66e!important;top:17px!important;right:20px!important;font:8px ui-monospace,monospace!important;letter-spacing:.12em}
+body:has(#pName) .panel .to{color:#82965f!important;letter-spacing:.3em!important}
+body:has(#pName) .panel .name{font-size:clamp(28px,7vw,38px)!important;color:#3d5945!important}
+body:has(#pName) .panel .bless{font-size:16px!important;color:#596c54!important}
+body:has(#pName) .panel .from{color:#a17b49!important}
+body:has(#pName) .tip{background:#fffde8e8!important;border:1px solid #fff!important;color:#637b55!important;border-radius:4px!important;letter-spacing:.14em!important}
+ 
+/* 04 — PORTAL GARDEN: twin architectural doors, deep jade and electric mint */
+body:has(.door) #stage{background:radial-gradient(ellipse at 50% 48%,#28645a 0,#123b3c 50%,#071f2a 100%)!important}
+body:has(.door) #stage:before{inset:0!important;background:linear-gradient(120deg,transparent 0 48%,#b6f5d31a 49%,transparent 50%),radial-gradient(circle at 20% 18%,#d9ffe0 0 1px,transparent 2px),radial-gradient(circle at 82% 76%,#a8f4d4 0 1px,transparent 2px)!important;background-size:auto,120px 120px,170px 170px!important}
+body:has(.door) .card{width:min(82vw,390px)!important;height:min(112vw,510px)!important;filter:drop-shadow(0 35px 70px #031b22aa)!important}
+body:has(.door) .inner{background:linear-gradient(145deg,#f4fff1,#d8f2df)!important;border:0!important;border-radius:2px!important;box-shadow:inset 0 0 0 10px #e6f6e8,inset 0 0 0 11px #83b99c!important}
+body:has(.door) .inner:before{content:"THE SECRET GARDEN  /  04"!important;color:#568c75!important;letter-spacing:.28em!important}
+body:has(.door) .to{color:#558b74!important}
+body:has(.door) .name{color:#174e48!important;font-size:30px!important}
+body:has(.door) .ph{border-radius:3px!important;border:7px solid #fff!important;outline:1px solid #a1c9a9!important;box-shadow:0 20px 35px #315c4530!important}
+body:has(.door) .cap{color:#618b72!important}
+body:has(.door) .bless{color:#345c50!important;font-size:15px!important}
+body:has(.door) .from{color:#5c927a!important}
+body:has(.door) .door{background:linear-gradient(145deg,#74d1a6 0,#278d7c 48%,#135c61 100%)!important;box-shadow:inset 0 0 0 10px #c2f2d222,inset 0 0 0 11px #c7f3d477!important}
+body:has(.door) .door:before{inset:24px!important;border:1px solid #d8ffe080!important;border-radius:180px 180px 2px 2px!important;box-shadow:inset 0 0 0 8px #ffffff0b!important}
+body:has(.door) .door:after{content:"✧"!important;font-size:74px!important;color:#f5ffda!important;text-shadow:0 0 35px #d6ffb8!important}
+body:has(.door) .seal{width:82px!important;height:82px!important;background:radial-gradient(circle,#f5ffe8,#b9e6ce)!important;border:1px solid #dffff0!important;color:#236a60!important}
+body:has(.door) .openbtn{background:#e9ffed!important;color:#14564f!important;border:1px solid #b8ebcf!important}
+ 
+/* 05 — ARCHIVE NO. 05: cobalt book object, paper and foil */
+body:has(.book) #stage{background:radial-gradient(ellipse at 50% 35%,#344b85 0,#1b2850 52%,#0b142c 100%)!important}
+body:has(.book) #stage:before{inset:0!important;background:radial-gradient(circle at 14% 18%,#f7d78b 0 1px,transparent 2px),radial-gradient(circle at 84% 75%,#b7d7ff 0 1px,transparent 2px),linear-gradient(90deg,transparent 49.9%,#ffffff0a 50%,transparent 50.1%)!important;background-size:130px 130px,170px 170px,auto!important}
+body:has(.book) .book{width:min(94vw,560px)!important;height:min(68vw,365px)!important;filter:drop-shadow(0 36px 55px #050c21bb)!important}
+body:has(.book) .spread{background:#f7f0df!important;border:1px solid #d9c89d!important;border-radius:2px!important}
+body:has(.book) .pg{background:linear-gradient(145deg,#fffdf4,#f1e6d0)!important;padding:26px 22px!important}
+body:has(.book) .pg.left{border-right:1px solid #c6b48a!important}
+body:has(.book) .pg.left:before,body:has(.book) .pg.right:before{inset:12px!important;border:1px solid #d9c89d!important}
+body:has(.book) .pg img{border:7px solid #fff!important;box-shadow:0 13px 25px #24324a30!important}
+body:has(.book) .pg .cap{color:#8b6a42!important}
+body:has(.book) .pg .title{color:#9c7841!important;letter-spacing:.3em!important}
+body:has(.book) .pg .bless{font-size:16px!important;color:#34445c!important}
+body:has(.book) .pg .from{color:#9c7841!important}
+body:has(.book) .cover{background:linear-gradient(145deg,#263f79,#17264e 65%,#0e1a3a)!important;border:1px solid #c7b17d!important;border-radius:2px!important;box-shadow:inset 0 0 0 8px #ffffff09,inset 0 0 0 9px #c8b47b99,0 22px 50px #0008!important}
+body:has(.book) .cover:before{inset:18px!important;border:1px solid #d7c48c88!important;box-shadow:inset 0 0 0 7px #ffffff08!important}
+body:has(.book) .cover:after{color:#e6d39e!important;letter-spacing:.3em!important}
+body:has(.book) .cover .ttl{font-size:clamp(25px,6vw,34px)!important;letter-spacing:.22em!important;color:#fff4d5!important}
+body:has(.book) .cover .sub{color:#c9d8f5!important}
+body:has(.book) .cover .bigstar{color:#f1d28c!important;text-shadow:0 0 30px #ffe6a8a8!important}
+body:has(.book) .spine{background:linear-gradient(90deg,#806b43,#fff0c1,#806b43)!important;width:3px!important}
+body:has(.book) .openbtn{background:#f7edcf!important;color:#263b68!important;border:1px solid #e8d6a2!important}
+
+/* Creation studio: a deliberate product workspace, not a narrow mobile form stretched out */
+body:has(.tpls) {background:radial-gradient(circle at 10% 0%,#e8e8fa 0,transparent 28%),#f5f4f1!important;color:#1d2130!important}
+body:has(.tpls) .wrap{max-width:1440px!important;gap:0 44px!important;grid-template-columns:minmax(0,1.3fr) minmax(390px,.8fr)!important;grid-template-areas:"head head" "stage tpls" "stage side"!important;grid-template-rows:auto auto 1fr!important}
+body:has(.tpls) .head h1{font:500 clamp(34px,4vw,52px)/1.1 var(--fw-serif)!important;letter-spacing:-.05em!important;color:#1c2233!important}
+body:has(.tpls) .head .sub{color:#73788a!important}
+body:has(.tpls) .tpls{gap:8px!important;border:0!important;padding:7px!important;background:#e9eaf0!important;border-radius:7px!important}
+body:has(.tpls) .tpl{padding:10px 12px!important;border-radius:4px!important;font-size:12px!important}
+body:has(.tpls) .tpl.on{background:#fff!important;box-shadow:0 3px 12px #20243a12!important}
+body:has(.tpls) .tpl.on:after{display:none!important}
+body:has(.tpls) .preview{height:calc(100vh - 205px)!important;min-height:590px!important;max-height:850px!important;border-radius:5px!important;background:#1a2034!important;box-shadow:0 25px 65px #242a411f!important}
+body:has(.tpls) .panel{border:1px solid #e3e4ea!important;border-radius:7px!important;background:#fff!important;box-shadow:0 12px 35px #242a410b!important;padding:22px!important}
+body:has(.tpls) .field+.field{border-color:#ececf0!important}
+body:has(.tpls) .label{color:#242a3b!important}
+body:has(.tpls) input[type=text],body:has(.tpls) textarea{background:#f8f8fa!important;border-color:#e4e5eb!important;border-radius:5px!important}
+body:has(.tpls) input[type=text]:focus,body:has(.tpls) textarea:focus{border-color:#7775b8!important;box-shadow:0 0 0 3px #7775b81b!important}
+body:has(.tpls) .go{background:#242a40!important;border-radius:5px!important;padding:15px!important}
+body:has(.tpls) .secure{color:#85899a!important}
+@media(max-width:899px){
+ body:has(.tpls) .wrap{display:block!important}
+ body:has(.tpls) .preview{height:min(66vh,620px)!important;min-height:390px!important}
+ body:has(.tpls) .tpls{overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){#stage *,#stage *:before,#stage *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

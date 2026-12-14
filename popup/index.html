@@ -6,37 +6,127 @@
 <title>3D 贺卡</title>
 <link rel="stylesheet" href="/lib/card-stage.css">
 <style>
-  #stage{ background:radial-gradient(120% 90% at 50% 10%, #ffe9df 0%, #f6d8cc 45%, #efc3b6 100%); }
-  .scene{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    perspective:1500px; touch-action:none; }
-  .card3d{ position:relative; width:min(72vw,300px); height:min(94vw,396px);
-    transform-style:preserve-3d; transition:transform .5s ease; will-change:transform; }
-  .page{ position:absolute; inset:0; border-radius:14px; backface-visibility:visible; box-shadow:0 18px 40px rgba(120,60,40,.28); overflow:hidden; }
-  /* 内页（背面，始终在右） */
-  .inside{ background:#fffdfb; transform:translateZ(1px); padding:26px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .inside .hbd{ font:600 12px var(--mono,monospace); letter-spacing:.18em; color:#c78e73; text-transform:uppercase; }
-  .inside .big{ font-size:74px; line-height:1; color:#e0654a; font-weight:800; margin:10px 0 4px; letter-spacing:-.02em; }
-  .inside .yr{ font-size:13px; color:#8b8681; letter-spacing:.1em; }
-  .inside .msg{ margin-top:20px; font-size:15px; color:#3d3a37; line-height:1.7; }
-  .inside .from{ margin-top:auto; padding-top:18px; font:italic 14px Georgia,serif; color:#c78e73; }
-  .heart{ font-size:22px; color:#e0654a; margin-bottom:8px; }
-  /* 封面（左翻） */
-  .cover{ background:linear-gradient(160deg,#fff6f1,#ffe6db); transform-origin:left center; transform:translateZ(2px) rotateY(0deg);
-    transition:transform .9s cubic-bezier(.6,.02,.2,1); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
-  .open .cover{ transform:translateZ(2px) rotateY(-165deg); }
-  .polaroid{ background:#fff; padding:10px 10px 30px; border-radius:6px; box-shadow:0 8px 20px rgba(120,60,40,.22); }
-  .cutout .polaroid{ padding:8px; border-radius:14px; }
-  .polaroid img{ width:min(56vw,180px); height:min(75vw,240px); object-fit:cover; border-radius:4px; display:block; }
-  .cutout .polaroid img{ border-radius:10px; box-shadow:0 0 0 4px #fff, 0 0 0 6px #ffd9c9; }
-  .polaroid .cap{ margin-top:10px; font:italic 14px Georgia,serif; color:#b8846d; text-align:center; }
-  .caphint{ font:600 12px monospace; letter-spacing:.16em; color:#c78e73; text-transform:uppercase; margin-top:18px; }
+:root{--rose:#d88e91;--wine:#86545f;--gold:#bd9563}
+#stage{background:radial-gradient(ellipse at 50% 8%,#fff6e9 0,#f6dfd2 42%,#dcaeaa 100%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 83% 26%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 20% 78%,#fff7 0 3px,transparent 4px);background-size:130px 150px;opacity:.7;pointer-events:none}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1700px;touch-action:pan-y}
+.card3d{position:relative;width:min(78vw,350px);height:min(118vw,490px);max-height:76vh;transform-style:preserve-3d;transition:transform .6s ease;will-change:transform}
+.page{position:absolute;inset:0;border-radius:18px;backface-visibility:visible;box-shadow:0 30px 70px #81505a40;overflow:hidden}
+.inside{transform:translateZ(1px);padding:25px 25px 23px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;background:linear-gradient(145deg,#fffdf8,#fff0e9 70%,#f8e1d9);border:1px solid #fff}
+.inside:before{content:"";position:absolute;inset:12px;border:1px solid #dfb8a8;border-radius:11px;pointer-events:none}
+.inside:after{content:"✦  ·  ✧  ·  ✦";font:13px Georgia;color:#c9a071;letter-spacing:.5em;margin-top:7px}
+.inside .hbd{font:600 10px ui-monospace,monospace;letter-spacing:.28em;color:#a77970;text-transform:uppercase;margin-top:5px}
+.inside .big{font:500 clamp(55px,15vw,76px)/.9 Georgia,serif;color:#bd7775;margin:7px 0 0;letter-spacing:-.05em;text-shadow:0 3px 0 #fff}
+.inside .yr{font:9px ui-monospace,monospace;color:#aa8b7b;letter-spacing:.28em;margin-top:7px}
+.inside .msg{margin-top:13px;font:15px/1.8 Georgia,"Songti SC",serif;color:#72575b;max-width:24ch}
+.inside .from{margin-top:auto;padding:13px 0 4px;font:italic 15px Georgia,serif;color:#ad7b77}
+.heart{font-size:18px;color:#c98687;margin:8px 0 0}
+.cover{background:linear-gradient(145deg,#fffaf3,#f3d9d0 68%,#e8c1b7);transform-origin:left center;transform:translateZ(2px) rotateY(0);transition:transform 1.15s cubic-bezier(.2,.75,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;border:1px solid #fff}
+.cover:before{content:"";position:absolute;inset:13px;border:1px solid #c99d8b;border-radius:12px;box-shadow:inset 0 0 0 5px #fff8}
+.cover:after{content:"FIRSTWISH  ·  A LITTLE SURPRISE";position:absolute;bottom:29px;font:8px ui-monospace,monospace;letter-spacing:.22em;color:#a77a70}
+.open .cover{transform:translateZ(2px) rotateY(-165deg)}
+.polaroid{position:relative;z-index:1;background:#fffdf8;padding:11px 11px 27px;border-radius:3px;box-shadow:0 18px 35px #885d5730;transform:rotate(-2deg);border:1px solid #ead9c9}
+.polaroid img{width:min(56vw,190px);height:min(67vw,255px);object-fit:cover;border-radius:2px;display:block}
+.polaroid:not(.has-photo){min-height:255px;width:min(61vw,220px);display:flex;align-items:center;justify-content:center}
+.polaroid:not(.has-photo):before{content:"";position:absolute;inset:12px 12px 45px;background:radial-gradient(circle at 50% 35%,#fff9e9 0 10%,transparent 10.5%),radial-gradient(ellipse at 50% 62%,#e7b7a7 0 22%,transparent 22.5%),linear-gradient(145deg,#f7e8d5,#e7c8b6);border:1px solid #ead8c5}
+.polaroid:not(.has-photo):after{content:"A MOMENT\A TO REMEMBER";white-space:pre;position:absolute;top:44%;font:8px/1.8 ui-monospace,monospace;letter-spacing:.2em;color:#99766c;text-align:center}
+.polaroid:not(.has-photo) img{display:none}.polaroid.has-photo img{display:block}
+.polaroid .cap{position:relative;margin-top:10px;font:italic 14px Georgia,serif;color:#ad7e70;text-align:center}
+.caphint{position:relative;z-index:1;font:9px ui-monospace,monospace;letter-spacing:.2em;color:#a77a70;margin-top:24px}
+.openbtn{background:#fff9f1!important;color:#855c61!important;border:1px solid #e9c9be!important;box-shadow:0 8px 25px #8e62622a!important;letter-spacing:.06em}
+.pop-illustration{width:165px;height:112px;position:relative;margin:10px auto 4px;flex:none}
+.pop-illustration .cake{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:105px;height:43px;border-radius:9px 9px 16px 16px;background:linear-gradient(#fff1e9 0 20%,#e9a7a0 21% 100%);box-shadow:0 8px 0 #d68d8b,0 14px 17px #a36c5a24}
+.pop-illustration .cake:before{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:17px;border-radius:50%;background:#fff8ed;box-shadow:0 4px 0 #e9b4a8}
+.pop-illustration .cake:after{content:"♥  ♥  ♥";position:absolute;inset:13px 0 auto;text-align:center;color:#fff8ed;font:13px Georgia}
+.pop-illustration .candle{position:absolute;bottom:62px;width:5px;height:24px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 4px,#d88e91 4px 7px);z-index:2}
+.pop-illustration .c1{left:65px}.pop-illustration .c2{left:80px;height:29px}.pop-illustration .c3{left:95px}
+.pop-illustration .flame{position:absolute;bottom:91px;left:78px;width:9px;height:13px;background:#ffd77f;border-radius:80% 10% 80% 10%;transform:rotate(45deg);filter:drop-shadow(0 0 8px #ffc66b);animation:flicker 1s infinite alternate}
+.pop-illustration .gift{position:absolute;right:0;bottom:10px;width:32px;height:29px;background:#d8a7b1;border-radius:3px;box-shadow:inset 0 0 0 2px #f8e5dc}
+.pop-illustration .gift:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:#f8e5dc}
+.pop-illustration .gift:after{content:"";position:absolute;left:9px;top:-8px;width:14px;height:9px;border:3px solid #f8e5dc;border-radius:90% 90% 0 90%}
+@keyframes flicker{to{transform:rotate(35deg) scale(.82);opacity:.8}}
+.pop-illustration .balloon{position:absolute;top:12px;width:24px;height:31px;border-radius:50% 50% 46% 46%;background:linear-gradient(120deg,#fff9,#e8b3c0 55%,#d58c9b);box-shadow:inset -4px -3px 8px #9e617333;animation:floaty 2.8s ease-in-out infinite alternate}
+.pop-illustration .balloon:after{content:"";position:absolute;left:50%;top:30px;height:35px;border-left:1px solid #b98e89}
+.pop-illustration .b1{left:6px}.pop-illustration .b2{left:34px;top:26px;transform:scale(.78);background:linear-gradient(120deg,#fff9,#e9d4a0 60%,#c9a36c);animation-delay:.6s}
+.pop-illustration .bunny{position:absolute;left:15px;bottom:6px;width:43px;height:43px;border-radius:48% 48% 42% 42%;background:#fffaf0;box-shadow:inset -5px -4px 8px #c9a99555,0 5px 12px #9b665522;z-index:3}
+.pop-illustration .bunny:before,.pop-illustration .bunny:after{content:"";position:absolute;top:-28px;width:13px;height:34px;border-radius:80% 80% 45% 45%;background:linear-gradient(90deg,#fffaf0,#edc5c3);border:1px solid #e8d3c8}
+.pop-illustration .bunny:before{left:5px;transform:rotate(-13deg)}.pop-illustration .bunny:after{right:5px;transform:rotate(13deg)}
+.pop-illustration .bunny i{position:absolute;top:17px;left:12px;width:4px;height:5px;border-radius:50%;background:#76575b}
+.pop-illustration .bunny i:nth-child(2){left:27px}
+.pop-illustration .bunny b{position:absolute;left:19px;top:25px;width:6px;height:4px;border-radius:50%;background:#d88e91}
+@keyframes floaty{to{transform:translateY(-7px) rotate(4deg)}}
+
+@media(max-height:650px){.card3d{height:78vh;width:min(65vw,300px)}.pop-illustration{height:83px;transform:scale(.82);margin:0 auto}.inside .msg{margin-top:8px}}
 </style>
+<style id="firstwish-art-direction">
+/* 01 / HEIRLOOM — warm letterpress, framed keepsake */
+#stage{background:radial-gradient(ellipse at 50% 12%,#fffdf5 0,#f7e9d8 42%,#d7b8a6 100%)!important}
+#stage:before{content:"";position:absolute;inset:22px;border:1px solid #fff9e6aa;border-radius:28px;box-shadow:inset 0 0 0 5px #fff6e522;pointer-events:none}
+#stage:after{content:"✦     ·     ✧     ·     ✦";position:absolute;top:8%;left:0;right:0;text-align:center;letter-spacing:.55em;color:#b68b60;font:11px Georgia,serif;opacity:.8;pointer-events:none}
+.scene{z-index:1}
+.card3d{width:min(76vw,330px);height:min(108vw,440px);filter:drop-shadow(0 28px 30px #79534044)}
+.page{border-radius:5px!important;border:1px solid #fff9ed;box-shadow:0 22px 46px #7b57402e}
+.inside{background:linear-gradient(135deg,#fffdf6,#fff8eb 55%,#f8ead9)!important;padding:34px 27px!important}
+.inside:after{content:"";position:absolute;inset:13px;border:1px solid #d9bd91;pointer-events:none}
+.inside:before{content:"✧  A LITTLE WISH  ✧";position:absolute;top:25px;font:9px monospace;letter-spacing:.23em;color:#ae865a}
+.inside .hbd{font:10px monospace;letter-spacing:.32em;color:#9e7952}
+.inside .heart{font-size:28px;color:#bd7777;margin:13px 0 2px;text-shadow:0 4px 12px #f2c8bc}
+.inside .big{font:400 clamp(70px,18vw,92px)/1 Georgia,serif;color:#a9655d;text-shadow:2px 3px 0 #f1d9c6;margin:12px 0 8px}
+.inside .yr{font:9px monospace;letter-spacing:.3em;color:#a58b78}
+.inside .msg{font:15px/2 Georgia,"Songti SC",serif;color:#6c5a50;margin-top:24px;max-width:23ch}
+.inside .from{font:italic 14px Georgia,serif;color:#a66e62}
+.cover{background:radial-gradient(circle at 50% 30%,#fff8e9 0,#f4dcc4 47%,#d5a996 100%)!important;box-shadow:inset 0 0 0 8px #ffffff61,inset 0 0 0 9px #ae80654d!important}
+.cover:before{content:"✧";position:absolute;top:26px;color:#a97d52;font-size:28px}
+.cover:after{content:"A little wish\A just for you";white-space:pre;position:absolute;bottom:27px;text-align:center;font:italic 13px/1.8 Georgia,serif;letter-spacing:.08em;color:#936a5a}
+.polaroid{background:#fffefa!important;padding:10px 10px 30px!important;border-radius:3px!important;box-shadow:0 17px 32px #6948393b!important;transform:rotate(-2deg)}
+.polaroid img{border-radius:1px!important}
+.polaroid .cap{font:italic 13px Georgia,serif;color:#9f7660}
+.caphint{font:9px monospace;letter-spacing:.25em;color:#9d755f}
+.openbtn{background:#fff9ed!important;color:#765849!important;border:1px solid #fff!important;box-shadow:0 8px 22px #6d4d382e!important}
+@media(max-height:650px){.card3d{height:min(88vh,390px)}}
+</style>
+<link rel="stylesheet" href="/lib/card-polish.css?v=1">
+<style id="firstwish-premium-redesign">
+
+/* FIRSTWISH / 01 — PATISSERIE HEIRLOOM */
+#stage{background:radial-gradient(ellipse at 50% 18%,#fffaf0 0,#f4e5d7 48%,#d8b8a7 100%)!important}
+#stage:before{content:"";position:absolute;inset:18px;border:1px solid #fff9eccc;border-radius:28px;box-shadow:inset 0 0 0 5px #fff5;pointer-events:none;z-index:1}
+#stage:after{content:"A LITTLE CAKE, A BIG WISH";position:absolute;top:7%;left:0;right:0;text-align:center;font:9px/1.4 ui-monospace,monospace;letter-spacing:.34em;color:#9b7866;z-index:1;pointer-events:none}
+.scene{z-index:2}
+.card3d{width:min(78vw,370px);height:min(116vw,500px);max-height:74vh;filter:drop-shadow(0 32px 42px #704a3b38)}
+.page{border-radius:7px}
+.inside{padding:23px 26px 24px!important;background:linear-gradient(145deg,#fffdf7 0%,#f8eadb 100%)!important;border:1px solid #d8c4aa!important}
+.inside:before{inset:12px;border:1px solid #c9aa88!important;border-radius:2px}
+.inside:after{content:"✦  ·  A WISH FOR YOU  ·  ✦";font:8px ui-monospace,monospace;letter-spacing:.2em;color:#a88768;margin-top:10px}
+.inside .hbd{font:9px ui-monospace,monospace;letter-spacing:.34em;color:#9a745d;margin-top:0}
+.inside .big{font:500 clamp(54px,14vw,78px)/.92 Georgia,serif;color:#a85e58;text-shadow:0 2px #fff;margin-top:7px}
+.inside .yr{font:8px ui-monospace,monospace;letter-spacing:.3em;color:#a58a72}
+.inside .msg{font:15px/1.9 Georgia,"Songti SC",serif;color:#70594d;max-width:23ch;margin-top:14px}
+.inside .from{font:italic 14px Georgia,serif;color:#a57866}
+.heart{color:#b67b6c}
+.cover{background:linear-gradient(150deg,#f8ecdc,#e6c7b2 65%,#c99f8b)!important;border:1px solid #fff!important}
+.cover:before{inset:13px;border:1px solid #fff9!important;box-shadow:inset 0 0 0 5px #fff3!important;border-radius:3px}
+.cover:after{content:"FIRSTWISH  /  THE BIRTHDAY EDITION";font:8px ui-monospace,monospace;letter-spacing:.2em;color:#805e50}
+.polaroid{background:#fffdf7!important;padding:10px 10px 25px!important;border:1px solid #e8dccc!important;box-shadow:0 24px 38px #6848382e!important;transform:rotate(-1.5deg)}
+.polaroid img{width:min(54vw,205px)!important;height:min(61vw,235px)!important;object-fit:cover}
+.polaroid:not(.has-photo){width:min(60vw,230px)!important;min-height:250px!important}
+.polaroid .cap{font:italic 13px Georgia,serif;color:#8e6d5b}
+.caphint{font:8px ui-monospace,monospace;letter-spacing:.24em;color:#896b5b}
+.pop-illustration{width:190px!important;height:140px!important;margin:6px auto 3px!important}
+.pop-illustration svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 10px #78534122)}
+.pop-illustration .candle,.pop-illustration .flame,.pop-illustration .cake,.pop-illustration .gift,.pop-illustration .balloon,.pop-illustration .bunny{display:none!important}
+.openbtn{background:#fffaf1!important;color:#755548!important;border:1px solid #ddc3a8!important}
+@media(max-height:650px){.card3d{height:78vh;width:min(68vw,340px)}.pop-illustration{height:105px!important}.inside{padding:14px 20px!important}.inside .msg{margin-top:8px}}
+
+</style>
+<link rel="stylesheet" href="/lib/firstwish-art-direction.css?v=20261214">
 </head>
 <body>
 <div id="stage">
   <div class="scene" id="scene">
     <div class="card3d" id="card">
       <div class="page inside">
+        <div class="pop-illustration" aria-hidden="true"><svg viewBox="0 0 220 150" role="presentation"><defs><linearGradient id="cakeTop" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#ead7bc"/></linearGradient><linearGradient id="cakeSide" x2="0" y2="1"><stop stop-color="#e8a99a"/><stop offset="1" stop-color="#b96f69"/></linearGradient><linearGradient id="plate" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#c9ad8e"/></linearGradient><radialGradient id="flame"><stop stop-color="#fff7c6"/><stop offset=".55" stop-color="#f4bd68"/><stop offset="1" stop-color="#dc815c"/></radialGradient></defs><ellipse cx="110" cy="133" rx="83" ry="9" fill="#a77d6040"/><ellipse cx="110" cy="126" rx="79" ry="10" fill="url(#plate)" stroke="#bfa586"/><path d="M49 92 Q110 81 171 92 L164 119 Q110 137 56 119Z" fill="url(#cakeSide)" stroke="#b87b70"/><path d="M49 91 Q110 75 171 91 Q110 110 49 91Z" fill="url(#cakeTop)" stroke="#d8c3a5"/><path d="M56 99 Q68 110 79 100 T103 101 T127 101 T151 100 T165 98" fill="none" stroke="#fff5e7" stroke-width="7" stroke-linecap="round"/><path d="M73 89 V56 M109 84 V47 M146 88 V56" stroke="#b77b63" stroke-width="6" stroke-linecap="round"/><path d="M73 53 Q63 43 73 31 Q83 43 73 53 M109 44 Q99 34 109 22 Q119 34 109 44 M146 53 Q136 43 146 31 Q156 43 146 53" fill="url(#flame)"/><path d="M71 33 Q73 27 76 34 M107 24 Q109 18 112 25 M144 33 Q146 27 149 34" stroke="#fff7d8" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#c18a69"><circle cx="86" cy="96" r="2"/><circle cx="110" cy="99" r="2"/><circle cx="135" cy="95" r="2"/></g><g fill="#b58a68" font-size="13"><text x="22" y="55">✧</text><text x="183" y="70">✦</text><text x="34" y="111">·</text><text x="179" y="111">·</text></g><path d="M25 79 Q14 68 25 58 Q37 68 25 79Z" fill="#d7a5a0" opacity=".9"/><path d="M193 43 Q181 32 193 22 Q205 32 193 43Z" fill="#d7a5a0" opacity=".9"/></svg></div>
         <div class="hbd">Happy Birthday</div>
         <div class="heart">♡</div>
         <div class="big" id="iAge">18</div>
@@ -73,7 +163,7 @@ CardBoot(function(root,h){
     const age=(String(data.age||'').match(/[0-9]{1,2}/)||[])[0]||'18';
     iAge.textContent=age; iYr.textContent=age+' YEARS OLD';
     iFrom.textContent=data.from?('— '+data.from):'— xiaoma';
-    if(data.photo){ pimg.src=data.photo; }
+    if(data.photo){ pimg.src=data.photo; pola.classList.add("has-photo"); } else { pimg.removeAttribute("src"); pola.classList.remove("has-photo"); }
     pola.classList.toggle('cutout', !!data.cutout);
   }
   // 点击翻开 / 拖动转视角

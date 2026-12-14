@@ -6,28 +6,84 @@
 <title>星星彩带</title>
 <link rel="stylesheet" href="/lib/card-stage.css">
 <style>
-  #stage{ background:radial-gradient(120% 90% at 50% 18%, #efe6ff 0%, #e2d2ff 45%, #d3bdf3 100%); }
-  .scene{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; perspective:1600px; }
-  .card{ position:relative; width:min(84vw,340px); height:min(92vw,420px); transform-style:preserve-3d; }
-  .inner{ position:absolute; inset:0; background:#fffdfb; border-radius:14px; box-shadow:0 18px 44px rgba(90,60,150,.28);
-    overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; padding:22px 20px; }
-  .to{ font:600 11px monospace; letter-spacing:.18em; text-transform:uppercase; color:#9c7bd6; }
-  .name{ font-size:22px; font-weight:800; color:#5a3fa6; margin:2px 0 10px; }
-  .ph{ width:min(48vw,150px); height:min(48vw,150px); object-fit:cover; border-radius:12px; box-shadow:0 6px 16px rgba(90,60,150,.22); border:3px solid #fff; outline:3px solid #e6d9ff; }
-  .cap{ margin-top:8px; font:italic 14px Georgia,serif; color:#8a6fc4; }
-  .bless{ margin-top:14px; font-size:14.5px; line-height:1.75; color:#3d3a37; max-width:30ch; }
-  .from{ margin-top:auto; padding-top:14px; font:italic 14px Georgia,serif; color:#9c7bd6; }
-  .door{ position:absolute; inset:0; backface-visibility:hidden; transition:transform 1s cubic-bezier(.6,.02,.2,1); transform-style:preserve-3d;
-    background:linear-gradient(160deg,#c9b3f5,#a98ae6); z-index:3; }
-  .dl{ transform-origin:left center; border-radius:14px 0 0 14px; }
-  .dr{ transform-origin:right center; border-radius:0 14px 14px 0; }
-  .door::after{ content:''; position:absolute; inset:0; display:flex; }
-  .seal{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%;
-    background:#fff; color:#7b5bc0; display:flex; align-items:center; justify-content:center; font-size:24px; z-index:4; box-shadow:0 4px 14px rgba(0,0,0,.18); transition:opacity .4s; }
-  .open .dl{ transform:rotateY(-150deg); } .open .dr{ transform:rotateY(150deg); } .open .seal{ opacity:0; }
-  canvas{ z-index:5; pointer-events:none; }
-  .spark{ position:absolute; top:16px; left:50%; transform:translateX(-50%); font-size:20px; color:#fff; }
+#stage{background:radial-gradient(ellipse at 50% 0%,#f5efff 0,#d9c9ef 55%,#b4a0d4 100%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 85% 72%,#fff8 0 2px,transparent 3px);background-size:140px 150px;pointer-events:none}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1800px}
+.card{position:relative;width:min(86vw,370px);height:min(112vw,490px);max-height:76vh;transform-style:preserve-3d;filter:drop-shadow(0 25px 45px #59417a55)}
+.inner{position:absolute;inset:0;background:linear-gradient(145deg,#fffefa,#f5efff);border:1px solid #fff;border-radius:18px;box-shadow:inset 0 0 0 9px #f4ecff,inset 0 0 0 10px #d6c4ed;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:27px 22px}
+.inner:before{content:"✧  ·  ✦  ·  ✧";font:13px Georgia;color:#a68ac7;letter-spacing:.4em;margin-bottom:12px}
+.to{font:9px ui-monospace,monospace;letter-spacing:.25em;text-transform:uppercase;color:#9b82b9}
+.name{font:500 25px Georgia,"Songti SC",serif;color:#654a8a;margin:5px 0 15px}
+.ph{width:min(47vw,165px);height:min(47vw,165px);object-fit:cover;border-radius:50%;border:6px solid #fff;outline:1px solid #cdb8e6;box-shadow:0 12px 28px #6e53852b}
+.inner:has(.ph:not([src])) .ph{visibility:hidden}
+.inner:has(.ph:not([src])){position:relative}
+.inner:has(.ph:not([src])):after{content:"✧\A\A A MOMENT\A TO REMEMBER";white-space:pre;position:absolute;top:33%;left:50%;transform:translateX(-50%);width:155px;height:155px;border:7px solid #fff;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0 7%,transparent 7.5%),radial-gradient(ellipse at 50% 55%,#d8c8eb 0 25%,transparent 25.5%),linear-gradient(145deg,#f7efff,#e6d8f1);display:grid;place-items:center;text-align:center;color:#8d77ad;font:9px/1.8 ui-monospace,monospace;letter-spacing:.15em;box-shadow:0 15px 27px #5e45882e}
+.cap{margin-top:12px;font:italic 15px Georgia,serif;color:#987ab7}
+.bless{margin-top:13px;font:14px/1.9 Georgia,"Songti SC",serif;color:#665a70;max-width:28ch}
+.from{margin-top:auto;padding-top:15px;font:italic 14px Georgia,serif;color:#9b82b9}
+.door{position:absolute;inset:0;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;z-index:3;background:linear-gradient(145deg,#d9c8f1,#a98acb);box-shadow:inset 0 0 0 9px #e8dbf8,inset 0 0 0 11px #9679b9}
+.door:before{content:"";position:absolute;inset:20px;border:1px solid #f9f2ff99;border-radius:150px 150px 12px 12px;box-shadow:inset 0 0 0 7px #ffffff18}
+.door:after{content:"✦";position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:40px;color:#fff2d6;text-shadow:0 0 24px #fff}
+.dl{transform-origin:left center;border-radius:18px 0 0 18px}.dr{transform-origin:right center;border-radius:0 18px 18px 0}
+.open .dl{transform:rotateY(-155deg)}.open .dr{transform:rotateY(155deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff9f0,#e8d7f5);border:1px solid #a78ac7;color:#8866aa;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:4;box-shadow:0 8px 25px #4b376633;transition:opacity .4s}
+.open .seal{opacity:0}
+canvas{z-index:5;pointer-events:none}
+.openbtn{background:#fff9f1!important;color:#765a91!important;border:1px solid #d8c3e9!important;box-shadow:0 8px 25px #6c54852e!important}
+@media(max-height:650px){.card{height:78vh;width:min(72vw,330px)}.inner{padding:16px}.ph{width:110px;height:110px}.bless{margin-top:8px}}
 </style>
+<style id="firstwish-art-direction">
+/* 04 / RIBBON — lilac gift atelier */
+#stage{background:radial-gradient(ellipse at 50% 7%,#fffaf5 0,#eee4f7 43%,#bca9dc 100%)!important}
+#stage:before{content:"";position:absolute;inset:20px;border:1px solid #ffffff99;border-radius:28px;pointer-events:none}
+#stage:after{content:"A SURPRISE, WRAPPED IN STARS";position:absolute;top:7%;left:0;right:0;text-align:center;font:9px monospace;letter-spacing:.24em;color:#8974ad;pointer-events:none}
+.scene{z-index:1}
+.card{width:min(86vw,360px);height:min(112vw,450px);filter:drop-shadow(0 28px 38px #49356d40)}
+.inner{background:linear-gradient(145deg,#fffefa,#fff8f5 62%,#f1eafb)!important;border:1px solid #fff;padding:32px 24px!important}
+.inner:before{content:"✧  A LITTLE CELEBRATION  ✧";display:block;font:8px monospace;letter-spacing:.22em;color:#a58bc8;margin:0 0 17px}
+.inner:after{content:"";position:absolute;inset:12px;border:1px solid #d9c9ec;pointer-events:none}
+.to{font:9px monospace;letter-spacing:.3em;color:#a28bc9}
+.name{font:500 27px/1.3 Georgia,"Songti SC",serif;color:#66518e;margin:8px 0 15px}
+.ph{width:min(47vw,158px);height:min(47vw,158px);border-radius:3px!important;outline:1px solid #c7b5e5;outline-offset:4px;box-shadow:0 15px 27px #5e45882e}
+.cap{font:italic 13px Georgia,serif;color:#967dbb;margin-top:12px}
+.bless{font:14px/1.95 Georgia,"Songti SC",serif;color:#6e627c;margin-top:17px}
+.from{font:italic 14px Georgia,serif;color:#9a80c3}
+.door{background:linear-gradient(135deg,#e1d5f5 0,#bba6e5 48%,#8e78c7 100%);box-shadow:inset 0 0 0 1px #ffffff80}
+.dl:after{content:"✦";position:absolute;right:18px;top:20px;color:#ffffffd9;font-size:25px;text-shadow:0 2px 12px #755aab55}
+.dr:after{content:"✧";position:absolute;left:18px;bottom:20px;color:#ffffffd9;font-size:29px;text-shadow:0 2px 12px #755aab55}
+.seal{width:62px;height:62px;background:radial-gradient(circle at 35% 30%,#fff,#f4eaff 72%);color:#8e72c4;border:1px solid white;box-shadow:0 7px 20px #4b357144;font-size:27px}
+.openbtn{background:#fffaff!important;color:#725d9d!important;border:1px solid #fff!important;box-shadow:0 8px 22px #49356d24!important}
+@media(max-height:690px){.card{height:min(88vh,390px)}.inner{padding:22px 20px!important}.bless{margin-top:10px}}
+</style>
+<link rel="stylesheet" href="/lib/card-polish.css?v=1">
+<style id="firstwish-premium-redesign">
+
+/* FIRSTWISH / 04 — THE RIBBON PORTAL */
+#stage{background:radial-gradient(ellipse at 50% 0%,#fffaf4 0,#e8dff1 44%,#b2a1c9 100%)!important}
+#stage:before{content:"";position:absolute;inset:18px;border:1px solid #ffffffa8;border-radius:25px;pointer-events:none;z-index:1}
+#stage:after{content:"PULL OPEN THE MAGIC";position:absolute;top:7%;left:0;right:0;text-align:center;font:8px ui-monospace,monospace;letter-spacing:.32em;color:#79678e;pointer-events:none;z-index:1}
+.scene{z-index:2}
+.card{width:min(82vw,370px)!important;height:min(112vw,485px)!important;max-height:74vh!important;filter:drop-shadow(0 32px 48px #43315355)!important}
+.inner{padding:29px 24px!important;border-radius:3px!important;background:linear-gradient(150deg,#fffdf8,#f7eff8 72%,#eee5f4)!important;box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 9px #d7c8e2!important}
+.inner:before{font:8px ui-monospace,monospace!important;letter-spacing:.24em!important;color:#a18bb1!important;margin-bottom:12px!important}
+.inner:after{content:"";position:absolute;inset:16px;border:1px solid #e0d3e8;pointer-events:none}
+.to{font:8px ui-monospace,monospace!important;letter-spacing:.32em!important;color:#9680aa!important}
+.name{font:500 27px Georgia,"Songti SC",serif!important;color:#58476d!important;margin:8px 0 16px!important}
+.ph{width:min(46vw,170px)!important;height:min(46vw,170px)!important;border:7px solid #fff!important;outline:1px solid #d6c4df!important;border-radius:2px!important;box-shadow:0 20px 35px #5c486b2a!important}
+.cap{font:italic 13px Georgia,serif!important;color:#917ba4!important}
+.bless{font:14px/1.9 Georgia,"Songti SC",serif!important;color:#665b70!important}
+.from{font:italic 13px Georgia,serif!important;color:#9985a9!important}
+.door{background:linear-gradient(145deg,#f8f1fb 0%,#c9b7dc 42%,#806d9f 100%)!important;box-shadow:inset 0 0 0 9px #ffffff3a,inset 0 0 0 11px #fff9!important}
+.door:before{inset:19px!important;border:1px solid #fff9!important;border-radius:160px 160px 3px 3px!important;box-shadow:inset 0 0 0 6px #ffffff13!important}
+.door:after{content:"✧"!important;font:64px Georgia,serif!important;color:#fff9!important;text-shadow:0 0 28px #fff,0 8px 24px #57416e55!important}
+.dl:after{content:"✦"!important}.dr:after{content:"✧"!important}
+.seal{width:82px!important;height:82px!important;background:radial-gradient(circle at 35% 28%,#fffdf7,#e5d8ef 70%,#c3aed6)!important;border:1px solid #fff!important;color:#846b9d!important;box-shadow:0 12px 28px #4d3c6040!important;font-size:30px!important}
+canvas{z-index:5!important}
+.openbtn{background:#fffdf8!important;color:#665575!important;border:1px solid #d8c8e4!important}
+@media(max-height:650px){.card{height:78vh!important;width:min(70vw,340px)!important}.inner{padding:16px!important}.ph{width:105px!important;height:105px!important}.bless{margin-top:7px!important}}
+
+</style>
+<link rel="stylesheet" href="/lib/firstwish-art-direction.css?v=20261214">
 </head>
 <body>
 <div id="stage">
