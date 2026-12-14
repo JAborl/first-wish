@@ -11,9 +11,11 @@
 .hero{ margin-top:18px; }
 .hero h1{ font-size:30px; line-height:1.22; margin-top:8px; }
 .hero .lead{ font-size:14.5px; color:var(--ink2); margin-top:8px; }
+/* 示意图：不放进卡片，直接画在底色上，避免看起来能点 */
 .art{ height:190px; position:relative; margin:6px 0 16px; }
 .art canvas{ position:absolute; inset:0; width:100%; height:100%; }
 .art .cap{ position:absolute; right:0; bottom:-16px; font:11px var(--mono); letter-spacing:.1em; color:var(--mute); }
+
 .tools{ display:grid; gap:14px; margin-top:18px; }
 .tool{ display:block; text-decoration:none; color:inherit; background:var(--card); border-radius:18px; overflow:hidden; transition:transform .2s; }
 .tool:hover{ transform:translateY(-2px); }
@@ -30,13 +32,15 @@
 .tool .go{ margin-top:14px; }
 .tool .go .arr{ font-family:var(--mono); font-weight:400; }
 .foot{ margin-top:22px; display:flex; justify-content:space-between; gap:12px; font:12.5px var(--mono); color:var(--mute); letter-spacing:.04em; line-height:1.7; }
+
 @media (min-width: 860px){
   body{ padding:28px 48px 44px; }
   .wrap{ max-width:1180px; }
   .hero{ display:grid; grid-template-columns:1fr 1.05fr; gap:28px; align-items:end; margin-top:14px; }
   .hero h1{ font-size:46px; line-height:1.15; margin-top:10px; }
   .hero .lead{ font-size:16px; }
-  .art{ height:240px; margin:0; } .art .cap{ bottom:-4px; }
+  .art{ height:240px; margin:0; }
+  .art .cap{ bottom:-4px; }
   .tools{ grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
   .tool .pv{ height:300px; }
   .tool .in{ display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:end; padding:18px 20px 20px; }
@@ -47,6 +51,7 @@
 <body>
 <div class="wrap">
   <div class="top"><span>BIRTHDAY KIT</span><span>01 贺卡　02 包装纸</span></div>
+
   <header class="hero">
     <div>
       <div class="idx" style="letter-spacing:.12em;color:var(--mute)">FOR SOMEONE YOU LIKE</div>
@@ -55,52 +60,66 @@
     </div>
     <div class="art" aria-hidden="true"><canvas id="giftArt"></canvas><div class="cap">FIG. 01 — GIFT, IN GLYPHS</div></div>
   </header>
+
   <main class="tools">
     <a class="tool" href="/card/">
       <div class="pv" id="cardShot"><span class="corner">01 / CARD</span></div>
-      <div class="in"><div>
-        <h2>做一张生日贺卡</h2>
-        <p>填上名字和祝福，生成一条链接发给 TA，点开就能翻、能玩。</p>
-        <div class="chips"><span>3D 立体</span><span>星星许愿</span><span>小狗送礼物</span><span>放照片</span></div>
-      </div><div class="go">去做贺卡 <span class="arr">→</span></div></div>
+      <div class="in">
+        <div>
+          <h2>做一张生日贺卡</h2>
+          <p>填上名字和祝福，生成一条链接发给 TA，点开就能翻、能玩。</p>
+          <div class="chips"><span>3D 立体</span><span>星星许愿</span><span>小狗送礼物</span><span>放照片</span></div>
+        </div>
+        <div class="go">去做贺卡 <span class="arr">→</span></div>
+      </div>
     </a>
     <a class="tool" href="/wrap/">
       <div class="pv" id="wrapShot"><span class="corner">02 / WRAPPING PAPER</span></div>
-      <div class="in"><div>
-        <h2>做一张包装纸</h2>
-        <p>选花纹、放 TA 的照片，下载 PDF 拿去打印，包一份独一无二的礼物。</p>
-        <div class="chips"><span>自动抠头像</span><span>11 款花纹</span><span>A4 / A3</span></div>
-      </div><div class="go">去做包装纸 <span class="arr">→</span></div></div>
+      <div class="in">
+        <div>
+          <h2>做一张包装纸</h2>
+          <p>选花纹、放 TA 的照片，下载 PDF 拿去打印，包一份独一无二的礼物。</p>
+          <div class="chips"><span>自动抠头像</span><span>11 款花纹</span><span>A4 / A3</span></div>
+        </div>
+        <div class="go">去做包装纸 <span class="arr">→</span></div>
+      </div>
     </a>
   </main>
+
   <div class="foot"><span>内容在你手机上加密后才上传 · 链接 7 天后自动失效</span><span>2026</span></div>
 </div>
+
+<script src="/lib/wrap-hats.js"></script>
 <script src="/lib/wrap-pattern.js"></script>
 <script>
 (() => {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const fit = (c, el) => { const r = el.getBoundingClientRect(); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); return [c.width, c.height]; };
-  // 先画一个有明暗的礼物盒，再按格子深浅换成符号（半调）
+
+  /* ---------- 字符半调：先画一个有明暗的礼物盒，再按格子深浅换成符号 ---------- */
   function giftShape(g, w, h){
+    // 背景：右下角淡淡一层，换成稀疏的小点，像网点纸
     g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-    const s = h / 330, cx = w * .5, y0 = h * .6;
+    const s = h / 330, cx = w * .5, y0 = h * .6;    // 礼物盒画小一点，只占画面中间
     const box = (x, y, bw, bh, a, b) => { const gr = g.createLinearGradient(x, y, x + bw, y + bh); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(x, y, bw, bh); };
     g.save(); g.translate(cx, y0); g.scale(s, s);
     const sh = g.createRadialGradient(0, 112, 5, 0, 112, 170); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sh; g.fillRect(-190, 92, 380, 46);
-    box(-118, -36, 236, 140, '#a2a2a2', '#5c5c5c');
-    box(-132, -78, 264, 46, '#8c8c8c', '#505050');
-    box(-20, -78, 40, 182, '#000', '#111');
-    box(-132, -62, 264, 15, '#000', '#111');
+    box(-118, -36, 236, 140, '#a2a2a2', '#5c5c5c');          // 盒身：中间调 → ○ □
+    box(-132, -78, 264, 46, '#8c8c8c', '#505050');           // 盒盖
+    box(-20, -78, 40, 182, '#000', '#111');                  // 竖丝带：最深 → 实心蓝块
+    box(-132, -62, 264, 15, '#000', '#111');                 // 横丝带
     for (const k of [-1, 1]){
       g.save(); g.translate(k * 56, -118); g.rotate(k * -.38);
-      g.beginPath(); g.ellipse(0, 0, 60, 36, 0, 0, 6.28);
+      g.beginPath(); g.ellipse(0, 0, 60, 36, 0, 0, Math.PI * 2);
       const rg = g.createRadialGradient(-k * 14, -10, 4, 0, 0, 64); rg.addColorStop(0, '#9a9a9a'); rg.addColorStop(1, '#101010');
       g.fillStyle = rg; g.fill();
-      g.beginPath(); g.ellipse(4 * k, 0, 26, 12, 0, 0, 6.28); g.fillStyle = '#fff'; g.fill(); g.restore();
-      g.save(); g.translate(k * 34, -60); g.rotate(k * .5); g.fillStyle = '#151515'; g.fillRect(-9, 0, 18, 58); g.restore();
+      g.beginPath(); g.ellipse(4 * k, 0, 26, 12, 0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+      g.restore();
+      g.save(); g.translate(k * 34, -60); g.rotate(k * .5); g.fillStyle = '#151515'; g.fillRect(-9, 0, 18, 58); g.restore();   // 垂下来的两条
     }
-    g.beginPath(); g.arc(0, -104, 22, 0, 6.28); g.fillStyle = '#000'; g.fill(); g.restore();
+    g.beginPath(); g.arc(0, -104, 22, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill();
+    g.restore();
     g.fillStyle = '#222';
     for (const [x, y, r] of [[.14, .2, 13], [.86, .18, 10], [.9, .58, 7], [.09, .66, 8], [.72, .08, 6], [.27, .08, 5]]) {
       g.save(); g.translate(x * w, y * h); g.beginPath();
@@ -109,11 +128,12 @@
     }
   }
   function glyphArt(canvas, shape, cell){
-    const [w, h] = fit(canvas, canvas.parentElement); if (!w || !h) return;
+    const [w, h] = fit(canvas, canvas.parentElement);
+    if (!w || !h) return;
     const off = document.createElement('canvas'); off.width = w; off.height = h;
     const g = off.getContext('2d'); shape(g, w, h);
     const px = g.getImageData(0, 0, w, h).data, c = canvas.getContext('2d');
-    c.clearRect(0, 0, w, h);
+    c.clearRect(0, 0, w, h);                     // 透明底，露出页面的浅灰
     const S = cell * dpr, GL = ['', '·', '·', '+', '○', '□', '▲', '■'];
     c.textAlign = 'center'; c.textBaseline = 'middle';
     for (let y = S / 2; y < h; y += S) for (let x = S / 2; x < w; x += S){
@@ -133,20 +153,39 @@
   let lastW = innerWidth;
   addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40){ lastW = innerWidth; glyphArt(document.getElementById('giftArt'), giftShape, 7); } });
 
-  // 01 贺卡：把 3D 贺卡 iframe 嵌进来当预览
-  const shot = document.getElementById('cardShot');
-  const f = document.createElement('iframe'); f.title = '贺卡预览'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-  f.src = '/popup/?preview'; shot.prepend(f);
-  const show = () => f.classList.add('on'); setTimeout(show, 5000);
-  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.type !== 'card-ready' || e.source !== f.contentWindow) return; setTimeout(show, 200); });
 
-  // 02 包装纸：几款花纹轮流淡入淡出
+  /* ---------- 贺卡：直接把 3D 贺卡放进来当预览，加载好再淡入 ---------- */
+  const shot = document.getElementById('cardShot');
+  const f = document.createElement('iframe');
+  f.title = '贺卡预览'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+  f.src = '/popup/?preview';
+  shot.prepend(f);
+  const show = () => f.classList.add('on');
+  setTimeout(show, 5000);                       // 兜底：太久没准备好也先露出来
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'card-ready' || e.source !== f.contentWindow) return;
+    setTimeout(show, 200);
+  });
+
+  /* ---------- 包装纸：几款花纹轮流淡入淡出 ---------- */
   const WP = window.WrapPattern, box = document.getElementById('wrapShot');
-  const keys = WP.KEYS.slice(0, 8); const cache = {};
-  function paint(k){ if (cache[k]) return cache[k]; const r = box.getBoundingClientRect(); const pxmm = 2.6 * dpr; const c = WP.toCanvas({ style: k }, pxmm, r.width * dpr / pxmm, r.height * dpr / pxmm, 6, 4); c.style.opacity = 0; return cache[k] = c; }
+  const keys = ['pearl', 'bows', 'santa', 'cherry', 'funfetti', 'numbers', 'stars', 'film'].filter(k => WP.STYLES[k]);
+  const cache = {};
+  function paint(k){
+    if (cache[k]) return cache[k];
+    const r = box.getBoundingClientRect();
+    const pxmm = 2.6 * dpr, c = WP.toCanvas({ style: k }, pxmm, r.width * dpr / pxmm, r.height * dpr / pxmm, 6, 4);
+    c.style.opacity = 0;
+    return cache[k] = c;
+  }
   let i = 0, cur = null;
-  function next(){ const c = paint(keys[i % keys.length]); i++; box.insertBefore(c, box.querySelector('.corner')); requestAnimationFrame(() => { c.style.opacity = 1; if (cur && cur !== c) cur.style.opacity = 0; cur = c; }); }
-  next(); setInterval(next, 2600);
+  function next(){
+    const c = paint(keys[i % keys.length]); i++;
+    box.insertBefore(c, box.querySelector('.corner'));   // 角标留在最上面
+    requestAnimationFrame(() => { c.style.opacity = 1; if (cur && cur !== c) cur.style.opacity = 0; cur = c; });
+  }
+  next();
+  setInterval(next, 2600);
 })();
 </script>
 </body>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D 贺卡</title>
+<link rel="stylesheet" href="/lib/card-stage.css">
+<style>
+  #stage{ background:radial-gradient(120% 90% at 50% 10%, #ffe9df 0%, #f6d8cc 45%, #efc3b6 100%); }
+  .scene{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    perspective:1500px; touch-action:none; }
+  .card3d{ position:relative; width:min(72vw,300px); height:min(94vw,396px);
+    transform-style:preserve-3d; transition:transform .5s ease; will-change:transform; }
+  .page{ position:absolute; inset:0; border-radius:14px; backface-visibility:visible; box-shadow:0 18px 40px rgba(120,60,40,.28); overflow:hidden; }
+  /* 内页（背面，始终在右） */
+  .inside{ background:#fffdfb; transform:translateZ(1px); padding:26px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .inside .hbd{ font:600 12px var(--mono,monospace); letter-spacing:.18em; color:#c78e73; text-transform:uppercase; }
+  .inside .big{ font-size:74px; line-height:1; color:#e0654a; font-weight:800; margin:10px 0 4px; letter-spacing:-.02em; }
+  .inside .yr{ font-size:13px; color:#8b8681; letter-spacing:.1em; }
+  .inside .msg{ margin-top:20px; font-size:15px; color:#3d3a37; line-height:1.7; }
+  .inside .from{ margin-top:auto; padding-top:18px; font:italic 14px Georgia,serif; color:#c78e73; }
+  .heart{ font-size:22px; color:#e0654a; margin-bottom:8px; }
+  /* 封面（左翻） */
+  .cover{ background:linear-gradient(160deg,#fff6f1,#ffe6db); transform-origin:left center; transform:translateZ(2px) rotateY(0deg);
+    transition:transform .9s cubic-bezier(.6,.02,.2,1); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+  .open .cover{ transform:translateZ(2px) rotateY(-165deg); }
+  .polaroid{ background:#fff; padding:10px 10px 30px; border-radius:6px; box-shadow:0 8px 20px rgba(120,60,40,.22); }
+  .cutout .polaroid{ padding:8px; border-radius:14px; }
+  .polaroid img{ width:min(56vw,180px); height:min(75vw,240px); object-fit:cover; border-radius:4px; display:block; }
+  .cutout .polaroid img{ border-radius:10px; box-shadow:0 0 0 4px #fff, 0 0 0 6px #ffd9c9; }
+  .polaroid .cap{ margin-top:10px; font:italic 14px Georgia,serif; color:#b8846d; text-align:center; }
+  .caphint{ font:600 12px monospace; letter-spacing:.16em; color:#c78e73; text-transform:uppercase; margin-top:18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="scene">
+    <div class="card3d" id="card">
+      <div class="page inside">
+        <div class="hbd">Happy Birthday</div>
+        <div class="heart">♡</div>
+        <div class="big" id="iAge">18</div>
+        <div class="yr" id="iYr">YEARS OLD</div>
+        <div class="msg">愿你的新一岁，被喜欢的一切包围。</div>
+        <div class="from" id="iFrom">— xiaoma</div>
+      </div>
+      <div class="page cover" id="cover">
+        <div class="polaroid" id="pola">
+          <img id="pimg" alt="">
+          <div class="cap" id="pcap">Happy Birthday</div>
+        </div>
+        <div class="caphint">点开看看里面 ♡</div>
+      </div>
+    </div>
+  </div>
+  <button class="openbtn hide" id="openBtn">翻开贺卡</button>
+</div>
+<script src="/lib/legacy-crypto.js"></script>
+<script src="/lib/card-engine.js"></script>
+<script>
+CardBoot(function(root,h){
+  const card=document.getElementById('card'), scene=document.getElementById('scene');
+  const pimg=document.getElementById('pimg'), pola=document.getElementById('pola');
+  const iAge=document.getElementById('iAge'), iFrom=document.getElementById('iFrom'), iYr=document.getElementById('iYr');
+  let isOpen=false, data={};
+
+  function setOpen(v){ isOpen=!!v; card.classList.toggle('open',isOpen);
+    const b=document.getElementById('openBtn'); if(b){ b.textContent=isOpen?'合上':'翻开贺卡'; b.classList.toggle('hide',false); }
+    h.emitOpen(isOpen);
+  }
+  function setData(d){
+    data=d||{};
+    const age=(String(data.age||'').match(/[0-9]{1,2}/)||[])[0]||'18';
+    iAge.textContent=age; iYr.textContent=age+' YEARS OLD';
+    iFrom.textContent=data.from?('— '+data.from):'— xiaoma';
+    if(data.photo){ pimg.src=data.photo; }
+    pola.classList.toggle('cutout', !!data.cutout);
+  }
+  // 点击翻开 / 拖动转视角
+  let down=false, moved=0, sx=0, sy=0, rx=-8, ry=0;
+  function applyTilt(){ card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`; }
+  applyTilt();
+  scene.addEventListener('pointerdown',e=>{ down=true; moved=0; sx=e.clientX; sy=e.clientY; card.style.transition='transform .05s'; });
+  scene.addEventListener('pointermove',e=>{ if(!down)return; const dx=e.clientX-sx, dy=e.clientY-sy; moved+=Math.abs(dx)+Math.abs(dy);
+    ry=Math.max(-26,Math.min(26, dx*0.25)); rx=Math.max(-20,Math.min(12, -8 - dy*0.18)); applyTilt(); });
+  function up(){ if(!down)return; down=false; ry=0; rx=-8; card.style.transition='transform .5s ease'; applyTilt();
+    if(moved<8){ setOpen(!isOpen); } }
+  scene.addEventListener('pointerup',up); scene.addEventListener('pointercancel',up);
+  document.getElementById('openBtn').onclick=()=>setOpen(!isOpen);
+  return { setData, setOpen };
+},{ flip:true, demo:{ age:'18', from:'xiaoma' } });
+</script>
+</body>
+</html>
+

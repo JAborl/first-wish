@@ -1,0 +1,15 @@
+export async function onRequestPost({request,env}) {
+  const fail = (error,status) => Response.json({error},{status});
+  if (!env.CARD_KV) return fail('storage_unavailable',503);
+  const limit = 8 * 1024 * 1024;
+  if (+request.headers.get('Content-Length') > limit) return fail('too_large',413);
+  if (!/^(popup|wish|puppy|hollow|star)$/.test(request.headers.get('X-Card-Template'))) return fail('invalid',400);
+  const bytes = await request.arrayBuffer();
+  if (bytes.byteLength > limit) return fail('too_large',413);
+  if (bytes.byteLength < 29 || new Uint8Array(bytes)[0] !== 1) return fail('invalid',400);
+  const id = crypto.randomUUID().replaceAll('-','').slice(0,20);
+  try {
+    await env.CARD_KV.put('card:'+id,bytes,{expirationTtl:604800});
+    return Response.json({id});
+  } catch { return fail('storage_unavailable',503); }
+}

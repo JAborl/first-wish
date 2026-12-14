@@ -7,21 +7,32 @@
 <link rel="stylesheet" href="/lib/ui.css">
 <style>
 .wrap{ max-width:480px; margin:0 auto; }
+
 .views{ margin-bottom:10px; }
-.preview{ position:relative; border-radius:16px; overflow:hidden; height:min(62vh,560px); background:var(--tint); touch-action:none; user-select:none; }
+.preview{
+  position:relative; border-radius:16px; overflow:hidden; height:min(62vh, 560px); background:var(--tint);
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
 .preview .paper-tag{ position:absolute; left:12px; top:10px; z-index:2; font:12px var(--mono); letter-spacing:.1em; color:var(--ink2); pointer-events:none; }
+
+/* 盒子 */
 .scene{ position:absolute; inset:0; perspective:1400px; cursor:grab; }
 .scene:active{ cursor:grabbing; }
 .box{ position:absolute; left:50%; top:54%; width:0; height:0; transform-style:preserve-3d; }
 .face{ position:absolute; background-repeat:repeat; backface-visibility:hidden; overflow:hidden; }
 .face::after{ content:''; position:absolute; inset:0; background:var(--shade, transparent); pointer-events:none; }
 .band{ position:absolute; box-shadow:0 0 3px rgba(0,0,0,.18); }
-.badge{ position:absolute; border-radius:50%; background:#fff center/cover no-repeat; box-shadow:0 2px 6px rgba(0,0,0,.25), inset 0 0 0 3px #fff; }
 .floor{ position:absolute; border-radius:50%; background:radial-gradient(closest-side, rgba(60,40,70,.28), rgba(60,40,70,0)); }
+.bow3d{ position:absolute; left:0; top:0; width:0; height:0; transform-style:preserve-3d; pointer-events:none; }
+.bow3d > div{ position:absolute; transform-style:preserve-3d; }
+
+/* 整张纸 */
 .sheet{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:10px; padding:18px; }
 .sheet canvas{ max-width:100%; max-height:calc(100% - 30px); box-shadow:0 8px 22px rgba(20,30,50,.16); background:#fff; }
 .sheet .cap{ font-size:12.5px; color:var(--mute); }
 .preview.flat .scene{ display:none; } .preview.flat .sheet{ display:flex; }
+
+/* 花纹：三列小格子，带编号；选中是一圈细蓝框 */
 .styles{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; }
 .style{ border:0; background:none; padding:0; text-align:left; cursor:pointer; }
 .style canvas{ display:block; width:100%; height:58px; border-radius:8px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
@@ -29,25 +40,43 @@
 .style span i{ font:11px var(--mono); font-style:normal; color:var(--soft); margin-right:4px; }
 .style.on canvas{ box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--accent); }
 .style.on span{ color:var(--ink); font-weight:600; }
+
 .photos{ display:flex; gap:14px; }
 .slot{ display:flex; flex-direction:column; align-items:center; gap:6px; border:0; background:none; cursor:pointer; font-size:13px; color:var(--mute); }
 .slot .ph{ width:66px; height:66px; border-radius:50%; border:1px dashed #cfd0cc; background:var(--field) center/cover no-repeat; display:flex; align-items:center; justify-content:center; font:18px var(--mono); color:var(--soft); }
 .slot .ph.has{ border:1px solid var(--line); font-size:0; }
-.hats{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+.slot .ph.head{ background-size:contain; background-color:var(--bg); }
+
+.hats{ display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
 .hat{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 0 5px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:12px; color:var(--mute); }
 .hat .none{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; font:16px var(--mono); color:var(--soft); }
 .hat.on{ border-color:var(--accent); color:var(--accent); font-weight:600; box-shadow:0 0 0 1px var(--accent); }
+
+.wx{ display:none; font-size:13.5px; background:#fff7e6; color:#8a6512; border-radius:10px; padding:9px 12px; margin-top:12px; }
+.wx.on{ display:block; }
+
+/* 怎么打印：蓝色 01 02 03 */
+.guide .label{ margin-bottom:12px; }
 .guide ol{ list-style:none; counter-reset:s; }
+/* li 里有好几块（标题、说明、截图那段话），不能用网格，否则每块各占一格 */
 .guide li{ counter-increment:s; position:relative; padding-left:32px; font-size:14px; line-height:1.7; color:var(--ink2); }
 .guide li + li{ margin-top:14px; }
 .guide li::before{ content:"0" counter(s); position:absolute; left:0; top:2px; font:12.5px var(--mono); color:var(--accent); }
 .guide li b{ display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
 .say{ margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--bg); font-size:14px; line-height:1.7; color:var(--ink); }
 .say button{ margin-top:6px; font-size:13px; padding:5px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:600; cursor:pointer; }
+
 @media (min-width: 900px){
-  .wrap{ max-width:1180px; display:grid; gap:0 32px; grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr); grid-template-areas:"head head" "stage side"; }
-  .head{ grid-area:head; margin-bottom:6px; } .stage{ grid-area:stage; position:sticky; top:20px; align-self:start; } .side{ grid-area:side; }
-  .side .panel:first-child{ margin-top:0; } .preview{ height:calc(100vh - 190px); min-height:500px; max-height:780px; }
+  .wrap{
+    max-width:1180px; display:grid; gap:0 32px;
+    grid-template-columns:minmax(0, 1.45fr) minmax(340px, 1fr);
+    grid-template-areas:"head head" "stage side";
+  }
+  .head{ grid-area:head; margin-bottom:6px; }
+  .stage{ grid-area:stage; position:sticky; top:20px; align-self:start; }
+  .side{ grid-area:side; }
+  .side .panel:first-child{ margin-top:0; }
+  .preview{ height:calc(100vh - 190px); min-height:500px; max-height:780px; }
 }
 </style>
 </head>
@@ -58,174 +87,489 @@
     <h1>做一张包装纸</h1>
     <div class="sub">选花纹、放照片，下载 PDF 拿去打印，包一份独一无二的礼物。</div>
   </header>
+
   <section class="stage">
     <div class="views seg">
       <button class="view on" data-v="box">包在盒子上</button>
       <button class="view" data-v="flat">整张纸</button>
     </div>
     <div class="preview" id="preview">
-      <div class="paper-tag" id="ptag">A4 · 21 × 29.7 厘米</div>
-      <div class="scene" id="scene"><div class="box" id="box"></div></div>
+      <div class="scene" id="scene">
+        <div class="box" id="box"></div>
+      </div>
       <div class="sheet"><canvas id="sheet"></canvas><div class="cap" id="cap"></div></div>
     </div>
     <div class="play" id="play">按住拖动可以转着看</div>
   </section>
+
   <section class="side">
     <div class="panel">
-      <div class="field"><div class="label"><span><span class="idx">01</span>花纹</span></div><div class="styles" id="styles"></div></div>
-      <div class="field"><div class="label"><span><span class="idx">02</span>照片数量</span><small>照片和 Happy Birthday 交错排满整张纸</small></div>
-        <div class="seg" id="count"><button data-n="1" class="on">1 张</button><button data-n="2">2 张</button></div></div>
-      <div class="field"><div class="label"><span><span class="idx">03</span>上传照片</span><small>不传就是纯花纹</small></div>
-        <div class="photos" id="photos"></div><div class="hint">照片只在你自己的手机或电脑上处理，不会上传。</div></div>
-      <div class="field"><div class="label"><span><span class="idx">04</span>生日帽</span><small>可选，给照片里的人戴上</small></div><div class="hats" id="hats"></div></div>
-      <div class="field"><div class="label"><span><span class="idx">05</span>照片旁边写的字</span><small id="textCount">0/20</small></div>
-        <input type="text" id="text" maxlength="20" placeholder="Happy Birthday"><div class="hint">不填就是 Happy Birthday</div></div>
-      <div class="field"><div class="label"><span><span class="idx">06</span>纸张大小</span></div>
-        <div class="seg" id="paper"><button data-p="A4" class="on">A4<small>首饰、口红、手机盒</small></button><button data-p="A3">A3<small>书、香水、杯子</small></button></div></div>
+      <div class="field">
+        <div class="label"><span><span class="idx">01</span>花纹</span></div>
+        <div class="styles" id="styles"></div>
+      </div>
+      <div class="field">
+        <div class="label"><span><span class="idx">02</span>照片数量</span><small>照片和 Happy Birthday 交错排满整张纸</small></div>
+        <div class="seg" id="count">
+          <button data-n="1" class="on">1 张</button>
+          <button data-n="2">2 张</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label"><span><span class="idx">03</span>上传照片</span><small>不传就是纯花纹</small></div>
+        <div class="photos" id="photos"></div>
+        <label class="opt"><input type="checkbox" id="cutout" checked> 自动抠出人像的头，加白边</label>
+        <div class="hint">宠物和认不出脸的照片会用圆形贴纸</div>
+      </div>
+      <div class="field">
+        <div class="label"><span><span class="idx">04</span>生日帽</span><small>可选，给照片里的人戴上</small></div>
+        <div class="hats" id="hats"></div>
+      </div>
+      <div class="field">
+        <div class="label"><span><span class="idx">05</span>照片旁边写的字</span><small id="textCount">0/20</small></div>
+        <input type="text" id="text" maxlength="20" placeholder="Happy Birthday">
+        <div class="hint">不填就是 Happy Birthday；可以写成「Happy Birthday 小明」，太长会自动换行、缩小</div>
+      </div>
+      <div class="field">
+        <div class="label"><span><span class="idx">06</span>纸张大小</span></div>
+        <div class="seg" id="paper">
+          <button data-p="A4" class="on">A4<small>首饰、口红、手机盒</small></button>
+          <button data-p="A3">A3<small>书、香水、杯子</small></button>
+        </div>
+      </div>
       <button class="go" id="go">下载打印用 PDF</button>
       <div class="status" id="status"></div>
+      <div class="wx" id="wx">微信里下载不了文件：点右上角「···」，选「在浏览器打开」再下载。</div>
     </div>
+
     <div class="panel guide">
       <div class="label">怎么打印</div>
       <ol>
         <li><b>下载上面的 PDF</b><span>已经是 300dpi 打印精度，不用再调。</span></li>
-        <li><b>拿去打印</b><span>自助打印机、打印小程序、打印店都行。把下面这段话截图给老板看：</span>
-          <div class="say"><span id="sayText"></span><br><button id="copySay">复制这段话</button></div></li>
-        <li><b>家里自己打也行</b><span>打印时选「实际大小」或「100%」，有「无边距」就勾上。</span></li>
+        <li><b>拿去打印</b><span>学校或便利店的自助打印机、打印小程序、楼下打印店都可以。把下面这段话截图给老板看：</span>
+          <div class="say"><span id="sayText"></span><br><button id="copySay">复制这段话</button></div>
+        </li>
+        <li><b>家里自己打也行</b><span>打印时选「实际大小」或「100%」，有「无边距」就勾上；没有的话四周会留一圈白边，剪掉就好。</span></li>
       </ol>
     </div>
+
     <div class="secure"><i>LOCAL</i><span>照片只在你自己的手机或电脑上处理，不会上传到任何地方。</span></div>
   </section>
 </div>
+
 <input id="file" type="file" accept="image/*" hidden>
+
 <script src="/lib/wrap-hats.js"></script>
 <script src="/lib/wrap-pattern.js"></script>
 <script>
 ['dragstart','dragover','drop'].forEach(t => addEventListener(t, e => e.preventDefault(), true));
 (() => {
-  const WP = window.WrapPattern, WH = window.WrapHats, $ = id => document.getElementById(id);
-  const state = { style:'dots', count:1, photos:[null,null], paper:'A4', view:'box', hat:null, text:'' };
-  const opts = () => ({ style: state.style, photos: state.photos.slice(0, state.count).filter(Boolean), text: state.text });
+  const WP = window.WrapPattern, $ = id => document.getElementById(id);
+  const state = { style: 'dots', count: 1, photos: [null, null], paper: 'A4', view: 'box' };
+  state.cutout = true;
+  // 每张照片存 { sq: 正方形原图, src: 缩小的整图, head: 抠好的头像 | null | undefined(还没抠) }
+  const pick = p => p && (state.cutout && p.head ? p.head : p.sq);
+  const opts = () => ({ style: state.style, photos: state.photos.slice(0, state.count).map(pick), raw: state.photos.slice(0, state.count).map(p => p && p.sq), text: state.text, hat: state.hat });
 
-  // 帽子选择
-  for (const id of [null, ...Object.keys(WH.HATS)]){
+  /* ---------- 生日帽（可选） ---------- */
+  state.hat = null;
+  for (const id of [null, ...Object.keys(WrapHats.HATS)]){
     const b = document.createElement('button'); b.className = 'hat' + (id === state.hat ? ' on' : '');
-    if (id) b.append(WH.thumb(id, 40)); else { const n = document.createElement('div'); n.className = 'none'; n.textContent = '∅'; b.append(n); }
-    const s = document.createElement('span'); s.textContent = id ? WH.HATS[id].name.replace(/帽$/,'') : '不戴'; b.append(s);
-    b.onclick = () => { state.hat = id; document.querySelectorAll('.hat').forEach(x => x.classList.toggle('on', x === b)); redraw(); };
+    if (id) b.append(WrapHats.thumb(id, 40));
+    else { const n = document.createElement('div'); n.className = 'none'; n.textContent = '∅'; b.append(n); }
+    const s = document.createElement('span'); s.textContent = id ? WrapHats.HATS[id].name.replace(/帽$/, '') : '不戴'; b.append(s);
+    b.title = id ? WrapHats.HATS[id].name : '不戴帽子';
+    b.onclick = () => {
+      state.hat = id;
+      document.querySelectorAll('.hat').forEach(x => x.classList.toggle('on', x === b));
+      redraw();
+    };
     $('hats').append(b);
   }
-  $('text').oninput = () => { state.text = $('text').value; $('textCount').textContent = `${[...state.text].length}/20`; redraw(); };
+  state.text = '';
+  $('text').oninput = () => {
+    state.text = $('text').value;
+    $('textCount').textContent = `${[...state.text].length}/20`;
+    redraw();
+  };
 
-  // 花纹选择
+  /* ---------- 花纹选择（缩略图就是真花纹） ---------- */
   for (const key in WP.STYLES){
-    const b = document.createElement('button'); b.className = 'style' + (key === state.style ? ' on' : '');
-    b.append(WP.toCanvas({ style: key }, 2.4, 64, 32, 6, 4));
-    const s = document.createElement('span'); s.innerHTML = `<i>${String(Object.keys(WP.STYLES).indexOf(key) + 1).padStart(2,'0')}</i>`; s.append(WP.STYLES[key].name); b.append(s);
-    b.onclick = () => { state.style = key; document.querySelectorAll('.style').forEach(x => x.classList.toggle('on', x === b)); redraw(); };
+    const b = document.createElement('button');
+    b.className = 'style' + (key === state.style ? ' on' : ''); b.dataset.s = key;
+    const c = WP.toCanvas({ style: key }, 2.4, 64, 32, 6, 4);
+    b.append(c);
+    const s = document.createElement('span'); s.innerHTML = `<i>${String(Object.keys(WP.STYLES).indexOf(key) + 1).padStart(2, '0')}</i>`; s.append(WP.STYLES[key].name); b.append(s);
+    b.onclick = () => {
+      state.style = key;
+      document.querySelectorAll('.style').forEach(x => x.classList.toggle('on', x === b));
+      redraw();
+    };
     $('styles').append(b);
   }
 
-  // 照片
+  /* ---------- 照片数量和上传 ---------- */
   let slotIndex = 0;
   function renderSlots(){
     $('photos').innerHTML = '';
     for (let i = 0; i < state.count; i++){
-      const b = document.createElement('button'); b.className = 'slot'; const p = state.photos[i];
-      b.innerHTML = `<div class="ph${p ? ' has' : ''}">＋</div><div>${p ? '换一张' : '照片 ' + (i + 1)}</div>`;
-      if (p) b.querySelector('.ph').style.backgroundImage = `url("${p.toDataURL('image/png')}")`;
+      const b = document.createElement('button'); b.className = 'slot';
+      const p = state.photos[i];
+      const shown = pick(p);
+      b.innerHTML = `<div class="ph${p ? ' has' : ''}${shown && shown.isHead ? ' head' : ''}">＋</div><div>${p ? '换一张' : '照片 ' + (i + 1)}</div>`;
+      if (shown) b.querySelector('.ph').style.backgroundImage = `url("${shown.toDataURL('image/png')}")`;
       b.onclick = () => { slotIndex = i; $('file').click(); };
       $('photos').append(b);
     }
   }
-  document.querySelectorAll('#count button').forEach(b => b.onclick = () => { state.count = +b.dataset.n; document.querySelectorAll('#count button').forEach(x => x.classList.toggle('on', x === b)); renderSlots(); redraw(); });
+  document.querySelectorAll('#count button').forEach(b => b.onclick = () => {
+    state.count = +b.dataset.n;
+    document.querySelectorAll('#count button').forEach(x => x.classList.toggle('on', x === b));
+    renderSlots(); redraw();
+  });
+  // 照片：裁成正方形，缩到 900 像素（够 300dpi 打印 3 厘米的圆），原图不离开手机
   function squarePhoto(file){
     const url = URL.createObjectURL(file);
-    return new Promise((res, rej) => { const img = new Image(); img.onload = () => { URL.revokeObjectURL(url);
-      const iw = img.naturalWidth, ih = img.naturalHeight, side = Math.min(iw, ih), out = Math.min(900, side);
-      const c = document.createElement('canvas'); c.width = c.height = out; c.getContext('2d').drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, 0, 0, out, out); res(c); };
-      img.onerror = e => { URL.revokeObjectURL(url); rej(e); }; img.src = url; });
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const side = Math.min(iw, ih), out = Math.min(900, side);
+        const c = document.createElement('canvas'); c.width = c.height = out;
+        c.getContext('2d').drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, 0, 0, out, out);
+        // 抠图用的整图：缩到长边 1600，够用又不占内存
+        const s = Math.min(1, 1600 / Math.max(iw, ih)), src = document.createElement('canvas');
+        src.width = Math.round(iw * s); src.height = Math.round(ih * s);
+        src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
+        res({ sq: c, src, head: undefined });
+      };
+      img.onerror = e => { URL.revokeObjectURL(url); rej(e); };
+      img.src = url;
+    });
   }
-  $('file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { state.photos[slotIndex] = await squarePhoto(f); setStatus(''); renderSlots(); redraw(); } catch (err) { setStatus('这张照片读不出来，换一张试试', true); } };
+  $('file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    let p;
+    try { p = await squarePhoto(f); }
+    catch (err) { setStatus('这张照片读不出来，换一张试试', true); return; }
+    state.photos[slotIndex] = p; setStatus(''); renderSlots(); redraw();
+    if (state.cutout) await makeHead(p);
+  };
 
+  /* ---------- 抠头：识别程序第一次要下载，之后很快 ---------- */
+  let cutoutMod = null, busy = 0;
+  const loadCutout = () => (cutoutMod ||= import('/lib/cutout.js').catch(e => { cutoutMod = null; throw e; }));
+  async function makeHead(p){
+    if (p.head !== undefined) return;
+    busy++; $('go').disabled = true;
+    setStatus('正在抠出头像…第一次要加载识别程序，请稍等几秒');
+    try {
+      const head = await (await loadCutout()).cutoutHead(p.src, { neck: false });
+      p.head = head || null;
+      if (head) head.isHead = true;
+      if (state.photos.includes(p)) setStatus(head ? '' : '没认出照片里的脸，先用圆形贴纸了');
+    } catch (e) {
+      p.head = null; setStatus('抠图没成功，先用圆形贴纸了');
+    } finally {
+      if (--busy === 0) $('go').disabled = false;
+    }
+    renderSlots(); redraw();
+  }
+  $('cutout').onchange = async () => {
+    state.cutout = $('cutout').checked;
+    renderSlots(); redraw();
+    if (state.cutout) for (const p of state.photos.slice(0, state.count)) if (p) await makeHead(p);
+  };
+  // 打开页面后在后台先把识别程序下好
+  setTimeout(() => loadCutout().then(m => m.warmUpHead()).catch(() => {}), 1500);
+
+  /* ---------- 纸张 ---------- */
   function sayText(){ return `彩色打印，${state.paper} 纸，按实际大小（100%）打，不要缩放；纸用 120～157 克的铜版纸或哑粉纸。`; }
-  document.querySelectorAll('#paper button').forEach(b => b.onclick = () => { state.paper = b.dataset.p; document.querySelectorAll('#paper button').forEach(x => x.classList.toggle('on', x === b)); $('sayText').textContent = sayText(); $('ptag').textContent = `${state.paper} · ${(WP.PAPERS[state.paper][0]/10)} × ${(WP.PAPERS[state.paper][1]/10)} 厘米`; if (state.view === 'flat') drawSheet(); });
+  document.querySelectorAll('#paper button').forEach(b => b.onclick = () => {
+    state.paper = b.dataset.p;
+    document.querySelectorAll('#paper button').forEach(x => x.classList.toggle('on', x === b));
+    $('sayText').textContent = sayText();
+    if (state.view === 'flat') drawSheet();
+  });
   $('sayText').textContent = sayText();
 
-  // 3D 盒子
-  const BOX = { w:200, d:150, h:72, band:13 };
+  /* ---------- 盒子预览 ---------- */
+  const BOX = { w: 200, d: 150, h: 72, band: 13 };     // 毫米：一个中等大小的礼物盒
   let k = 1, rotX = -32, rotY = -34, auto = true;
-  function scale(){ const r = $('preview').getBoundingClientRect(); k = Math.min(r.width / 270, r.height / 250); }
+  function scale(){
+    const r = $('preview').getBoundingClientRect();
+    k = Math.min(r.width / 270, r.height / 250);
+  }
+  /* 胸花（奖章花）：每个花纹配一套颜色。main 是褶子主色，band 是绕盒子的丝带，
+     ribbons 是外圈小圈和下面飘带用的几种丝带（纯色缎面 / 波点 / 格子 / 条纹） */
+  const ROSETTE = {
+    dots:  { main: '#efe2cc', light: '#fbf4e8', dark: '#c9b494', band: '#e9dcc4',
+             ribbons: [['solid', '#f6eddd'], ['dots', '#3b3734', '#ffffff'], ['gingham', '#c8b08a'], ['solid', '#8e857c'], ['dots', '#f6eddd', '#6e655d']] },
+    bows:  { main: '#ffffff', light: '#ffffff', dark: '#cdeadd', band: '#fbfefc',
+             ribbons: [['solid', '#5cbc98'], ['dots', '#ffffff', '#5cbc98'], ['gingham', '#7fcdb0'], ['solid', '#e4f7ef'], ['stripe', '#ffffff', '#9ad9c1']] },
+    santa: { main: '#d82a36', light: '#f15b66', dark: '#a8141f', band: '#d82a36',
+             ribbons: [['solid', '#f9cfd3'], ['dots', '#ffffff', '#d82a36'], ['gingham', '#d82a36'], ['solid', '#ffffff'], ['dots', '#d82a36', '#ffffff']] },
+    polka: { main: '#f5c1ad', light: '#fde1d5', dark: '#dc9a83', band: '#f5c1ad',
+             ribbons: [['dots', '#ffffff', '#1e1d1f'], ['solid', '#1e1d1f'], ['solid', '#fdeee7'], ['gingham', '#1e1d1f'], ['dots', '#1e1d1f', '#ffffff']] },
+    news:  { main: '#a5161f', light: '#cf3a42', dark: '#760d14', band: '#a5161f',
+             ribbons: [['solid', '#efe8d8'], ['stripe', '#efe8d8', '#211e1b'], ['solid', '#211e1b'], ['gingham', '#a5161f'], ['dots', '#211e1b', '#efe8d8']] },
+    stars: { main: '#a9c6ea', light: '#d6e5f6', dark: '#7aa1d1', band: '#bcd3ee',
+             ribbons: [['solid', '#ffffff'], ['dots', '#ffffff', '#78a5db'], ['gingham', '#78a5db'], ['solid', '#5f8cc6'], ['stars', '#e8f0fa', '#78a5db']] },
+    film:  { main: '#2a2725', light: '#4d4743', dark: '#141211', band: '#2a2725',
+             ribbons: [['solid', '#efe7d6'], ['solid', '#c0392b'], ['stripe', '#efe7d6', '#1d1b1a'], ['gingham', '#1d1b1a'], ['dots', '#1d1b1a', '#efe7d6']] },
+    cherry: { main: '#c8202d', light: '#e94a55', dark: '#951520', band: '#c8202d',
+             ribbons: [['solid', '#fbf2e4'], ['gingham', '#c8202d'], ['dots', '#fbf2e4', '#c8202d'], ['solid', '#6fa04a'], ['solid', '#ffffff']] },
+    funfetti: { main: '#ffb3c6', light: '#ffdbe4', dark: '#f28aa5', band: '#ffb3c6',
+             ribbons: [['solid', '#ffd166'], ['solid', '#7bdcb5'], ['dots', '#ffffff', '#ff8fab'], ['solid', '#8ecae6'], ['solid', '#c3a6ff']] },
+    numbers: { main: '#ffcf2e', light: '#ffe57a', dark: '#d9a400', band: '#1e1e20',
+             ribbons: [['solid', '#ffd23f'], ['dots', '#ffffff', '#161616'], ['solid', '#161616'], ['stripe', '#ffffff', '#161616'], ['dots', '#ffd23f', '#161616']] },
+    pearl: { main: '#ffffff', light: '#ffffff', dark: '#dfe9e7', band: '#ffffff',
+             ribbons: [['solid', '#5fbfb5'], ['dots', '#ffffff', '#5fbfb5'], ['solid', '#e9f7f5'], ['gingham', '#5fbfb5'], ['pearls', '#ffffff', '#d6d2c9']] }
+  };
+  const ROS_AT = { x: -.23, y: -.15 }, RS = 1.45;   // 胸花放在盖子左上方（占盒子宽、深的比例）；RS：整体放大倍数
+  // 在 (0,0)-(w,h) 的竖条里画一段丝带图案；p = 每毫米多少像素
+  function ribbonFill(g, spec, w, h, p){
+    const [kind, a, b] = spec;
+    g.fillStyle = a; g.fillRect(0, 0, w, h);
+    g.fillStyle = b;
+    if (kind === 'dots'){ const s = 3 * p; for (let y = s / 2; y < h; y += s) for (let x = (Math.round(y / s) % 2 ? s / 2 : 0) + s / 4; x < w; x += s){ g.beginPath(); g.arc(x, y, .55 * p, 0, 7); g.fill(); } }
+    if (kind === 'gingham'){ const s = 2.2 * p; g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = a; g.globalAlpha = .5;
+      for (let x = 0; x < w; x += s * 2) g.fillRect(x, 0, s, h); for (let y = 0; y < h; y += s * 2) g.fillRect(0, y, w, s); g.globalAlpha = 1; }
+    if (kind === 'stripe'){ const s = 1.6 * p; for (let y = 0; y < h; y += s * 2) g.fillRect(0, y, w, s * .6); }
+    if (kind === 'stars'){ const s = 4.5 * p; g.font = `${2.6 * p}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let y = s / 2; y < h; y += s) g.fillText('★', w / 2, y); }
+    if (kind === 'pearls'){ for (let y = 1.1 * p; y < h; y += 2.1 * p){ const gr = g.createRadialGradient(w / 2 - .3 * p, y - .3 * p, .1 * p, w / 2, y, p);
+      gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, b); g.fillStyle = gr; g.beginPath(); g.arc(w / 2, y, p * .95, 0, 7); g.fill(); } }
+    // 缎面光泽：横着一道亮、两边暗
+    const sh = g.createLinearGradient(0, 0, w, 0);
+    sh.addColorStop(0, 'rgba(0,0,0,.16)'); sh.addColorStop(.3, 'rgba(255,255,255,.18)'); sh.addColorStop(.5, 'rgba(255,255,255,.32)');
+    sh.addColorStop(.7, 'rgba(255,255,255,.1)'); sh.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  }
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-  function badgeCanvas(st, photo, text, size){
-    const c = cv(size, size), g = c.getContext('2d'), cx = size / 2, r = size / 2;
-    g.beginPath(); g.arc(cx, cx, r, 0, 7); g.fillStyle = '#fff'; g.fill();
-    g.save(); g.beginPath(); g.arc(cx, cx, r * .9, 0, 7); g.clip();
-    if (photo){ const s = Math.max(r * 1.8 / photo.width, r * 1.8 / photo.height); g.drawImage(photo, cx - photo.width * s / 2, cx - photo.height * s / 2, photo.width * s, photo.height * s); }
-    else { g.fillStyle = '#121314'; g.textAlign = 'center'; g.textBaseline = 'middle'; const t = (text || 'Happy Birthday').trim(); g.font = `700 ${r * .34}px "Chalkboard SE","PingFang SC",cursive`; g.fillText(t, cx, cx); }
-    g.restore();
-    g.lineWidth = r * .07; g.strokeStyle = WP.mix(st.bg, '#000', .25); g.beginPath(); g.arc(cx, cx, r * .94, 0, 7); g.stroke();
+  // 下面平躺的飘带：从中心往前、往两边散开，末端剪成燕尾
+  function tailsCanvas(P, p){
+    const W = 150, H = 110, c = cv(W * p, H * p), g = c.getContext('2d');
+    const T = [[-58, 62, 8, 0], [-38, 76, 10, 1], [-18, 70, 7, 2], [0, 82, 11, 3], [18, 66, 8, 4], [36, 74, 9, 0], [55, 58, 7, 1]];
+    T.forEach(([deg, len, wd, ri], i) => {
+      g.save(); g.translate(W / 2 * p, 6 * p); g.rotate(deg * Math.PI / 180 * .62);
+      const w = wd * p, L = len * p, notch = w * .55;
+      const path = new Path2D(); path.moveTo(-w / 2, 0); path.lineTo(w / 2, 0); path.lineTo(w / 2, L); path.lineTo(0, L - notch); path.lineTo(-w / 2, L); path.closePath();
+      g.save(); g.shadowColor = 'rgba(40,30,30,.25)'; g.shadowBlur = 2.5 * p; g.shadowOffsetY = 1 * p; g.fillStyle = '#000'; g.fill(path); g.restore();
+      g.clip(path); g.translate(-w / 2, 0); ribbonFill(g, P.ribbons[ri % P.ribbons.length], w, L, p);
+      // 飘带不是完全平的：一道斜着的明暗起伏
+      const wave = g.createLinearGradient(0, 0, 0, L);
+      wave.addColorStop(0, 'rgba(0,0,0,.25)'); wave.addColorStop(.25, 'rgba(255,255,255,.12)'); wave.addColorStop(.55, 'rgba(0,0,0,.08)'); wave.addColorStop(.8, 'rgba(255,255,255,.1)'); wave.addColorStop(1, 'rgba(0,0,0,.06)');
+      g.fillStyle = wave; g.fillRect(0, 0, w, L);
+      g.restore();
+    });
     return c;
+  }
+  // 外圈的一个小圈：一段丝带对折成圈，根部暗、中间亮、圈顶有个圆头
+  function loopCanvas(spec, w, L, p){
+    const c = cv(w * p, L * p), g = c.getContext('2d'), W = w * p, H = L * p;
+    const path = new Path2D(); path.moveTo(0, H); path.lineTo(0, W / 2); path.arc(W / 2, W / 2, W / 2, Math.PI, 0); path.lineTo(W, H); path.closePath();
+    g.clip(path); ribbonFill(g, spec, W, H, p);
+    const fold = g.createLinearGradient(0, 0, 0, H);
+    fold.addColorStop(0, 'rgba(0,0,0,.22)'); fold.addColorStop(.18, 'rgba(255,255,255,.22)'); fold.addColorStop(.6, 'rgba(255,255,255,0)'); fold.addColorStop(1, 'rgba(0,0,0,.32)');
+    g.fillStyle = fold; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0,0,0,.15)'; g.lineWidth = .3 * p; g.stroke(path);
+    return c;
+  }
+  // 褶子圆盘：一圈一圈放射状的褶，亮暗交替
+  function pleatCanvas(P, R, p, n, phase){
+    const S = R * 2 * p, c = cv(S, S), g = c.getContext('2d'), cx = S / 2, r = R * p;
+    for (let i = 0; i < n; i++){
+      const a0 = (i / n + phase) * Math.PI * 2, a1 = ((i + 1) / n + phase) * Math.PI * 2, am = (a0 + a1) / 2;
+      const gr = g.createLinearGradient(cx + Math.cos(a0) * r, cx + Math.sin(a0) * r, cx + Math.cos(a1) * r, cx + Math.sin(a1) * r);
+      gr.addColorStop(0, P.dark); gr.addColorStop(.45, P.light); gr.addColorStop(.62, P.main); gr.addColorStop(1, P.dark);
+      g.beginPath(); g.moveTo(cx, cx);
+      // 外沿一点波浪，像布褶的边
+      g.lineTo(cx + Math.cos(a0) * r * .97, cx + Math.sin(a0) * r * .97);
+      g.quadraticCurveTo(cx + Math.cos(am) * r * 1.03, cx + Math.sin(am) * r * 1.03, cx + Math.cos(a1) * r * .97, cx + Math.sin(a1) * r * .97);
+      g.closePath(); g.fillStyle = gr; g.fill();
+    }
+    const rad = g.createRadialGradient(cx, cx, r * .2, cx, cx, r);    // 中间高、外沿低的鼓起感
+    rad.addColorStop(0, 'rgba(255,255,255,.25)'); rad.addColorStop(.7, 'rgba(255,255,255,0)'); rad.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = rad; g.beginPath(); g.arc(cx, cx, r * 1.02, 0, 7); g.fill();
+    return c;
+  }
+  // 中间的徽章：放用户的照片；没照片就写字
+  function badgeCanvas(P, R, p, photo, text, st){
+    const S = R * 2 * p, c = cv(S, S), g = c.getContext('2d'), cx = S / 2, r = R * p;
+    g.beginPath(); g.arc(cx, cx, r, 0, 7); g.fillStyle = '#ffffff'; g.fill();
+    g.save(); g.beginPath(); g.arc(cx, cx, r * .9, 0, 7); g.clip();
+    if (photo){
+      const iw = photo.width, ih = photo.height;
+      if (photo.isHead){ const s = Math.min(r * 1.55 / iw, r * 1.55 / ih); g.drawImage(photo, cx - iw * s / 2, cx - ih * s / 2 + r * .05, iw * s, ih * s); }
+      else { const s = Math.max(r * 1.8 / iw, r * 1.8 / ih); g.drawImage(photo, cx - iw * s / 2, cx - ih * s / 2, iw * s, ih * s); }
+    } else {
+      g.fillStyle = st.textInk || P.dark; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const words = (text || 'Happy Birthday').trim().split(/\s+/);
+      const lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : words;
+      let fs = r * .42; g.font = `700 ${fs}px "Chalkboard SE","Comic Sans MS","PingFang SC",cursive`;
+      while (lines.some(l => g.measureText(l).width > r * 1.6) && fs > r * .15){ fs *= .9; g.font = `700 ${fs}px "Chalkboard SE","Comic Sans MS","PingFang SC",cursive`; }
+      lines.forEach((l, i) => g.fillText(l, cx, cx + (i - (lines.length - 1) / 2) * fs * 1.15));
+    }
+    g.restore();
+    // 徽章的金属边和高光
+    g.lineWidth = r * .07; g.strokeStyle = P.dark; g.beginPath(); g.arc(cx, cx, r * .94, 0, 7); g.stroke();
+    const gl = g.createLinearGradient(cx - r, cx - r, cx + r, cx + r);
+    gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(.35, 'rgba(255,255,255,.05)'); gl.addColorStop(1, 'rgba(0,0,0,.08)');
+    g.fillStyle = gl; g.beginPath(); g.arc(cx, cx, r, 0, 7); g.fill();
+    return c;
+  }
+  // 立体胸花：飘带平躺在盖子上，外圈小圈往上翘，两层褶子圆盘一层比一层高，中间是有厚度的徽章
+  function buildRosette(H, P, st, photo, text){
+    const g = document.createElement('div'); g.className = 'bow3d';
+    g.style.transform = `rotateX(90deg) translateZ(${H / 2 + 0.6}px) translate(${ROS_AT.x * BOX.w * k}px, ${ROS_AT.y * BOX.d * k}px) scale3d(${RS}, ${RS}, ${RS})`;
+    const dpr = Math.min(3, devicePixelRatio || 1), p = Math.max(2, k * dpr * 1.2 * RS);
+    const img = (c, wmm, hmm, css) => { const e = document.createElement('div');
+      Object.assign(e.style, { width: wmm * k + 'px', height: hmm * k + 'px', backgroundImage: `url(${c.toDataURL()})`, backgroundSize: '100% 100%' }, css);
+      g.append(e); return e; };
+    // 影子
+    const sh = document.createElement('div');
+    Object.assign(sh.style, { width: 84 * k + 'px', height: 84 * k + 'px', left: -40 * k + 'px', top: -38 * k + 'px', borderRadius: '50%',
+      background: 'radial-gradient(closest-side, rgba(60,35,45,.3), rgba(60,35,45,0))', transform: 'translateZ(.3px)' });
+    g.append(sh);
+    img(tailsCanvas(P, p), 150, 110, { left: -75 * k + 'px', top: -6 * k + 'px', transform: 'translateZ(.8px)' });
+    // 外圈小圈：两圈，交错着翘起来
+    const loops = P.ribbons.map(s => loopCanvas(s, 9, 15, p));
+    const ring = (n, r0, L, wmm, tilt, z, off) => {
+      for (let i = 0; i < n; i++){
+        const th = (i / n + off) * 360;
+        img(loops[(i + (off ? 2 : 0)) % loops.length], wmm, L, { left: -wmm / 2 * k + 'px', top: -L * k + 'px', transformOrigin: '50% 100%',
+          transform: `translateZ(${z * k}px) rotateZ(${th}deg) translateY(${-r0 * k}px) rotateX(${-tilt}deg)` });
+      }
+    };
+    ring(16, 16, 15, 9, 24, 1.6, 0);
+    ring(12, 15, 12, 8, 36, 2.8, .5 / 12);
+    // 两层褶子圆盘 + 底下一圈暗边当厚度
+    const disc = (c, R, z, css = {}) => img(c, R * 2, R * 2, Object.assign({ left: -R * k + 'px', top: -R * k + 'px', borderRadius: '50%', transform: `translateZ(${z * k}px)` }, css));
+    const p1 = pleatCanvas(P, 21, p, 30, 0), p2 = pleatCanvas(P, 15.5, p, 22, .02);
+    for (let i = 0; i < 3; i++) disc(p1, 21, 3.4 + i * .5, { filter: 'brightness(.8)' });
+    disc(p1, 21, 5);
+    for (let i = 0; i < 3; i++) disc(p2, 15.5, 6 + i * .5, { filter: 'brightness(.8)' });
+    disc(p2, 15.5, 7.6);
+    // 徽章：一叠白色圆片当侧边，顶上是图
+    for (let i = 0; i < 5; i++){ const e = document.createElement('div');
+      Object.assign(e.style, { width: 22 * k + 'px', height: 22 * k + 'px', left: -11 * k + 'px', top: -11 * k + 'px', borderRadius: '50%',
+        background: WP.mix(P.dark, '#ffffff', .55 + i * .08), transform: `translateZ(${(8 + i * .45) * k}px)` }); g.append(e); }
+    disc(badgeCanvas(P, 11, p * 1.4, photo, text, st), 11, 10.4);
+    return g;
   }
   function buildBox(){
     scale();
-    const st = WP.STYLES[state.style]; const dpr = Math.min(3, devicePixelRatio || 1); const pxmm = Math.min(8, k * dpr); const o = opts();
+    const st = WP.STYLES[state.style];
+    const dpr = Math.min(3, devicePixelRatio || 1);
+    const pxmm = Math.min(8, k * dpr), o = opts();
     const W = BOX.w * k, D = BOX.d * k, H = BOX.h * k, B = BOX.band * k;
+    // 每个面单独按真实尺寸画（照片网格和花纹的重复周期不同，不能简单平铺）
     const paint = (w, h, off) => `url(${WP.toCanvas(o, pxmm, w / k, h / k, off[0] / k, off[1] / k).toDataURL('image/jpeg', .9)})`;
     const faces = [
+      // [宽, 高, transform, 阴影, 丝带方向, 花纹偏移]
       [W, D, `rotateX(90deg) translateZ(${H / 2}px)`, 'linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,0) 60%)', 'cross', [0, 0]],
-      [W, H, `translateZ(${D / 2}px)`, 'rgba(0,0,0,.06)', 'v', [0, D]],
-      [W, H, `rotateY(180deg) translateZ(${D / 2}px)`, 'rgba(0,0,0,.22)', 'v', [W * .3, 0]],
-      [D, H, `rotateY(90deg) translateZ(${W / 2}px)`, 'rgba(0,0,0,.17)', 'v', [W, D * .5]],
-      [D, H, `rotateY(-90deg) translateZ(${W / 2}px)`, 'rgba(0,0,0,.12)', 'v', [-D, D * .3]],
+      [W, H, `translateZ(${D / 2}px)`, 'rgba(0,0,0,.06)', 'F', [0, D]],
+      [W, H, `rotateY(180deg) translateZ(${D / 2}px)`, 'rgba(0,0,0,.22)', 'K', [W * .3, 0]],
+      [D, H, `rotateY(90deg) translateZ(${W / 2}px)`, 'rgba(0,0,0,.17)', 'R', [W, D * .5]],
+      [D, H, `rotateY(-90deg) translateZ(${W / 2}px)`, 'rgba(0,0,0,.12)', 'L', [-D, D * .3]],
       [W, D, `rotateX(-90deg) translateZ(${H / 2}px)`, 'rgba(0,0,0,.3)', '', [0, 0]]
     ];
     const box = $('box'); box.innerHTML = '';
     const floor = document.createElement('div'); floor.className = 'floor';
-    Object.assign(floor.style, { width: W * 1.5 + 'px', height: D * 1.5 + 'px', left: -W * .75 + 'px', top: -D * .75 + 'px', transform: `rotateX(90deg) translateZ(${-H / 2 - 2}px)` });
+    Object.assign(floor.style, { width: W * 1.5 + 'px', height: D * 1.5 + 'px', left: -W * .75 + 'px', top: -D * .75 + 'px',
+      transform: `rotateX(90deg) translateZ(${-H / 2 - 2}px)` });
     box.append(floor);
-    const RB = st.band || st.bg, RBD = WP.mix(RB, '#000', .18), RBL = WP.mix(RB, '#fff', .45);
+    const P = ROSETTE[state.style] || ROSETTE.dots;
+    const RB = P.band, RB_D = WP.mix(P.band, '#000000', .16), RB_L = WP.mix(P.band, '#ffffff', .45);
+    const ox = ROS_AT.x * BOX.w * k, oy = ROS_AT.y * BOX.d * k;   // 丝带交叉点跟着胸花走
+    const SHIFT = { F: ox, K: -ox, R: -oy, L: oy };
     for (const [w, h, tf, sh, side, off] of faces){
+      const band = side === 'cross' ? 'cross' : side ? SHIFT[side] : '';
       const f = document.createElement('div'); f.className = 'face';
-      Object.assign(f.style, { width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: -h / 2 + 'px', transform: tf, backgroundImage: paint(w, h, off), backgroundSize: '100% 100%' });
+      Object.assign(f.style, { width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: -h / 2 + 'px', transform: tf,
+        backgroundImage: paint(w, h, off), backgroundSize: '100% 100%' });
       f.style.setProperty('--shade', sh);
-      const addBand = (vertical) => { const b = document.createElement('div'); b.className = 'band'; b.style.background = `linear-gradient(${vertical ? 90 : 0}deg, ${RBD}, ${RB} 22%, ${RBL} 50%, ${RB} 78%, ${RBD})`;
-        if (vertical) Object.assign(b.style, { width: B + 'px', top: 0, bottom: 0, left: (w - B) / 2 + 'px' }); else Object.assign(b.style, { height: B + 'px', left: 0, right: 0, top: (h - B) / 2 + 'px' }); f.append(b); };
-      if (side === 'cross'){ addBand(true); addBand(false); } else if (side) addBand(true);
+      const addBand = (vertical, shift) => {
+        const b = document.createElement('div'); b.className = 'band';
+        b.style.background = `linear-gradient(${vertical ? 90 : 0}deg, ${RB_D}, ${RB} 22%, ${RB_L} 50%, ${RB} 78%, ${RB_D})`;
+        if (vertical) Object.assign(b.style, { width: B + 'px', top: 0, bottom: 0, left: (w - B) / 2 + shift + 'px' });
+        else Object.assign(b.style, { height: B + 'px', left: 0, right: 0, top: (h - B) / 2 + shift + 'px' });
+        f.append(b);
+      };
+      if (band === 'cross'){ addBand(true, ox); addBand(false, oy); }
+      else if (side) addBand(true, band);
       box.append(f);
     }
-    // 顶面徽章（照片或文字）
-    const bm = 60 * k; const badge = document.createElement('div'); badge.className = 'badge';
-    Object.assign(badge.style, { width: bm + 'px', height: bm + 'px', left: -bm / 2 + 'px', top: -bm / 2 + 'px', transform: `rotateX(90deg) translateZ(${H / 2 + 1}px)` });
-    badge.style.backgroundImage = `url(${badgeCanvas(st, o.photos[0], state.text, Math.round(bm * dpr)).toDataURL()})`;
-    box.append(badge);
+    box.append(buildRosette(H, P, st, o.photos[0], state.text));
     applyRot();
   }
   function applyRot(){ $('box').style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; }
   (function spin(){ if (auto && state.view === 'box'){ rotY += .12; applyRot(); } requestAnimationFrame(spin); })();
   let drag = null;
   $('scene').addEventListener('pointerdown', e => { auto = false; drag = { x: e.clientX, y: e.clientY, rx: rotX, ry: rotY }; $('scene').setPointerCapture(e.pointerId); });
-  $('scene').addEventListener('pointermove', e => { if (!drag) return; rotY = drag.ry + (e.clientX - drag.x) * .45; rotX = Math.max(-80, Math.min(-4, drag.rx - (e.clientY - drag.y) * .35)); applyRot(); });
-  const end = () => { drag = null; }; $('scene').addEventListener('pointerup', end); $('scene').addEventListener('pointercancel', end);
+  $('scene').addEventListener('pointermove', e => {
+    if (!drag) return;
+    rotY = drag.ry + (e.clientX - drag.x) * .45;
+    rotX = Math.max(-80, Math.min(-4, drag.rx - (e.clientY - drag.y) * .35));
+    applyRot();
+  });
+  const end = () => { drag = null; };
+  $('scene').addEventListener('pointerup', end); $('scene').addEventListener('pointercancel', end);
 
+  /* ---------- 整张纸预览 ---------- */
   function drawSheet(){
-    const [wmm, hmm] = WP.PAPERS[state.paper]; const r = $('preview').getBoundingClientRect();
-    const fit = Math.min((r.width - 36) / wmm, (r.height - 66) / hmm); const dpr = Math.min(3, devicePixelRatio || 1);
-    const c = WP.toCanvas(opts(), fit * dpr, wmm, hmm); const s = $('sheet'); s.width = c.width; s.height = c.height; s.getContext('2d').drawImage(c, 0, 0);
-    s.style.width = wmm * fit + 'px'; s.style.height = hmm * fit + 'px'; $('cap').textContent = `${state.paper} · ${wmm / 10} × ${hmm / 10} 厘米`;
+    const [wmm, hmm] = WP.PAPERS[state.paper];
+    const r = $('preview').getBoundingClientRect();
+    const fit = Math.min((r.width - 36) / wmm, (r.height - 66) / hmm);
+    const dpr = Math.min(3, devicePixelRatio || 1);
+    const c = WP.toCanvas(opts(), fit * dpr, wmm, hmm);
+    const s = $('sheet'); s.width = c.width; s.height = c.height;
+    s.getContext('2d').drawImage(c, 0, 0);
+    s.style.width = wmm * fit + 'px'; s.style.height = hmm * fit + 'px';
+    $('cap').textContent = `${state.paper} · ${wmm / 10} × ${hmm / 10} 厘米`;
   }
-  document.querySelectorAll('.view').forEach(b => b.onclick = () => { state.view = b.dataset.v; document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x === b)); $('preview').classList.toggle('flat', state.view === 'flat'); $('play').textContent = state.view === 'box' ? '按住拖动可以转着看' : '这就是打印出来的样子（按真实比例）'; redraw(); });
-  let raf = 0; function redraw(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (state.view === 'box') buildBox(); else drawSheet(); }); }
+
+  document.querySelectorAll('.view').forEach(b => b.onclick = () => {
+    state.view = b.dataset.v;
+    document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x === b));
+    $('preview').classList.toggle('flat', state.view === 'flat');
+    $('play').textContent = state.view === 'box' ? '按住拖动可以转着看' : '这就是打印出来的样子（按真实比例）';
+    redraw();
+  });
+
+  let raf = 0;
+  function redraw(){
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { if (state.view === 'box') buildBox(); else drawSheet(); });
+  }
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 200); });
 
-  function setStatus(t, err){ $('status').textContent = t; $('status').classList.toggle('err', !!err); }
-  $('go').onclick = async () => { $('go').disabled = true; setStatus('正在生成高清 PDF…');
-    try { const blob = await WP.pdf(opts(), state.paper, p => setStatus(`正在生成高清 PDF… ${Math.round(p * 100)}%`));
-      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `包装纸-${WP.STYLES[state.style].name}-${state.paper}.pdf`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-      setStatus(`已生成（${(blob.size / 1024).toFixed(0)} KB），没开始下载的话再点一次`);
-    } catch (err) { setStatus('生成失败了，再试一次', true); } finally { $('go').disabled = false; } };
-  $('copySay').onclick = async () => { try { await navigator.clipboard.writeText(sayText()); $('copySay').textContent = '已复制 ✓'; } catch (e) { $('copySay').textContent = '长按上面的文字复制'; } setTimeout(() => { $('copySay').textContent = '复制这段话'; }, 2000); };
+  /* ---------- 下载 PDF ---------- */
+  function setStatus(text, err){ $('status').textContent = text; $('status').classList.toggle('err', !!err); }
+  if (/MicroMessenger/i.test(navigator.userAgent)) $('wx').classList.add('on');
+  $('go').onclick = async () => {
+    $('go').disabled = true; setStatus('正在生成高清 PDF…');
+    try {
+      const blob = await WP.pdf(opts(), state.paper, p => setStatus(`正在生成高清 PDF… ${Math.round(p * 100)}%`));
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `包装纸-${WP.STYLES[state.style].name}-${state.paper}.pdf`;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      // 只记花纹、有没有放照片、纸张大小，不传照片和文字
+      fetch('/api/stat/wrap', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ style: state.style, photo: opts().photos.some(Boolean), paper: state.paper }) }).catch(() => {});
+      setStatus(`已生成（${(blob.size / 1048576).toFixed(1)} MB），没开始下载的话再点一次`);
+    } catch (err) {
+      setStatus('生成失败了，换台设备或者再试一次', true);
+    } finally { $('go').disabled = false; }
+  };
+  $('copySay').onclick = async () => {
+    try { await navigator.clipboard.writeText(sayText()); $('copySay').textContent = '已复制 ✓'; }
+    catch (e) { $('copySay').textContent = '长按上面的文字复制'; }
+    setTimeout(() => { $('copySay').textContent = '复制这段话'; }, 2000);
+  };
 
   renderSlots(); redraw();
 })();

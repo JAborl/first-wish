@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小狗送礼物</title>
+<link rel="stylesheet" href="/lib/card-stage.css">
+<style>
+  #stage{ background:linear-gradient(180deg,#fff0e6 0%, #ffe0cf 100%); }
+  #cv{ touch-action:none; }
+  .panel{ position:absolute; left:50%; bottom:0; transform:translate(-50%,100%); width:min(86%,360px); background:#fffdfb;
+    border-radius:18px 18px 0 0; box-shadow:0 -8px 30px rgba(180,110,70,.25); padding:22px 22px 26px; text-align:center;
+    transition:transform .7s cubic-bezier(.5,.02,.2,1); }
+  .open .panel{ transform:translate(-50%,0); }
+  .panel .to{ font:600 11px monospace; letter-spacing:.16em; text-transform:uppercase; color:#d79a72; }
+  .panel .name{ font-size:24px; font-weight:800; color:#c9714a; margin-top:4px; min-height:30px; }
+  .panel .bless{ font-size:14.5px; line-height:1.75; color:#3d3a37; margin-top:12px; }
+  .panel .from{ margin-top:14px; font:italic 15px Georgia,serif; color:#d79a72; }
+  .tip{ position:absolute; left:50%; top:22px; transform:translateX(-50%); font-size:13px; color:#b57a55; background:rgba(255,255,255,.7); padding:7px 14px; border-radius:20px; transition:opacity .5s; z-index:4; }
+  .tip.hide{ opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div class="tip" id="tip">↑ 往上拉小狗的帽子</div>
+  <div class="panel">
+    <div class="to">Happy Birthday</div>
+    <div class="name" id="pName"></div>
+    <div class="bless" id="pBless"></div>
+    <div class="from" id="pFrom"></div>
+  </div>
+</div>
+<script src="/lib/legacy-crypto.js"></script>
+<script src="/lib/card-engine.js"></script>
+<script>
+CardBoot(function(root,h){
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage'), tip=document.getElementById('tip');
+  const pName=document.getElementById('pName'), pBless=document.getElementById('pBless'), pFrom=document.getElementById('pFrom');
+  let W=0,H=0,dpr=1, lift=0, dragging=false, sy=0, opened=false, data={}, typed=null;
+
+  function resize(){ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); }
+  function ellipse(x,y,rx,ry,c,rot){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot||0); ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,7); ctx.fill(); ctx.restore(); }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2, hy=H*0.42, hr=Math.min(W,H)*0.24;
+    // 身体
+    ellipse(cx, hy+hr*1.1, hr*0.95, hr*0.8, '#f4d8b6');
+    // 耳朵（垂耳，随抬起略动）
+    ellipse(cx-hr*0.95, hy-hr*0.4, hr*0.32, hr*0.7, '#e2b487', 0.3);
+    ellipse(cx+hr*0.95, hy-hr*0.4, hr*0.32, hr*0.7, '#e2b487', -0.3);
+    // 头
+    circle(cx,hy,hr,'#f7e3c8');
+    ellipse(cx,hy+hr*0.45,hr*0.55,hr*0.42,'#fbeede'); // 嘴
+    // 眼
+    const blink=(Math.sin(t/1600)>0.96)?0.2:1;
+    ctx.fillStyle='#3a2a1c'; ellipse(cx-hr*0.36,hy-hr*0.05,hr*0.11,hr*0.13*blink); ellipse(cx+hr*0.36,hy-hr*0.05,hr*0.11,hr*0.13*blink);
+    circle(cx-hr*0.33,hy-hr*0.1,hr*0.04,'#fff'); circle(cx+hr*0.39,hy-hr*0.1,hr*0.04,'#fff');
+    // 鼻 / 嘴
+    ellipse(cx,hy+hr*0.3,hr*0.11,hr*0.08,'#3a2a1c');
+    ctx.strokeStyle='#3a2a1c'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,hy+hr*0.38); ctx.quadraticCurveTo(cx-hr*0.12,hy+hr*0.5,cx-hr*0.22,hy+hr*0.46); ctx.moveTo(cx,hy+hr*0.38); ctx.quadraticCurveTo(cx+hr*0.12,hy+hr*0.5,cx+hr*0.22,hy+hr*0.46); ctx.stroke();
+    // 腮红
+    ctx.fillStyle='rgba(255,150,140,.4)'; circle(cx-hr*0.6,hy+hr*0.28,hr*0.12); circle(cx+hr*0.6,hy+hr*0.28,hr*0.12);
+    // 帽子（可拖）
+    const hatY=hy-hr*0.8 - lift*hr*2.4, tilt=lift*0.5;
+    ctx.save(); ctx.translate(cx,hatY); ctx.rotate(-tilt);
+    ctx.fillStyle='#e0654a'; ctx.beginPath(); ctx.moveTo(0,-hr*0.9); ctx.lineTo(-hr*0.55,hr*0.1); ctx.lineTo(hr*0.55,hr*0.1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#f0a92e'; ctx.fillRect(-hr*0.62,hr*0.05,hr*1.24,hr*0.16);
+    ctx.fillStyle='#fff2c4'; circle(hr*0.05,-hr*0.95,hr*0.14);
+    ctx.restore();
+    if(!opened) requestAnimationFrame(draw);
+  }
+  function nearHat(x,y){ const cx=W/2, hy=H*0.42, hr=Math.min(W,H)*0.24, hatY=hy-hr*0.8-lift*hr*2.4; return Math.hypot(x-cx,y-hatY)<hr*1.1; }
+  cv.addEventListener('pointerdown',e=>{ if(opened) return; if(nearHat(e.clientX,e.clientY)){ dragging=true; sy=e.clientY; } });
+  cv.addEventListener('pointermove',e=>{ if(!dragging) return; const dy=sy-e.clientY; lift=Math.max(0,Math.min(1,dy/(H*0.28))); tip.classList.toggle('hide',lift>0.25); });
+  function up(){ if(!dragging) return; dragging=false; if(lift>0.5){ doOpen(); } else { lift=0; } }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+
+  function typeWriter(el,text){ const arr=Array.from(text||''); let i=0; el.textContent=''; const tm=setInterval(()=>{ i++; el.textContent=arr.slice(0,i).join(''); if(i>=arr.length) clearInterval(tm); },90); return ()=>{ clearInterval(tm); el.textContent=arr.join(''); }; }
+  function fill(){ pBless.textContent=data.blessing||'愿你在新的这一年里，被世界温柔以待。'; pFrom.textContent=data.from?('from. '+data.from):'from. xiaoma'; }
+  function doOpen(){ opened=true; if(typed) typed(); lift=1; requestAnimationFrame(draw); stage.classList.add('open'); typed=typeWriter(pName, (data.name||'小明')+'，生日快乐'); fill(); }
+  function setOpen(v){ v?doOpen():(opened=false, lift=0, stage.classList.remove('open'), pName.textContent=''); h.emitOpen(!!v); }
+  function setData(d){ data=d||{}; fill(); if(opened) pName.textContent=(data.name||'小明')+'，生日快乐'; }
+  resize(); addEventListener('resize',resize); requestAnimationFrame(draw);
+  return { setData, setOpen };
+},{ flip:false, demo:{ name:'小明', from:'xiaoma' } });
+</script>
+</body>
+</html>
+

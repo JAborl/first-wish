@@ -3,103 +3,638 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>星星许愿</title>
-<link rel="stylesheet" href="/lib/card-stage.css">
+<title>Happy Birthday · 星星许愿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" media="print" onload="this.media='all'">
 <style>
-  #stage{ background:linear-gradient(180deg,#0d1030 0%, #141a44 60%, #1b2352 100%); }
-  #cv{ cursor:crosshair; touch-action:none; }
-  .reveal{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(80%,340px); text-align:center; color:#fff;
-    opacity:0; transition:opacity 1.1s ease; pointer-events:none; }
-  .reveal.on{ opacity:1; }
-  .reveal .name{ font-size:30px; font-weight:800; letter-spacing:.01em; }
-  .reveal .line{ margin:14px auto 0; font-size:15.5px; line-height:1.7; color:#ffe6a8; max-width:24ch; }
-  .reveal .from{ margin-top:20px; font:italic 15px Georgia,serif; color:#cdd7ff; }
-  .tip{ position:absolute; left:50%; bottom:28px; transform:translateX(-50%); color:rgba(255,255,255,.82); font-size:13px;
-    background:rgba(255,255,255,.08); padding:8px 14px; border-radius:20px; transition:opacity .5s; z-index:5; }
-  .tip.hide{ opacity:0; }
+  :root{
+    --blue:#1E4FD0;
+    --pink:#F3AFBE;
+    --night:#0C1846;
+    --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{
+    background:var(--paper);
+    color:#1A1A1A;
+    font-family:'Noto Sans SC',-apple-system,'PingFang SC',sans-serif;
+    transition:background-color 1.4s ease, color 1.2s ease;
+    -webkit-user-select:none;user-select:none;
+    touch-action:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--cu-bg);transition:opacity 1.4s ease}
+  body.night::before{opacity:0}
+  body.night{background:var(--night);color:#fff}
+
+  #sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+  /* 夜空背景小星 */
+  #twinkles{opacity:0;transition:opacity 1.6s ease .4s}
+  body.night #twinkles{opacity:1}
+  .tw{animation:tw 3.2s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+
+  /* 顶部文字 */
+  #top{
+    position:fixed;left:0;right:0;top:calc(6vh + env(safe-area-inset-top));
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    pointer-events:none;text-align:center;padding:0 24px;z-index:3;
+  }
+  #to{font-size:14px;letter-spacing:.12em;opacity:.7;min-height:1em}
+  #hint{font-size:clamp(16px,2.2vw,20px);font-weight:500;line-height:1.5;transition:opacity .4s ease}
+  #hint .sub{display:block;font-size:13px;font-weight:400;opacity:.6;margin-top:4px}
+  #title{
+    font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;
+    font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:.06em;
+    display:none;
+  }
+  #title span{display:inline-block;opacity:0;transform:translateY(14px) rotate(-6deg);transition:opacity .5s ease, transform .6s cubic-bezier(.3,1.6,.5,1)}
+  #title.show span{opacity:1;transform:none}
+  #wish{white-space:pre-line;max-width:min(560px,88vw);line-height:1.6;font-size:clamp(15px,2vw,18px);opacity:0;transition:opacity .8s ease;display:none}
+  #wish.show{opacity:.85}
+
+  /* xiaoma */
+  #ma{
+    position:fixed;z-index:2;
+    right:max(5vw,16px);bottom:calc(3.5vh + env(safe-area-inset-bottom));
+    height:min(36vh,56vw);width:min(36vh,56vw);
+    overflow:visible;
+  }
+  #hatStar,#hatHalo,#ring,#starBlush,#roundBlush{transform-box:fill-box;transform-origin:center}
+  #hatHalo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+  #hit{cursor:pointer}
+  #hit:focus{outline:none}
+  #hit:focus-visible + #ring{stroke-opacity:1}
+  .pop{animation:pop .7s cubic-bezier(.3,1.8,.5,1) both}
+  @keyframes pop{0%{transform:scale(0) rotate(-60deg)}100%{transform:scale(1) rotate(0)}}
+
+  /* 搭档星星 */
+  #buddy{
+    position:fixed;z-index:2;
+    height:min(11vh,16vw);width:min(11vh,16vw);
+    right:calc(max(5vw,16px) + min(30vh,44vw) * .86);
+    bottom:calc(3.5vh + env(safe-area-inset-bottom));
+    transform:translateY(140%);transition:transform .9s cubic-bezier(.3,1.5,.5,1);
+  }
+  #buddy.in{transform:translateY(0)}
+  #buddy svg{width:100%;height:100%;overflow:visible;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8%) rotate(5deg)}}
+
+  /* 星座 */
+  .dot{transition:opacity .3s ease}
+  .dot .core{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+  .dot.lit .core{transform:scale(1.25)}
+  .target-ring{transform-box:fill-box;transform-origin:center;display:none}
+  .target-ring.on{display:inline;animation:ring 1.4s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+  .spark{animation:spark .7s ease-out forwards}
+  @keyframes spark{to{opacity:0;transform:scale(.2)}}
+  .spark{transform-box:fill-box;transform-origin:center}
+  .flame{transform-box:fill-box;transform-origin:50% 80%;animation:flick .5s ease-in-out infinite alternate}
+  @keyframes flick{0%{transform:scale(1) rotate(-6deg)}100%{transform:scale(1.12) rotate(6deg)}}
+
+  /* 按钮 */
+  #again{
+    position:fixed;z-index:4;left:max(5vw,16px);bottom:calc(4vh + env(safe-area-inset-bottom));
+    font:600 15px/1 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;letter-spacing:.06em;color:#1e3a74;
+    background:#fff;border:0;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);
+    padding:12px 26px;cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .6s ease, background .2s ease;
+  }
+  #again.show{opacity:1;pointer-events:auto}
+  #tapHint{position:fixed;z-index:4;left:max(5vw,16px);bottom:calc(4vh + 56px + env(safe-area-inset-bottom));font-size:13px;color:#fff;opacity:0;transition:opacity .8s ease;pointer-events:none}
+  #tapHint.show{opacity:.6}
+  #again:hover{background:#f2f6fd}
+  #again:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  @media (prefers-reduced-motion: reduce){
+    .tw,#hatHalo,.target-ring,#buddy svg,.flame{animation:none}
+  }
 </style>
+<link rel="stylesheet" href="/lib/card-ui.css">
+<style>:root:root{--cu-bg:radial-gradient(120% 90% at 50% 38%,#f2fbff 0%,#d6eefb 55%,#b5dcf5 100%)}</style>
 </head>
 <body>
-<div id="stage">
-  <canvas id="cv"></canvas>
-  <div class="reveal" id="reveal">
-    <div class="name" id="rName">致 小明</div>
-    <div class="line" id="rLine">许的愿，星星都记下了。</div>
-    <div class="from" id="rFrom">— xiaoma</div>
-  </div>
-  <div class="tip" id="tip">按住帽尖的星星，许个愿</div>
+
+<!-- 共享滤镜：原版手抖参数 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 主角：原版轻抖，静止 -->
+    <filter id="w16f" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 星星：抖得多，且会"沸腾" -->
+    <filter id="w15b" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence class="boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="6.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 星座线：沸腾 + 微光 -->
+    <filter id="glowBoil" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence class="boil" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="d"/></feMerge>
+    </filter>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+</svg>
+
+<svg id="sky" aria-hidden="true">
+  <g id="twinkles"></g>
+  <g id="ground"></g>
+  <g id="cake" filter="url(#glowBoil)">
+    <g id="lines"></g>
+    <g id="deco"></g>
+  </g>
+  <line id="rubber" stroke="#fff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity="0"/>
+  <g id="dots"></g>
+  <g id="fx"></g>
+</svg>
+
+<div id="top">
+  <div id="to"></div>
+  <div id="title" aria-live="polite"></div>
+  <div id="wish">许的愿，星星都记下了</div>
+  <div id="hint"></div>
 </div>
+
+<!-- xiaoma · 侧面 · 尖往后翘 · 尖上一颗白星（源自「IP 形象方向探索」R16） -->
+<svg id="ma" viewBox="-14 -24 156 156" role="img" aria-label="xiaoma，帽尖上有一颗白星">
+  <g filter="url(#w16f)">
+    <path id="hair" d="M22 64 C 22 40, 34 22, 50 12 C 62 4, 74 -4, 94 -6 C 86 2, 83 12, 87 22 C 95 34, 99 46, 99 62 C 99 88, 104 104, 102 116 L 20 116 C 18 104, 23 90, 22 64 Z" fill="#1E4FD0" stroke="#1E4FD0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M30 60 C 30 50, 37 45, 44 43 C 52 48, 60 45, 70 52 C 71 73, 63 88, 49 88 C 37 88, 30 78, 30 60 Z" fill="#FFFFFF"/>
+    <circle cx="40" cy="64" r="3.6" fill="#1E4FD0"/>
+    <circle cx="59" cy="64" r="3.1" fill="#1E4FD0"/>
+    <g id="roundBlush" style="transition:opacity .5s ease">
+      <ellipse cx="35" cy="75" rx="4.5" ry="3" fill="#F3AFBE"/>
+      <ellipse cx="63" cy="75" rx="3.6" ry="2.8" fill="#F3AFBE"/>
+    </g>
+    <g id="starBlush" style="opacity:0;transition:opacity .5s ease"></g>
+  </g>
+  <circle id="hatHalo" cx="95.6" cy="-9" r="17" fill="none" stroke="#1E4FD0" stroke-width="1.4"/>
+  <g filter="url(#w16f)">
+    <g id="hatStar">
+      <polygon id="hatPoly" transform="translate(95.6 -9) scale(1.65) translate(-95.6 9)" points="97.4,-18.7 98.8,-12.2 105.0,-9.7 99.2,-6.4 98.7,0.3 93.8,-4.1 87.3,-2.6 90.0,-8.7 86.5,-14.3 93.1,-13.6" fill="#FFFFFF" stroke="#1E4FD0" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <circle id="hit" cx="95.6" cy="-9" r="30" fill="transparent" tabindex="0" role="button" aria-label="按住帽尖的星星许愿"/>
+  <circle id="ring" cx="95.6" cy="-9" r="22" fill="none" stroke="#1E4FD0" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".9" transform="rotate(-90 95.6 -9)" pointer-events="none"/>
+</svg>
+
+<!-- 搭档星星（源自「形象规则 v1」） -->
+<div id="buddy" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    <g filter="url(#w15b)">
+      <polygon points="60.00,20.00 72.41,46.91 101.85,50.40 80.09,70.53 85.86,99.60 60.00,85.12 34.14,99.60 39.91,70.53 18.15,50.40 47.59,46.91" fill="#FFFFFF" stroke="#1E4FD0" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="53" cy="62" r="3.5" fill="#1E4FD0"/>
+      <circle cx="67" cy="62" r="3.5" fill="#1E4FD0"/>
+      <circle cx="54.2" cy="60.8" r="1.1" fill="#FFFFFF"/>
+      <circle cx="68.2" cy="60.8" r="1.1" fill="#FFFFFF"/>
+    </g>
+  </svg>
+</div>
+
+<div id="tapHint">点点夜空，会有流星</div>
+<button id="again" type="button">再许一次</button>
+
 <script src="/lib/card-crypto.js"></script>
-<script src="/lib/card-engine.js"></script>
+<script src="/lib/card-host.js"></script>
 <script>
-CardBoot(function(root,h){
-  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-  const reveal=document.getElementById('reveal'), tip=document.getElementById('tip');
-  const rName=document.getElementById('rName'), rLine=document.getElementById('rLine'), rFrom=document.getElementById('rFrom');
-  let W=0,H=0,dpr=1, stars=[], bg=[], edges=[], wished=false, charging=0, chargeId=null, shoot=null, data={};
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = s => document.querySelector(s);
+  const sky = $('#sky'), linesG = $('#lines'), decoG = $('#deco'), dotsG = $('#dots'), fxG = $('#fx');
+  const rubber = $('#rubber'), hint = $('#hint'), titleEl = $('#title'), wishEl = $('#wish'), toEl = $('#to');
+  const hatStar = $('#hatStar'), hatHalo = $('#hatHalo'), ring = $('#ring'), hit = $('#hit');
+  const again = $('#again'), buddy = $('#buddy'), tapHint = $('#tapHint');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function resize(){ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); layout(); }
-  function rnd(a,b){ return a+Math.random()*(b-a); }
-  function layout(){
-    bg=[]; for(let i=0;i<90;i++) bg.push({x:Math.random()*W,y:Math.random()*H,r:rnd(.4,1.6),tw:rnd(0,6.28)});
-    const cx=W/2, base=H*0.86, hatH=Math.min(H*0.2,150);
-    stars=[
-      {x:cx,y:base-hatH-6,r:9,cap:true},              // 帽尖
-      {x:W*0.22,y:H*0.2,r:6},{x:W*0.72,y:H*0.16,r:6},{x:W*0.84,y:H*0.38,r:6},{x:W*0.16,y:H*0.5,r:6},{x:W*0.6,y:H*0.32,r:6}
-    ];
-  }
-  function star(x,y,o,color){ const i=o*.45; ctx.beginPath(); ctx.moveTo(x,y-o); for(let k=0;k<5;k++){ let a=k*2*Math.PI/5-Math.PI/2; ctx.lineTo(x+Math.cos(a)*o,y+Math.sin(a)*o); a+=Math.PI/5; ctx.lineTo(x+Math.cos(a)*i,y+Math.sin(a)*i);} ctx.closePath(); ctx.fillStyle=color; ctx.fill(); }
-  function drawHat(cx,base,hatH){
-    ctx.save();
-    ctx.fillStyle='#e0654a'; ctx.beginPath(); ctx.moveTo(cx,base-hatH); ctx.lineTo(cx-40,base); ctx.lineTo(cx+40,base); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#f0a92e'; ctx.fillRect(cx-46,base-8,92,10);
-    ctx.restore();
-  }
-  function frame(t){
-    ctx.clearRect(0,0,W,H);
-    for(const b of bg){ ctx.globalAlpha=.5+.5*Math.sin(b.tw+=.05); ctx.fillStyle='#dfe6ff'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); }
-    ctx.globalAlpha=1;
-    const cx=W/2, base=H*0.86, hatH=Math.min(H*0.2,150);
-    drawHat(cx,base,hatH);
-    // 连线（星座）
-    ctx.lineWidth=1.4; ctx.strokeStyle='rgba(180,200,255,.7)';
-    for(const e of edges){ const a=stars[e[0]],b=stars[e[1]]; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
-    if(dragStart!=null && hoverStar!=null && hoverStar!==dragStart){ ctx.beginPath(); ctx.moveTo(stars[dragStart].x,stars[dragStart].y); ctx.lineTo(mx,my); ctx.stroke(); }
-    // 许愿星
-    stars.forEach((s,i)=>{ const glow=.6+.4*Math.sin(t/500+i);
-      ctx.save(); ctx.shadowColor=s.cap?'#ffd76b':'#bcd0ff'; ctx.shadowBlur=16*glow;
-      const o=s.r*(s.cap?1+charging*0.5:1); star(s.x,s.y,o,s.cap?'#ffe08a':'#dfe7ff'); ctx.restore();
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const starPts = (cx, cy, R, rot = -90, inner = .45) => {
+    const p = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? R * inner : R;
+      const a = (rot + i * 36) * Math.PI / 180;
+      p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2));
+    }
+    return p.join(' ');
+  };
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const easeOutBack = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 120) : ms));
+
+  // 收件人：?to=名字
+  const params = new URLSearchParams(location.search);
+  const toName = (params.get('to') || '').slice(0, 12);
+  if (toName) toEl.textContent = '给 ' + toName;
+
+  // 侧脸的星星腮红（特大星星腮红变体，侧面版）
+  el('polygon', { points: starPts(35, 75.5, 6.2, -90), fill: '#F3AFBE', stroke: '#F3AFBE', 'stroke-width': 1, 'stroke-linejoin': 'round' }, $('#starBlush'));
+  el('polygon', { points: starPts(63.5, 75.5, 4.8, -90), fill: '#F3AFBE', stroke: '#F3AFBE', 'stroke-width': 1, 'stroke-linejoin': 'round' }, $('#starBlush'));
+
+  // 蛋糕星座（百分比坐标）：两层蛋糕 + 一根蜡烛
+  const P = [
+    [22, 82], [78, 82], [78, 62], [68, 62], [68, 46], [32, 46], [32, 62], [22, 62], [50, 46], [50, 32]
+  ];
+  // 连线顺序：从蜡烛顶往下，绕蛋糕一圈，回到蜡烛底
+  const SEQ = [9, 8, 5, 6, 7, 0, 1, 2, 3, 4, 8];
+  const FLAME = [50, 24];
+
+  let W = 0, H = 0, box = { x: 0, y: 0, s: 1 };
+  const pos = ([px, py]) => [box.x + px / 100 * box.s, box.y + py / 100 * box.s];
+
+  // 状态
+  let phase = 'intro'; // intro | hold | fly | connect | done
+  let k = 0;           // 下一个要连的 SEQ 下标
+  let segs = [];       // 已画线段 [a,b,line]
+  let dotEls = [];
+  let pointerDown = false;
+
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const s = Math.min(W * .96, H * .58, 600);
+    box = { x: (W - s) / 2, y: H * .15, s };
+    dotEls.forEach((d, i) => {
+      if (!d.placed) return;
+      const [x, y] = pos(P[i]);
+      d.g.setAttribute('transform', `translate(${x} ${y})`);
     });
-    if(charging>0){ const c=stars[0]; ctx.strokeStyle='rgba(255,224,138,'+(0.4+charging*0.6)+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(c.x,c.y,20+charging*14,0,7*charging); ctx.stroke(); }
-    if(shoot){ shoot.t+=1; const p=shoot.t/shoot.dur; if(p>=1){ shoot=null; } else { const x=shoot.x0+(shoot.x1-shoot.x0)*p, y=shoot.y0+(shoot.y1-shoot.y0)*p - Math.sin(p*3.14)*90; ctx.save(); ctx.shadowColor='#ffe08a'; ctx.shadowBlur=20; star(x,y,10,'#fff2c4'); ctx.strokeStyle='rgba(255,226,150,'+(1-p)+')'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+26,y+14); ctx.lineTo(x,y); ctx.stroke(); ctx.restore(); } }
-    if(charging>0) charging=Math.min(1,charging+0.02);
-    requestAnimationFrame(frame);
+    segs.forEach(sg => {
+      const [x1, y1] = pos(P[sg.a]), [x2, y2] = pos(P[sg.b]);
+      sg.line.setAttribute('x1', x1); sg.line.setAttribute('y1', y1);
+      sg.line.setAttribute('x2', x2); sg.line.setAttribute('y2', y2);
+    });
+    if (phase === 'done') drawDeco(true);
+    drawGround();
+    drawTwinkles();
   }
-  function near(x,y,px,py,r){ return Math.hypot(px-x,py-y)<r; }
 
-  let dragStart=null, hoverStar=null, mx=0,my=0;
-  cv.addEventListener('pointerdown',e=>{ mx=e.clientX; my=e.clientY;
-    if(!wished){ if(near(stars[0].x,stars[0].y,mx,my,42)){ chargeId=setTimeout(()=>{},0); charging=0.02; } }
-    else { const s=findStar(mx,my); if(s>=0){ dragStart=s; } }
+  function drawGround() {
+    const g = $('#ground'); g.innerHTML = '';
+    const y = H - Math.max(H * .035, 14) + 2;
+    let d = `M ${-10} ${y}`;
+    for (let x = 0; x <= W + 40; x += 40) d += ` Q ${x + 20} ${y + (x / 40 % 2 ? 3 : -3)}, ${x + 40} ${y}`;
+    el('path', { d, fill: 'none', stroke: document.body.classList.contains('night') ? 'rgba(255,255,255,.28)' : 'rgba(30,79,208,.35)', 'stroke-width': 2, 'stroke-linecap': 'round', filter: 'url(#w16f)' }, g);
+  }
+
+  let twinkleSeeded = null;
+  function drawTwinkles() {
+    const g = $('#twinkles'); g.innerHTML = '';
+    if (!twinkleSeeded) twinkleSeeded = Array.from({ length: 80 }, () => [Math.random(), Math.random() * .8, Math.random(), Math.random()]);
+    twinkleSeeded.forEach(([x, y, r, d]) => {
+      if (x * W > box.x - 20 && x * W < box.x + box.s + 20 && y * H > box.y + box.s * .15 && y * H < box.y + box.s * .9) return;
+      const c = el('circle', { cx: x * W, cy: y * H, r: .6 + r * 1.4, fill: '#fff', class: 'tw' }, g);
+      c.style.animationDelay = (-d * 3.2).toFixed(2) + 's';
+      c.style.animationDuration = (2.4 + r * 2.4).toFixed(2) + 's';
+    });
+  }
+
+  // 线条"沸腾"：手绘动画的 3 帧抖动
+  let seed = 1;
+  if (!reduce) setInterval(() => {
+    seed = seed % 4 + 1;
+    document.querySelectorAll('feTurbulence.boil').forEach(t => t.setAttribute('seed', seed));
+  }, 130);
+
+  function setHint(main, sub) {
+    hint.style.opacity = 0;
+    setTimeout(() => {
+      hint.innerHTML = '';
+      hint.append(main);
+      if (sub) { const s = document.createElement('span'); s.className = 'sub'; s.textContent = sub; hint.append(s); }
+      hint.style.opacity = 1;
+    }, 200);
+  }
+
+  /* ---------- 1. 按住许愿 ---------- */
+  const RING_C = 2 * Math.PI * 22;
+  ring.setAttribute('stroke-dasharray', RING_C);
+  ring.setAttribute('stroke-dashoffset', RING_C);
+  const HOLD_MS = 1300;
+  let holdStart = 0, holdP = 0, holdRaf = 0, holding = false;
+
+  function holdTick(now) {
+    if (holding) holdP = Math.min(1, (now - holdStart) / HOLD_MS);
+    else holdP = Math.max(0, holdP - .04);
+    ring.setAttribute('stroke-dashoffset', RING_C * (1 - holdP));
+    const jit = holding ? (Math.random() - .5) * 10 * holdP : 0;
+    hatStar.style.transform = `scale(${1 + holdP * .35}) rotate(${jit}deg)`;
+    $('#roundBlush').style.opacity = 1;
+    document.body.style.backgroundColor = holdP > 0 ? mix('#FFFFFF', '#E6ECFB', holdP) : '';
+    if (holding && holdP > .35 && hint.dataset.s !== 'mid') { hint.dataset.s = 'mid'; setHint('想好愿望了吗……', '别松手'); }
+    if (holdP >= 1) { holding = false; launch(); return; }
+    if (holding || holdP > 0) holdRaf = requestAnimationFrame(holdTick);
+    else if (phase === 'hold') { phase = 'intro'; document.body.style.backgroundColor = ''; introHint(); }
+  }
+  function mix(a, b, t) {
+    const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
+    return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(',')})`;
+  }
+  function startHold(e) {
+    if (phase !== 'intro' && phase !== 'hold') return;
+    e && e.preventDefault();
+    phase = 'hold'; holding = true; holdStart = performance.now() - holdP * HOLD_MS;
+    hatHalo.style.display = 'none';
+    cancelAnimationFrame(holdRaf); holdRaf = requestAnimationFrame(holdTick);
+  }
+  function endHold() {
+    if (!holding) return;
+    holding = false; hint.dataset.s = '';
+  }
+  hit.addEventListener('pointerdown', startHold);
+  addEventListener('pointerup', endHold);
+  addEventListener('pointercancel', endHold);
+  hit.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) startHold(e); });
+  hit.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') endHold(); });
+
+  function introHint() {
+    hint.dataset.s = '';
+    setHint('按住她帽尖的星星，许个愿', '按住，别急着松手');
+  }
+
+  /* ---------- 2. 星星飞上天，炸成星座 ---------- */
+  async function launch() {
+    phase = 'fly';
+    document.body.style.backgroundColor = '';
+    ring.style.opacity = 0;
+    const r = $('#hatPoly').getBoundingClientRect();
+    const from = [r.left + r.width / 2, r.top + r.height / 2];
+    const size0 = r.width / 2;
+    hatStar.style.opacity = 0;
+    hatStar.style.transform = '';
+    document.body.classList.add('night');
+    drawGround();
+    setHint('', '');
+
+    const [bx, by] = pos([50, 60]);
+    const ctrl = [(from[0] + bx) / 2 + W * .05, Math.min(from[1], by) - H * .28];
+    const fly = el('polygon', { fill: '#fff', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round', filter: 'url(#w15b)' }, fxG);
+    const glow = el('circle', { r: 22, fill: '#fff', opacity: .35, filter: 'url(#soft)' }, fxG);
+    const dur = reduce ? 200 : 1250;
+    await new Promise(res => {
+      const t0 = performance.now(); let last = 0;
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / dur), e = ease(t);
+        const x = (1 - e) * (1 - e) * from[0] + 2 * (1 - e) * e * ctrl[0] + e * e * bx;
+        const y = (1 - e) * (1 - e) * from[1] + 2 * (1 - e) * e * ctrl[1] + e * e * by;
+        const R = size0 + (Math.min(box.s * .07, 30) - size0) * e;
+        fly.setAttribute('points', starPts(x, y, R, -90 + t * 540));
+        glow.setAttribute('cx', x); glow.setAttribute('cy', y);
+        if (now - last > 22) { last = now; sparkAt(x + (Math.random() - .5) * 10, y + (Math.random() - .5) * 10, 1 + Math.random() * 2.4); }
+        if (t < 1) requestAnimationFrame(step); else res();
+      })(performance.now());
+    });
+    fly.remove(); glow.remove();
+
+    // 炸开
+    const flash = el('circle', { cx: bx, cy: by, r: 10, fill: '#fff', opacity: .9, filter: 'url(#soft)' }, fxG);
+    flash.animate([{ r: 10, opacity: .9 }, { r: box.s * .55, opacity: 0 }], { duration: 700, easing: 'ease-out' }).onfinish = () => flash.remove();
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * box.s * .35;
+      sparkAt(bx + Math.cos(a) * d, by + Math.sin(a) * d, 1 + Math.random() * 2);
+    }
+    buildDots(bx, by);
+    await wait(900);
+    phase = 'connect'; k = 0; markTarget();
+    setHint('顺着最亮的那颗，把星星连起来', '点一下，或者一路划过去');
+  }
+
+  function sparkAt(x, y, r) {
+    const c = el('circle', { cx: x, cy: y, r, fill: '#fff', class: 'spark' }, fxG);
+    c.addEventListener('animationend', () => c.remove());
+  }
+
+  function buildDots(bx, by) {
+    dotsG.innerHTML = ''; dotEls = [];
+    const R = Math.max(10, box.s * .032);
+    P.forEach((p, i) => {
+      const g = el('g', { class: 'dot', opacity: .55 }, dotsG);
+      const tr = el('circle', { r: R * 1.6, fill: 'none', stroke: '#fff', 'stroke-width': 1.5, class: 'target-ring' }, g);
+      const core = el('polygon', { points: starPts(0, 0, R, -90, .5), fill: '#fff', class: 'core', filter: 'url(#w15b)' }, g);
+      const d = { g, tr, core, placed: false };
+      dotEls.push(d);
+      const [tx, ty] = pos(p), delay = i * 55, dur = reduce ? 1 : 700, t0 = performance.now();
+      (function step(now) {
+        const t = Math.max(0, Math.min(1, (now - t0 - delay) / dur)), e = easeOutBack(t);
+        g.setAttribute('transform', `translate(${bx + (tx - bx) * e} ${by + (ty - by) * e})`);
+        if (t < 1) requestAnimationFrame(step); else d.placed = true;
+      })(t0);
+    });
+  }
+
+  /* ---------- 3. 连星星 ---------- */
+  function markTarget() {
+    dotEls.forEach(d => d.tr.classList.remove('on'));
+    if (k >= SEQ.length) return;
+    const d = dotEls[SEQ[k]];
+    d.g.setAttribute('opacity', 1);
+    d.tr.classList.add('on');
+  }
+  function toSky(e) {
+    return [e.clientX, e.clientY];
+  }
+  function hitRadius() { return Math.max(40, box.s * .11); }
+  function tryHit(x, y) {
+    if (phase !== 'connect' || k >= SEQ.length) return;
+    const i = SEQ[k], [px, py] = pos(P[i]);
+    if (Math.hypot(x - px, y - py) > hitRadius()) return;
+    const d = dotEls[i];
+    d.g.classList.add('lit'); d.g.setAttribute('opacity', 1);
+    for (let n = 0; n < 6; n++) sparkAt(px + (Math.random() - .5) * 26, py + (Math.random() - .5) * 26, 1 + Math.random() * 1.6);
+    if (k > 0) addSeg(SEQ[k - 1], i);
+    k++;
+    if (k >= SEQ.length) { rubber.setAttribute('opacity', 0); finish(); }
+    else markTarget();
+  }
+  function addSeg(a, b) {
+    const [x1, y1] = pos(P[a]), [x2, y2] = pos(P[b]);
+    const line = el('line', { x1, y1, x2, y2, stroke: '#fff', 'stroke-width': Math.max(2.5, box.s * .008), 'stroke-linecap': 'round' }, linesG);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    line.setAttribute('stroke-dasharray', len);
+    line.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: reduce ? 1 : 260, easing: 'ease-out', fill: 'forwards' })
+      .onfinish = () => line.removeAttribute('stroke-dasharray');
+    segs.push({ a, b, line });
+  }
+
+  sky.addEventListener('pointerdown', e => {
+    pointerDown = true;
+    const [x, y] = toSky(e);
+    if (phase === 'connect') tryHit(x, y);
+    else if (phase === 'done') shootingStar(x, y);
+    updateRubber(x, y);
   });
-  cv.addEventListener('pointermove',e=>{ mx=e.clientX; my=e.clientY; if(wished) hoverStar=findStar(mx,my); });
-  function findStar(x,y){ for(let i=0;i<stars.length;i++) if(i!==0 && near(stars[i].x,stars[i].y,x,y,26)) return i; return null; }
-  function up(e){ if(charging>0){ makeWish(); } if(dragStart!=null && hoverStar!=null && hoverStar!==dragStart && !edges.some(x=>(x[0]===dragStart&&x[1]===hoverStar)||(x[0]===hoverStar&&x[1]===dragStart))){ edges.push([dragStart,hoverStar]); } dragStart=null; }
-  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-
-  function makeWish(){ const c=charging; charging=0; if(c<0.4){ return; } wished=true;
-    shoot={x0:stars[0].x,y0:stars[0].y,x1:W*0.85,y1:H*0.12,t:0,dur:52};
-    rName.textContent=(data.name?data.name:'小明')+'，生日快乐';
-    rLine.textContent=data.wish||'许的愿，星星都记下了。';
-    rFrom.textContent=data.from?('— '+data.from):'— xiaoma';
-    setTimeout(()=>reveal.classList.add('on'),700);
-    tip.textContent='松开了 ✦ 在星星之间拖动，连成星座';
-    setTimeout(()=>tip.classList.add('hide'),3200);
+  addEventListener('pointermove', e => {
+    if (!pointerDown) return;
+    const [x, y] = toSky(e);
+    tryHit(x, y); updateRubber(x, y);
+  });
+  addEventListener('pointerup', () => { pointerDown = false; rubber.setAttribute('opacity', 0); });
+  function updateRubber(x, y) {
+    if (phase !== 'connect' || k === 0 || !pointerDown) { rubber.setAttribute('opacity', 0); return; }
+    const [lx, ly] = pos(P[SEQ[k - 1]]);
+    rubber.setAttribute('x1', lx); rubber.setAttribute('y1', ly);
+    rubber.setAttribute('x2', x); rubber.setAttribute('y2', y);
+    rubber.setAttribute('opacity', .6);
   }
-  function setData(d){ data=d||{}; if(wished){ rName.textContent=(data.name?data.name:'小明')+'，生日快乐'; rLine.textContent=data.wish||'许的愿，星星都记下了。'; rFrom.textContent=data.from?('— '+data.from):'— xiaoma'; } }
-  resize(); addEventListener('resize',resize); requestAnimationFrame(frame);
-  return { setData };
-},{ flip:false });
+  // 键盘：Enter/空格 连下一颗
+  addEventListener('keydown', e => {
+    if (phase === 'connect' && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      const [x, y] = pos(P[SEQ[k]]); tryHit(x, y);
+    }
+  });
+
+  /* ---------- 4. 点亮蜡烛 ---------- */
+  function drawDeco(instant) {
+    decoG.innerHTML = '';
+    const sw = Math.max(2, box.s * .006);
+    // 奶油波浪
+    const wave = (x0, x1, y, amp, n) => {
+      const [ax, ay] = pos([x0, y]), [bx] = pos([x1, y]);
+      const step = (bx - ax) / n, A = amp / 100 * box.s;
+      let d = `M ${ax} ${ay}`;
+      for (let i = 0; i < n; i++) d += ` q ${step / 2} ${i % 2 ? -A : A}, ${step} 0`;
+      return d;
+    };
+    const paths = [wave(22, 78, 69, 3, 8), wave(32, 68, 52, 2.6, 6)];
+    paths.forEach((d, i) => {
+      const p = el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': sw, 'stroke-linecap': 'round', opacity: .85 }, decoG);
+      if (!instant && !reduce) {
+        const L = p.getTotalLength();
+        p.setAttribute('stroke-dasharray', L);
+        p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 800, delay: i * 250, easing: 'ease-out', fill: 'both' });
+      }
+    });
+    // 糖粒
+    [[30, 76], [40, 78], [52, 75], [63, 78], [72, 76], [41, 57], [58, 58]].forEach(([x, y], i) => {
+      const [cx, cy] = pos([x, y]);
+      const c = el('circle', { cx, cy, r: Math.max(1.6, box.s * .006), fill: '#F3AFBE' }, decoG);
+      if (!instant && !reduce) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700 + i * 70, fill: 'both' });
+    });
+    // 火苗：一颗小白星
+    const [fx, fy] = pos(FLAME), fr = Math.max(9, box.s * .035);
+    const halo = el('circle', { cx: fx, cy: fy, r: fr * 2.4, fill: '#FFE9A8', opacity: .32, filter: 'url(#soft)' }, decoG);
+    const flame = el('polygon', { points: starPts(fx, fy, fr, -90, .48), fill: '#fff', stroke: '#fff', 'stroke-width': 1, 'stroke-linejoin': 'round', class: 'flame' }, decoG);
+    if (!instant && !reduce) {
+      halo.animate([{ opacity: 0 }, { opacity: .32 }], { duration: 600, delay: 500, fill: 'both' });
+      flame.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 600, delay: 500, easing: 'ease-out', fill: 'backwards' });
+    }
+  }
+
+  async function finish() {
+    phase = 'done';
+    setHint('', '');
+    // 全部线闪一下
+    linesG.animate([{ opacity: 1 }, { opacity: .4 }, { opacity: 1 }], { duration: 500 });
+    dotEls.forEach(d => { d.g.setAttribute('opacity', 1); d.tr.classList.remove('on'); });
+    await wait(350);
+    drawDeco(false);
+    await wait(1000);
+    hint.style.display = 'none';
+    titleEl.style.display = 'block';
+    titleEl.innerHTML = '';
+    [...'生日快乐'].forEach((ch, i) => {
+      const s = document.createElement('span'); s.textContent = ch;
+      s.style.transitionDelay = (i * .12) + 's';
+      titleEl.appendChild(s);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add('show')));
+    await wait(700);
+    wishEl.style.display = 'block';
+    requestAnimationFrame(() => wishEl.classList.add('show'));
+    await wait(500);
+    // 白星冒回帽尖（结论落地），腮红变星星（被戳中）
+    hatStar.style.opacity = 1;
+    hatStar.classList.remove('pop'); void hatStar.getBBox(); hatStar.classList.add('pop');
+    $('#roundBlush').style.opacity = 0;
+    $('#starBlush').style.opacity = 1;
+    await wait(500);
+    buddy.classList.add('in');
+    await wait(900);
+    again.classList.add('show');
+    tapHint.classList.add('show');
+  }
+
+  function shootingStar(x, y) {
+    const len = 90 + Math.random() * 70, ang = (200 + Math.random() * 20) * Math.PI / 180;
+    const sx = x - Math.cos(ang) * len * .3, sy = y - Math.sin(ang) * len * .3;
+    const g = el('g', {}, fxG);
+    const tail = el('line', { x1: sx, y1: sy, x2: sx, y2: sy, stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .9 }, g);
+    const head = el('polygon', { points: starPts(0, 0, 5), fill: '#fff' }, g);
+    const t0 = performance.now(), dur = 700;
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      const hx = sx + Math.cos(ang) * len * e, hy = sy + Math.sin(ang) * len * e;
+      const tx = sx + Math.cos(ang) * len * Math.max(0, e - .45), ty = sy + Math.sin(ang) * len * Math.max(0, e - .45);
+      tail.setAttribute('x1', tx); tail.setAttribute('y1', ty); tail.setAttribute('x2', hx); tail.setAttribute('y2', hy);
+      head.setAttribute('transform', `translate(${hx} ${hy}) rotate(${t * 200})`);
+      g.setAttribute('opacity', t < .7 ? 1 : 1 - (t - .7) / .3);
+      if (t < 1) requestAnimationFrame(step); else g.remove();
+    })(t0);
+  }
+
+  /* ---------- 重来 ---------- */
+  function reset() {
+    phase = 'intro'; k = 0; segs = []; holdP = 0;
+    linesG.innerHTML = ''; decoG.innerHTML = ''; dotsG.innerHTML = ''; fxG.innerHTML = ''; dotEls = [];
+    document.body.classList.remove('night'); document.body.style.backgroundColor = '';
+    titleEl.classList.remove('show'); titleEl.style.display = 'none';
+    wishEl.classList.remove('show'); wishEl.style.display = 'none';
+    hint.style.display = '';
+    again.classList.remove('show'); buddy.classList.remove('in'); tapHint.classList.remove('show');
+    hatStar.style.opacity = 1; hatStar.style.transform = ''; hatStar.classList.remove('pop');
+    hatHalo.style.display = '';
+    ring.style.opacity = 1; ring.setAttribute('stroke-dashoffset', RING_C);
+    $('#roundBlush').style.opacity = 1; $('#starBlush').style.opacity = 0;
+    drawGround();
+    introHint();
+  }
+  again.addEventListener('click', reset);
+
+  addEventListener('resize', layout);
+  layout();
+  introHint();
+
+  // 调试：?t=connect 直接到连线，?t=done 直接看结尾
+  const jump = params.get('t');
+  if (jump === 'connect' || jump === 'done') {
+    phase = 'fly';
+    hatStar.style.opacity = 0; ring.style.opacity = 0; hatHalo.style.display = 'none';
+    document.body.classList.add('night'); drawGround();
+    const [bx, by] = pos([50, 60]);
+    buildDots(bx, by);
+    setTimeout(() => {
+      phase = 'connect'; k = 0; markTarget();
+      setHint('顺着最亮的那颗，把星星连起来', '点一下，或者一路划过去');
+      if (jump === 'done') SEQ.forEach(i => { const [x, y] = pos(P[i]); tryHit(x, y); });
+    }, 900);
+  }
+})();
+</script>
+<script>
+/* 工作台生成的贺卡：写上名字和最后那句话 */
+(() => {
+  const DEFAULT_WISH = '许的愿，星星都记下了';
+  let wish = DEFAULT_WISH, from = '';
+  CardHost.start(d => {
+    if ('name' in d) document.getElementById('to').textContent = d.name ? '给 ' + d.name : '';
+    if ('wish' in d) wish = d.wish || DEFAULT_WISH;
+    if ('from' in d) from = d.from || '';
+    document.getElementById('wish').textContent = wish + (from ? '\n—— ' + from : '');
+  });
+})();
 </script>
 </body>
 </html>
