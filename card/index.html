@@ -158,7 +158,10 @@
     ['orbit','月球来信','轻点天文仪，让星轨围着 TA 转动'],
     ['vinyl','生日黑胶','轻点唱片，播放生日旋律'],
     ['cake','烛光派对','轻点蛋糕三次，逐一吹熄蜡烛'],
-    ['shell','深海珍珠','轻触贝壳，让珍珠升起，读出藏在海底的祝福']
+    ['shell','深海珍珠','轻触贝壳，让珍珠升起，读出藏在海底的祝福'],
+    ['bouquet','烫金花瓶','轻点花束，翻到背面看照片与寄语'],
+    ['turntable','复古唱机','轻点唱机，播放生日旋律并翻面'],
+    ['gatsby','盖茨比 30','正面保留英文 30 岁原图，轻点翻面查看寄语']
   ]) TEMPLATES.push({id,name,play:play+'。直接拖动立体卡片可上下左右旋转',fields:[
     {k:'photo',type:'photo',label:'照片（选填）',ratio:['orbit','shell'].includes(id)?1:4/5},
     {k:'name',type:'text',label:'写给谁',max:12,required:true},
