@@ -86,13 +86,46 @@
 @media(max-height:650px){.card3d{height:min(88vh,390px)}}
 </style>
 <link rel="stylesheet" href="/lib/card-polish.css?v=1">
+<style id="firstwish-premium-redesign">
+
+/* FIRSTWISH / 01 — PATISSERIE HEIRLOOM */
+#stage{background:radial-gradient(ellipse at 50% 18%,#fffaf0 0,#f4e5d7 48%,#d8b8a7 100%)!important}
+#stage:before{content:"";position:absolute;inset:18px;border:1px solid #fff9eccc;border-radius:28px;box-shadow:inset 0 0 0 5px #fff5;pointer-events:none;z-index:1}
+#stage:after{content:"A LITTLE CAKE, A BIG WISH";position:absolute;top:7%;left:0;right:0;text-align:center;font:9px/1.4 ui-monospace,monospace;letter-spacing:.34em;color:#9b7866;z-index:1;pointer-events:none}
+.scene{z-index:2}
+.card3d{width:min(78vw,370px);height:min(116vw,500px);max-height:74vh;filter:drop-shadow(0 32px 42px #704a3b38)}
+.page{border-radius:7px}
+.inside{padding:23px 26px 24px!important;background:linear-gradient(145deg,#fffdf7 0%,#f8eadb 100%)!important;border:1px solid #d8c4aa!important}
+.inside:before{inset:12px;border:1px solid #c9aa88!important;border-radius:2px}
+.inside:after{content:"✦  ·  A WISH FOR YOU  ·  ✦";font:8px ui-monospace,monospace;letter-spacing:.2em;color:#a88768;margin-top:10px}
+.inside .hbd{font:9px ui-monospace,monospace;letter-spacing:.34em;color:#9a745d;margin-top:0}
+.inside .big{font:500 clamp(54px,14vw,78px)/.92 Georgia,serif;color:#a85e58;text-shadow:0 2px #fff;margin-top:7px}
+.inside .yr{font:8px ui-monospace,monospace;letter-spacing:.3em;color:#a58a72}
+.inside .msg{font:15px/1.9 Georgia,"Songti SC",serif;color:#70594d;max-width:23ch;margin-top:14px}
+.inside .from{font:italic 14px Georgia,serif;color:#a57866}
+.heart{color:#b67b6c}
+.cover{background:linear-gradient(150deg,#f8ecdc,#e6c7b2 65%,#c99f8b)!important;border:1px solid #fff!important}
+.cover:before{inset:13px;border:1px solid #fff9!important;box-shadow:inset 0 0 0 5px #fff3!important;border-radius:3px}
+.cover:after{content:"FIRSTWISH  /  THE BIRTHDAY EDITION";font:8px ui-monospace,monospace;letter-spacing:.2em;color:#805e50}
+.polaroid{background:#fffdf7!important;padding:10px 10px 25px!important;border:1px solid #e8dccc!important;box-shadow:0 24px 38px #6848382e!important;transform:rotate(-1.5deg)}
+.polaroid img{width:min(54vw,205px)!important;height:min(61vw,235px)!important;object-fit:cover}
+.polaroid:not(.has-photo){width:min(60vw,230px)!important;min-height:250px!important}
+.polaroid .cap{font:italic 13px Georgia,serif;color:#8e6d5b}
+.caphint{font:8px ui-monospace,monospace;letter-spacing:.24em;color:#896b5b}
+.pop-illustration{width:190px!important;height:140px!important;margin:6px auto 3px!important}
+.pop-illustration svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 10px #78534122)}
+.pop-illustration .candle,.pop-illustration .flame,.pop-illustration .cake,.pop-illustration .gift,.pop-illustration .balloon,.pop-illustration .bunny{display:none!important}
+.openbtn{background:#fffaf1!important;color:#755548!important;border:1px solid #ddc3a8!important}
+@media(max-height:650px){.card3d{height:78vh;width:min(68vw,340px)}.pop-illustration{height:105px!important}.inside{padding:14px 20px!important}.inside .msg{margin-top:8px}}
+
+</style>
 </head>
 <body>
 <div id="stage">
   <div class="scene" id="scene">
     <div class="card3d" id="card">
       <div class="page inside">
-        <div class="pop-illustration" aria-hidden="true"><span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span><span class="flame"></span><span class="cake"></span><span class="gift"></span><span class="balloon b1"></span><span class="balloon b2"></span><span class="bunny"><i></i><i></i><b></b></span></div>
+        <div class="pop-illustration" aria-hidden="true"><svg viewBox="0 0 220 150" role="presentation"><defs><linearGradient id="cakeTop" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#ead7bc"/></linearGradient><linearGradient id="cakeSide" x2="0" y2="1"><stop stop-color="#e8a99a"/><stop offset="1" stop-color="#b96f69"/></linearGradient><linearGradient id="plate" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#c9ad8e"/></linearGradient><radialGradient id="flame"><stop stop-color="#fff7c6"/><stop offset=".55" stop-color="#f4bd68"/><stop offset="1" stop-color="#dc815c"/></radialGradient></defs><ellipse cx="110" cy="133" rx="83" ry="9" fill="#a77d6040"/><ellipse cx="110" cy="126" rx="79" ry="10" fill="url(#plate)" stroke="#bfa586"/><path d="M49 92 Q110 81 171 92 L164 119 Q110 137 56 119Z" fill="url(#cakeSide)" stroke="#b87b70"/><path d="M49 91 Q110 75 171 91 Q110 110 49 91Z" fill="url(#cakeTop)" stroke="#d8c3a5"/><path d="M56 99 Q68 110 79 100 T103 101 T127 101 T151 100 T165 98" fill="none" stroke="#fff5e7" stroke-width="7" stroke-linecap="round"/><path d="M73 89 V56 M109 84 V47 M146 88 V56" stroke="#b77b63" stroke-width="6" stroke-linecap="round"/><path d="M73 53 Q63 43 73 31 Q83 43 73 53 M109 44 Q99 34 109 22 Q119 34 109 44 M146 53 Q136 43 146 31 Q156 43 146 53" fill="url(#flame)"/><path d="M71 33 Q73 27 76 34 M107 24 Q109 18 112 25 M144 33 Q146 27 149 34" stroke="#fff7d8" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#c18a69"><circle cx="86" cy="96" r="2"/><circle cx="110" cy="99" r="2"/><circle cx="135" cy="95" r="2"/></g><g fill="#b58a68" font-size="13"><text x="22" y="55">✧</text><text x="183" y="70">✦</text><text x="34" y="111">·</text><text x="179" y="111">·</text></g><path d="M25 79 Q14 68 25 58 Q37 68 25 79Z" fill="#d7a5a0" opacity=".9"/><path d="M193 43 Q181 32 193 22 Q205 32 193 43Z" fill="#d7a5a0" opacity=".9"/></svg></div>
         <div class="hbd">Happy Birthday</div>
         <div class="heart">♡</div>
         <div class="big" id="iAge">18</div>
