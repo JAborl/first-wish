@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星星彩带</title>
+<link rel="stylesheet" href="/lib/card-stage.css">
+<style>
+  #stage{ background:radial-gradient(120% 90% at 50% 18%, #efe6ff 0%, #e2d2ff 45%, #d3bdf3 100%); }
+  .scene{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; perspective:1600px; }
+  .card{ position:relative; width:min(84vw,340px); height:min(92vw,420px); transform-style:preserve-3d; }
+  .inner{ position:absolute; inset:0; background:#fffdfb; border-radius:14px; box-shadow:0 18px 44px rgba(90,60,150,.28);
+    overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; padding:22px 20px; }
+  .to{ font:600 11px monospace; letter-spacing:.18em; text-transform:uppercase; color:#9c7bd6; }
+  .name{ font-size:22px; font-weight:800; color:#5a3fa6; margin:2px 0 10px; }
+  .ph{ width:min(48vw,150px); height:min(48vw,150px); object-fit:cover; border-radius:12px; box-shadow:0 6px 16px rgba(90,60,150,.22); border:3px solid #fff; outline:3px solid #e6d9ff; }
+  .cap{ margin-top:8px; font:italic 14px Georgia,serif; color:#8a6fc4; }
+  .bless{ margin-top:14px; font-size:14.5px; line-height:1.75; color:#3d3a37; max-width:30ch; }
+  .from{ margin-top:auto; padding-top:14px; font:italic 14px Georgia,serif; color:#9c7bd6; }
+  .door{ position:absolute; inset:0; backface-visibility:hidden; transition:transform 1s cubic-bezier(.6,.02,.2,1); transform-style:preserve-3d;
+    background:linear-gradient(160deg,#c9b3f5,#a98ae6); z-index:3; }
+  .dl{ transform-origin:left center; border-radius:14px 0 0 14px; }
+  .dr{ transform-origin:right center; border-radius:0 14px 14px 0; }
+  .door::after{ content:''; position:absolute; inset:0; display:flex; }
+  .seal{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%;
+    background:#fff; color:#7b5bc0; display:flex; align-items:center; justify-content:center; font-size:24px; z-index:4; box-shadow:0 4px 14px rgba(0,0,0,.18); transition:opacity .4s; }
+  .open .dl{ transform:rotateY(-150deg); } .open .dr{ transform:rotateY(150deg); } .open .seal{ opacity:0; }
+  canvas{ z-index:5; pointer-events:none; }
+  .spark{ position:absolute; top:16px; left:50%; transform:translateX(-50%); font-size:20px; color:#fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="scene">
+    <div class="card" id="card">
+      <div class="inner">
+        <div class="to" id="to">To</div>
+        <div class="name" id="name">To 小明</div>
+        <img class="ph" id="ph" alt="">
+        <div class="cap" id="cap">my favorite person ♡</div>
+        <div class="bless" id="bless">愿所有的美好和期待都能如约而至。</div>
+        <div class="from" id="from">— xiaoma</div>
+      </div>
+      <div class="door dl"></div>
+      <div class="door dr"></div>
+      <div class="seal">✦</div>
+    </div>
+  </div>
+  <canvas id="fx"></canvas>
+  <button class="openbtn" id="openBtn">打开贺卡</button>
+</div>
+<script src="/lib/card-crypto.js"></script>
+<script src="/lib/card-engine.js"></script>
+<script>
+CardBoot(function(root,h){
+  const card=document.getElementById('card'), scene=document.getElementById('scene');
+  const cv=document.getElementById('fx'), ctx=cv.getContext('2d');
+  const ph=document.getElementById('ph'), name=document.getElementById('name'), cap=document.getElementById('cap'),
+    bless=document.getElementById('bless'), from=document.getElementById('from');
+  let isOpen=false, parts=[], raf=0;
+
+  function resize(){ const d=Math.min(devicePixelRatio||1,2); cv.width=innerWidth*d; cv.height=innerHeight*d; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; ctx.setTransform(d,0,0,d,0,0); }
+  resize(); addEventListener('resize',resize);
+
+  function burst(){
+    const cx=innerWidth/2, cy=innerHeight/2, cols=['#7b5bc0','#e0654a','#f0a92e','#3f6df0','#ff8fb3','#8ad6c0'];
+    for(let i=0;i<90;i++){ const a=Math.random()*Math.PI*2, sp=4+Math.random()*8;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,g:.18,r:3+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:70+Math.random()*40}); }
+    if(!raf) loop();
+  }
+  function loop(){ raf=requestAnimationFrame(loop); ctx.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life--; ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,p.life/40)); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.c;
+      (function star(){ const spikes=5,outer=p.r,inner=p.r*.45; ctx.beginPath(); ctx.moveTo(0,-outer); for(let i=0;i<spikes;i++){ let a=i*2*Math.PI/spikes-Math.PI/2; ctx.lineTo(Math.cos(a)*outer,Math.sin(a)*outer); a+=Math.PI/spikes; ctx.lineTo(Math.cos(a)*inner,Math.sin(a)*inner);} ctx.closePath(); ctx.fill();})();
+      ctx.restore(); }
+    if(!parts.length){ cancelAnimationFrame(raf); raf=0; ctx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+  function setOpen(v){ const was=isOpen; isOpen=!!v; card.classList.toggle('open',isOpen);
+    const b=document.getElementById('openBtn'); if(b){ b.textContent=isOpen?'再合上':'打开贺卡'; }
+    if(isOpen && !was) setTimeout(burst,520);
+    h.emitOpen(isOpen); }
+  function setData(d){ d=d||{};
+    if(d.photo) ph.src=d.photo;
+    name.textContent='To '+(d.name||'小明');
+    cap.textContent=d.caption||'my favorite person ♡';
+    bless.textContent=d.blessing||'愿所有的美好和期待都能如约而至。';
+    from.textContent=d.from?('— '+d.from):'— xiaoma'; }
+  scene.addEventListener('click',()=>setOpen(!isOpen));
+  document.getElementById('openBtn').onclick=(e)=>{ e.stopPropagation(); setOpen(!isOpen); };
+  return { setData, setOpen };
+},{ flip:true, demo:{ name:'小明', caption:'my favorite person ♡', from:'xiaoma' } });
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* 模板页共用：全屏舞台 + 载入遮罩 */
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; color:#1c1b1a; overflow:hidden; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+#stage{ position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; user-select:none; }
+canvas{ display:block; position:absolute; inset:0; }
+.boot{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+  background:rgba(255,255,255,.6); color:#8b8681; font-size:14px; z-index:9; opacity:0; pointer-events:none; transition:opacity .3s; padding:24px; }
+.boot.on{ opacity:1; }
+.boot.err{ background:rgba(255,255,255,.9); color:#e0654a; pointer-events:auto; }
+/* 打开贺卡按钮（查看/预览通用，flip 模板使用） */
+.openbtn{ position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:6;
+  border:0; background:rgba(255,255,255,.92); color:#1c1b1a; font-weight:600; font-size:14px;
+  padding:11px 20px; border-radius:24px; box-shadow:0 6px 20px rgba(0,0,0,.16); cursor:pointer; backdrop-filter:blur(6px); }
+.openbtn.hide{ display:none; }
+.hint{ position:absolute; left:50%; bottom:74px; transform:translateX(-50%); z-index:5; font-size:12px; color:rgba(255,255,255,.8);
+  background:rgba(0,0,0,.28); padding:5px 11px; border-radius:20px; white-space:nowrap; transition:opacity .4s; }
+.hint.hide{ opacity:0; }
+.mono{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }

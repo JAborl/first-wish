@@ -1,0 +1,63 @@
+/* 全站共用界面样式：浅灰底、白卡片、黑字，只留一个蓝色做重点。 */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f3f3f1; --card:#ffffff; --line:#e5e5e1; --line2:#f0f0ed;
+  --ink:#121314; --ink2:#55565a; --mute:#8a8b8f; --soft:#b9bab7;
+  --accent:#1765f5; --tint:#e9eef6; --field:#fafaf9;
+  --mono:"SF Mono",ui-monospace,Menlo,"PingFang SC",monospace;
+  --sans:-apple-system,"PingFang SC","Helvetica Neue",system-ui,sans-serif;
+}
+body{ font-family:var(--sans); color:var(--ink); line-height:1.6; background:var(--bg); min-height:100vh; padding:18px 16px 48px; }
+button{ font-family:inherit; }
+
+/* 顶部一行：左边返回，右边编号 */
+.top{ display:flex; justify-content:space-between; align-items:center; font:13px var(--mono); letter-spacing:.12em; color:var(--mute); }
+.top a{ color:var(--mute); text-decoration:none; }
+.top a:hover{ color:var(--ink); }
+.idx{ font:12.5px var(--mono); letter-spacing:.06em; color:var(--soft); font-weight:400; }
+
+h1{ font-size:28px; font-weight:700; letter-spacing:-.01em; line-height:1.25; margin-top:16px; }
+.sub{ font-size:15px; color:var(--ink2); margin:4px 0 14px; }
+
+.panel{ background:var(--card); border-radius:16px; padding:18px; margin-top:12px; }
+.field + .field{ margin-top:18px; padding-top:18px; border-top:1px solid var(--line2); }
+.label{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:15px; font-weight:600; margin-bottom:10px; }
+.label small{ font-weight:400; color:var(--mute); font-size:13px; text-align:right; }
+.label .idx{ margin-right:8px; }
+.hint{ font-size:13px; color:var(--mute); margin-top:7px; line-height:1.6; }
+
+/* 分段选择：灰底白滑块 */
+.seg{ display:flex; background:#e8e8e5; border-radius:10px; padding:3px; gap:3px; }
+.seg button{ flex:1; border:0; background:none; border-radius:8px; padding:8px 0; font-size:14.5px; color:var(--ink2); cursor:pointer; }
+.seg button.on{ background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.seg button small{ display:block; font-size:12px; color:var(--mute); font-weight:400; }
+
+input[type=text],textarea{
+  width:100%; font:16px var(--sans); padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--ink);
+}
+textarea{ resize:vertical; line-height:1.6; }
+input[type=text]:focus,textarea:focus{ outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px rgba(23,101,245,.12); }
+.opt{ display:flex; align-items:center; gap:8px; font-size:14px; margin-top:10px; color:var(--ink); cursor:pointer; }
+.opt input{ width:16px; height:16px; accent-color:var(--accent); }
+
+/* 主按钮：实心黑 */
+.go{
+  width:100%; margin-top:18px; display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:16px; font-weight:600; letter-spacing:.02em; padding:14px; border-radius:12px; border:0;
+  background:var(--ink); color:#fff; cursor:pointer; transition:opacity .15s;
+}
+.go:hover{ opacity:.88; }
+.go:disabled{ opacity:.45; }
+.btn-ghost{ font-size:15px; padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.btn-ghost:hover{ border-color:var(--soft); }
+.status{ font-size:14px; color:var(--mute); text-align:center; min-height:1.6em; margin-top:8px; }
+.status.err{ color:#d93a3a; }
+.play{ font-size:13px; color:var(--mute); margin-top:8px; }
+
+/* 安全说明：前面一个蓝色等宽小标 */
+.secure{ display:flex; gap:10px; font-size:13px; color:var(--mute); line-height:1.65; margin-top:14px; }
+.secure i{ font:12px var(--mono); font-style:normal; color:var(--accent); flex:none; padding-top:1px; letter-spacing:.06em; }
+
+@media (min-width: 900px){
+  body{ padding:28px 32px 40px; }
+}
