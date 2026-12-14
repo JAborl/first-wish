@@ -28,6 +28,11 @@
   .cutout .polaroid{ padding:8px; border-radius:14px; }
   .polaroid img{ width:min(56vw,180px); height:min(75vw,240px); object-fit:cover; border-radius:4px; display:block; }
   .cutout .polaroid img{ border-radius:10px; box-shadow:0 0 0 4px #fff, 0 0 0 6px #ffd9c9; }
+  .polaroid:not(.has-photo){position:relative;min-height:245px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:min(60vw,205px);padding:12px 12px 30px}
+  .polaroid:not(.has-photo):before{content:"";position:absolute;inset:12px 12px 48px;background:radial-gradient(circle at 50% 38%,#fff8e7 0 8%,transparent 8.5%),radial-gradient(circle at 50% 42%,#e9c8a8 0 22%,transparent 22.5%),radial-gradient(ellipse at 50% 88%,#d8a990 0 28%,transparent 28.5%),linear-gradient(145deg,#f7e8d5,#e7c8b6);border:1px solid #ead8c5;box-shadow:inset 0 0 0 7px #fff9ef}
+  .polaroid:not(.has-photo):after{content:"YOUR PHOTO\A GOES HERE";white-space:pre;position:absolute;left:0;right:0;top:48%;text-align:center;font:8px/1.8 monospace;letter-spacing:.22em;color:#96735e}
+  .polaroid:not(.has-photo) img{display:none}
+  .polaroid.has-photo img{display:block}
   .polaroid .cap{ margin-top:10px; font:italic 14px Georgia,serif; color:#b8846d; text-align:center; }
   .caphint{ font:600 12px monospace; letter-spacing:.16em; color:#c78e73; text-transform:uppercase; margin-top:18px; }
 </style>
@@ -101,7 +106,7 @@ CardBoot(function(root,h){
     const age=(String(data.age||'').match(/[0-9]{1,2}/)||[])[0]||'18';
     iAge.textContent=age; iYr.textContent=age+' YEARS OLD';
     iFrom.textContent=data.from?('— '+data.from):'— xiaoma';
-    if(data.photo){ pimg.src=data.photo; }
+    if(data.photo){ pimg.src=data.photo; pola.classList.add("has-photo"); } else { pimg.removeAttribute("src"); pola.classList.remove("has-photo"); }
     pola.classList.toggle('cutout', !!data.cutout);
   }
   // 点击翻开 / 拖动转视角
