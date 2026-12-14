@@ -64,3 +64,27 @@ nav button{border:1px solid;border-radius:28px;font:14px system-ui;padding:8px 1
 @keyframes shine{to{opacity:.16}}
 @keyframes float{50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Collection */
+.atelier.bloom{--light:#fff4dc;--deep:#ebbd9f;--ink:#782036}
+.atelier.orbit{--light:#293965;--deep:#090d21;--ink:#ffe1a6}
+.atelier.vinyl{--light:#fbdfaa;--deep:#df974c;--ink:#391925}
+.atelier.cake{--light:#fff4de;--deep:#bcdad0;--ink:#8d3044}
+.atelier.shell{--light:#59979b;--deep:#063445;--ink:#fff2dd}
+.atelier .keepsake{padding:16px 0 max(13px,env(safe-area-inset-bottom));isolation:isolate}
+.atelier .keepsake:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 2px,#ffffff07 2px 3px)}
+.atelier .folio{font:10px/1.3 Georgia;letter-spacing:2px;align-self:flex-start;padding-left:16px}
+.atelier .display{font:italic clamp(30px,6.2dvh,64px)/1 Georgia,serif;letter-spacing:-.055em;margin:22px 0 9px}
+.atelier.vinyl .display{font:900 clamp(28px,6dvh,68px)/1 Arial;letter-spacing:-.07em;text-transform:uppercase}
+.atelier h1{position:static;text-align:center;font:500 15px/1.4 Georgia,serif;letter-spacing:.09em}
+.atelier #stage{min-height:0;flex:1;perspective:none}
+.atelier #stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.atelier #stage:before{content:"";position:absolute;bottom:2%;left:22%;width:56%;height:8%;background:radial-gradient(ellipse,#37152640,transparent 68%);filter:blur(5px)}
+.atelier.orbit #stage:before{inset:0;width:100%;height:100%;background:radial-gradient(circle,#fff8 .7px,transparent 1px) 0 0/43px 57px,radial-gradient(circle,#ffd88988 .8px,transparent 1px) 10px 15px/67px 71px;filter:none}
+.atelier .caption{text-align:center;width:min(90%,450px);max-height:24%;overflow:auto;touch-action:pan-y}
+.atelier #signature{position:static;transform:none;font:italic 15px/1.45 Georgia,serif;letter-spacing:1px;margin-top:4px}
+.atelier #note{font:13px/1.55 system-ui;letter-spacing:1px;white-space:pre-line;overflow-wrap:anywhere}
+.atelier.open #note{font:16px/1.6 Georgia,serif;animation:appear .55s both}
+.atelier nav button{border-radius:24px;padding:10px 22px}
+.atelier #action{color:var(--light);background:var(--ink);border-color:var(--ink)}
+.atelier .spark{position:absolute;left:50%;top:50%;pointer-events:none;color:#ffce76}
+@media(max-height:450px){.atelier .display{margin:9px 0 3px;font-size:22px}.atelier .keepsake{padding:8px 0}.atelier nav button{padding:5px 15px}.atelier h1{font-size:12px}}

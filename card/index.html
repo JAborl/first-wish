@@ -155,12 +155,12 @@
   }
   for(const [id,name,play] of [
     ['bloom','秘密花园','轻触花蕾，让一束花为 TA 盛开'],
-    ['orbit','月球来信','点亮月亮，读一封来自太空的信'],
+    ['orbit','月球来信','轻点天文仪，让星轨围着 TA 转动'],
     ['vinyl','生日黑胶','轻点唱片，播放生日旋律'],
-    ['cake','烛光派对','逐一点击三支蜡烛，许愿后收下祝福'],
-    ['shell','深海珍珠','轻触贝壳，打开藏着祝福的珍珠']
+    ['cake','烛光派对','轻点蛋糕三次，逐一吹熄蜡烛'],
+    ['shell','深海珍珠','轻触贝壳，让珍珠升起，读出藏在海底的祝福']
   ]) TEMPLATES.push({id,name,play:play+'。直接拖动立体卡片可上下左右旋转',fields:[
-    {k:'photo',type:'photo',label:'照片（选填）',ratio:4/5},
+    {k:'photo',type:'photo',label:'照片（选填）',ratio:['orbit','shell'].includes(id)?1:4/5},
     {k:'name',type:'text',label:'写给谁',max:12,required:true},
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用这张卡的专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
