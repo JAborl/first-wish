@@ -231,7 +231,8 @@ function renderFields(){
       inp.placeholder=f.ph||''; inp.value=v[f.k]||''; inp.setAttribute('aria-label',f.label);
       if(isAge){ inp.inputMode='numeric'; }
       const count=()=>{ cnt.textContent=isAge?'1–99，不填就是 18':`${[...inp.value].length}/${f.max}`; }; count();
-      inp.oninput=()=>{ if(isAge) inp.value=inp.value.replace(/\D/g,'').replace(/^0+/,''); v[f.k]=inp.value; count(); send(); };\n      if(isAge) inp.onblur=()=>{ if(inp.value){ inp.value=String(Math.min(99,Math.max(1,Number(inp.value)||1))); v[f.k]=inp.value; count(); send(); } };
+      inp.oninput=()=>{ if(isAge) inp.value=inp.value.replace(/\D/g,'').replace(/^0+/,''); v[f.k]=inp.value; count(); send(); };
+      if(isAge) inp.onblur=()=>{ if(inp.value){ inp.value=String(Math.min(99,Math.max(1,Number(inp.value)||1))); v[f.k]=inp.value; count(); send(); } };
     }
     box.append(wrap);
   });
