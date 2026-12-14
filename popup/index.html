@@ -6,35 +6,46 @@
 <title>3D 贺卡</title>
 <link rel="stylesheet" href="/lib/card-stage.css">
 <style>
-  #stage{ background:radial-gradient(120% 90% at 50% 10%, #ffe9df 0%, #f6d8cc 45%, #efc3b6 100%); }
-  .scene{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    perspective:1500px; touch-action:none; }
-  .card3d{ position:relative; width:min(72vw,300px); height:min(94vw,396px);
-    transform-style:preserve-3d; transition:transform .5s ease; will-change:transform; }
-  .page{ position:absolute; inset:0; border-radius:14px; backface-visibility:visible; box-shadow:0 18px 40px rgba(120,60,40,.28); overflow:hidden; }
-  /* 内页（背面，始终在右） */
-  .inside{ background:#fffdfb; transform:translateZ(1px); padding:26px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .inside .hbd{ font:600 12px var(--mono,monospace); letter-spacing:.18em; color:#c78e73; text-transform:uppercase; }
-  .inside .big{ font-size:74px; line-height:1; color:#e0654a; font-weight:800; margin:10px 0 4px; letter-spacing:-.02em; }
-  .inside .yr{ font-size:13px; color:#8b8681; letter-spacing:.1em; }
-  .inside .msg{ margin-top:20px; font-size:15px; color:#3d3a37; line-height:1.7; }
-  .inside .from{ margin-top:auto; padding-top:18px; font:italic 14px Georgia,serif; color:#c78e73; }
-  .heart{ font-size:22px; color:#e0654a; margin-bottom:8px; }
-  /* 封面（左翻） */
-  .cover{ background:linear-gradient(160deg,#fff6f1,#ffe6db); transform-origin:left center; transform:translateZ(2px) rotateY(0deg);
-    transition:transform .9s cubic-bezier(.6,.02,.2,1); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
-  .open .cover{ transform:translateZ(2px) rotateY(-165deg); }
-  .polaroid{ background:#fff; padding:10px 10px 30px; border-radius:6px; box-shadow:0 8px 20px rgba(120,60,40,.22); }
-  .cutout .polaroid{ padding:8px; border-radius:14px; }
-  .polaroid img{ width:min(56vw,180px); height:min(75vw,240px); object-fit:cover; border-radius:4px; display:block; }
-  .cutout .polaroid img{ border-radius:10px; box-shadow:0 0 0 4px #fff, 0 0 0 6px #ffd9c9; }
-  .polaroid:not(.has-photo){position:relative;min-height:245px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:min(60vw,205px);padding:12px 12px 30px}
-  .polaroid:not(.has-photo):before{content:"";position:absolute;inset:12px 12px 48px;background:radial-gradient(circle at 50% 38%,#fff8e7 0 8%,transparent 8.5%),radial-gradient(circle at 50% 42%,#e9c8a8 0 22%,transparent 22.5%),radial-gradient(ellipse at 50% 88%,#d8a990 0 28%,transparent 28.5%),linear-gradient(145deg,#f7e8d5,#e7c8b6);border:1px solid #ead8c5;box-shadow:inset 0 0 0 7px #fff9ef}
-  .polaroid:not(.has-photo):after{content:"YOUR PHOTO\A GOES HERE";white-space:pre;position:absolute;left:0;right:0;top:48%;text-align:center;font:8px/1.8 monospace;letter-spacing:.22em;color:#96735e}
-  .polaroid:not(.has-photo) img{display:none}
-  .polaroid.has-photo img{display:block}
-  .polaroid .cap{ margin-top:10px; font:italic 14px Georgia,serif; color:#b8846d; text-align:center; }
-  .caphint{ font:600 12px monospace; letter-spacing:.16em; color:#c78e73; text-transform:uppercase; margin-top:18px; }
+:root{--rose:#d88e91;--wine:#86545f;--gold:#bd9563}
+#stage{background:radial-gradient(ellipse at 50% 8%,#fff6e9 0,#f6dfd2 42%,#dcaeaa 100%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 83% 26%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 20% 78%,#fff7 0 3px,transparent 4px);background-size:130px 150px;opacity:.7;pointer-events:none}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1700px;touch-action:pan-y}
+.card3d{position:relative;width:min(78vw,350px);height:min(118vw,490px);max-height:76vh;transform-style:preserve-3d;transition:transform .6s ease;will-change:transform}
+.page{position:absolute;inset:0;border-radius:18px;backface-visibility:visible;box-shadow:0 30px 70px #81505a40;overflow:hidden}
+.inside{transform:translateZ(1px);padding:25px 25px 23px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;background:linear-gradient(145deg,#fffdf8,#fff0e9 70%,#f8e1d9);border:1px solid #fff}
+.inside:before{content:"";position:absolute;inset:12px;border:1px solid #dfb8a8;border-radius:11px;pointer-events:none}
+.inside:after{content:"✦  ·  ✧  ·  ✦";font:13px Georgia;color:#c9a071;letter-spacing:.5em;margin-top:7px}
+.inside .hbd{font:600 10px ui-monospace,monospace;letter-spacing:.28em;color:#a77970;text-transform:uppercase;margin-top:5px}
+.inside .big{font:500 clamp(55px,15vw,76px)/.9 Georgia,serif;color:#bd7775;margin:7px 0 0;letter-spacing:-.05em;text-shadow:0 3px 0 #fff}
+.inside .yr{font:9px ui-monospace,monospace;color:#aa8b7b;letter-spacing:.28em;margin-top:7px}
+.inside .msg{margin-top:13px;font:15px/1.8 Georgia,"Songti SC",serif;color:#72575b;max-width:24ch}
+.inside .from{margin-top:auto;padding:13px 0 4px;font:italic 15px Georgia,serif;color:#ad7b77}
+.heart{font-size:18px;color:#c98687;margin:8px 0 0}
+.cover{background:linear-gradient(145deg,#fffaf3,#f3d9d0 68%,#e8c1b7);transform-origin:left center;transform:translateZ(2px) rotateY(0);transition:transform 1.15s cubic-bezier(.2,.75,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;border:1px solid #fff}
+.cover:before{content:"";position:absolute;inset:13px;border:1px solid #c99d8b;border-radius:12px;box-shadow:inset 0 0 0 5px #fff8}
+.cover:after{content:"FIRSTWISH  ·  A LITTLE SURPRISE";position:absolute;bottom:29px;font:8px ui-monospace,monospace;letter-spacing:.22em;color:#a77a70}
+.open .cover{transform:translateZ(2px) rotateY(-165deg)}
+.polaroid{position:relative;z-index:1;background:#fffdf8;padding:11px 11px 27px;border-radius:3px;box-shadow:0 18px 35px #885d5730;transform:rotate(-2deg);border:1px solid #ead9c9}
+.polaroid img{width:min(56vw,190px);height:min(67vw,255px);object-fit:cover;border-radius:2px;display:block}
+.polaroid:not(.has-photo){min-height:255px;width:min(61vw,220px);display:flex;align-items:center;justify-content:center}
+.polaroid:not(.has-photo):before{content:"";position:absolute;inset:12px 12px 45px;background:radial-gradient(circle at 50% 35%,#fff9e9 0 10%,transparent 10.5%),radial-gradient(ellipse at 50% 62%,#e7b7a7 0 22%,transparent 22.5%),linear-gradient(145deg,#f7e8d5,#e7c8b6);border:1px solid #ead8c5}
+.polaroid:not(.has-photo):after{content:"A MOMENT\A TO REMEMBER";white-space:pre;position:absolute;top:44%;font:8px/1.8 ui-monospace,monospace;letter-spacing:.2em;color:#99766c;text-align:center}
+.polaroid:not(.has-photo) img{display:none}.polaroid.has-photo img{display:block}
+.polaroid .cap{position:relative;margin-top:10px;font:italic 14px Georgia,serif;color:#ad7e70;text-align:center}
+.caphint{position:relative;z-index:1;font:9px ui-monospace,monospace;letter-spacing:.2em;color:#a77a70;margin-top:24px}
+.openbtn{background:#fff9f1!important;color:#855c61!important;border:1px solid #e9c9be!important;box-shadow:0 8px 25px #8e62622a!important;letter-spacing:.06em}
+.pop-illustration{width:165px;height:112px;position:relative;margin:10px auto 4px;flex:none}
+.pop-illustration .cake{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:105px;height:43px;border-radius:9px 9px 16px 16px;background:linear-gradient(#fff1e9 0 20%,#e9a7a0 21% 100%);box-shadow:0 8px 0 #d68d8b,0 14px 17px #a36c5a24}
+.pop-illustration .cake:before{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:17px;border-radius:50%;background:#fff8ed;box-shadow:0 4px 0 #e9b4a8}
+.pop-illustration .cake:after{content:"♥  ♥  ♥";position:absolute;inset:13px 0 auto;text-align:center;color:#fff8ed;font:13px Georgia}
+.pop-illustration .candle{position:absolute;bottom:62px;width:5px;height:24px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 4px,#d88e91 4px 7px);z-index:2}
+.pop-illustration .c1{left:65px}.pop-illustration .c2{left:80px;height:29px}.pop-illustration .c3{left:95px}
+.pop-illustration .flame{position:absolute;bottom:91px;left:78px;width:9px;height:13px;background:#ffd77f;border-radius:80% 10% 80% 10%;transform:rotate(45deg);filter:drop-shadow(0 0 8px #ffc66b);animation:flicker 1s infinite alternate}
+.pop-illustration .gift{position:absolute;right:0;bottom:10px;width:32px;height:29px;background:#d8a7b1;border-radius:3px;box-shadow:inset 0 0 0 2px #f8e5dc}
+.pop-illustration .gift:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:#f8e5dc}
+.pop-illustration .gift:after{content:"";position:absolute;left:9px;top:-8px;width:14px;height:9px;border:3px solid #f8e5dc;border-radius:90% 90% 0 90%}
+@keyframes flicker{to{transform:rotate(35deg) scale(.82);opacity:.8}}
+@media(max-height:650px){.card3d{height:78vh;width:min(65vw,300px)}.pop-illustration{height:83px;transform:scale(.82);margin:0 auto}.inside .msg{margin-top:8px}}
 </style>
 <style id="firstwish-art-direction">
 /* 01 / HEIRLOOM — warm letterpress, framed keepsake */
