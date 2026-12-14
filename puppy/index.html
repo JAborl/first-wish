@@ -38,6 +38,25 @@
 @media(max-height:690px){.panel{padding:18px 22px 22px!important}.panel:after{margin-top:10px}.panel .bless{margin-top:9px}}
 </style>
 <link rel="stylesheet" href="/lib/card-polish.css?v=1">
+<style id="firstwish-premium-redesign">
+
+/* FIRSTWISH / 03 — THE LITTLE POST OFFICE */
+#stage{background:radial-gradient(ellipse at 50% 4%,#fffdf6 0,#f4e5d2 52%,#d7b99b 100%)!important}
+#stage:before{content:"";position:absolute;inset:17px;border:1px solid #fff9e5;border-radius:25px;box-shadow:inset 0 0 0 5px #fff4;pointer-events:none;z-index:2}
+#stage:after{content:"SPECIAL DELIVERY  ·  ONE VERY GOOD BOY";position:absolute;top:7%;left:0;right:0;text-align:center;font:8px ui-monospace,monospace;letter-spacing:.24em;color:#9b785d;z-index:2;pointer-events:none}
+#cv{z-index:1!important;filter:drop-shadow(0 25px 24px #70503935)}
+.panel{z-index:4!important;bottom:0!important;width:min(88%,430px)!important;max-height:min(43dvh,340px)!important;padding:25px 28px max(27px,env(safe-area-inset-bottom))!important;border-radius:4px 4px 0 0!important;background:linear-gradient(145deg,#fffdf8,#f5eadb)!important;border:1px solid #fff!important;outline:1px solid #c9aa87!important;box-shadow:0 -20px 60px #74553b22!important}
+.panel:before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:54px;height:2px;background:#cbb092;border:0;border-radius:0}
+.panel:after{content:"✦  A NOTE FROM YOUR FRIEND  ✦";display:block;margin-top:17px;font:8px ui-monospace,monospace;letter-spacing:.22em;color:#b08b68;opacity:.9}
+.panel .to{font:8px ui-monospace,monospace;letter-spacing:.3em;color:#a17c5c}
+.panel .name{font:500 clamp(24px,6vw,32px)/1.35 Georgia,"Songti SC",serif;color:#805c47!important;margin-top:8px}
+.panel .bless{font:14px/1.9 Georgia,"Songti SC",serif;color:#6e5b4d!important;margin-top:12px}
+.panel .from{font:italic 14px Georgia,serif;color:#a47d5c!important}
+.tip{top:max(28px,env(safe-area-inset-top))!important;background:#fffdf1dd!important;border:1px solid #e8d5b9!important;color:#886a50!important;font:9px ui-monospace,monospace!important;letter-spacing:.12em!important}
+.tip:after{content:"  ↟";color:#ba8c62}
+@media(max-height:680px){.panel{max-height:39dvh!important;padding-top:20px!important}.panel:after{margin-top:9px}}
+
+</style>
 </head>
 <body>
 <div id="stage">
@@ -64,31 +83,53 @@ CardBoot(function(root,h){
 
   function draw(t){
     ctx.clearRect(0,0,W,H);
-    const cx=W/2, hy=H*0.42, hr=Math.min(W,H)*0.24;
-    // 身体
-    ellipse(cx, hy+hr*1.1, hr*0.95, hr*0.8, '#f4d8b6');
-    // 耳朵（垂耳，随抬起略动）
-    ellipse(cx-hr*0.95, hy-hr*0.4, hr*0.32, hr*0.7, '#e2b487', 0.3);
-    ellipse(cx+hr*0.95, hy-hr*0.4, hr*0.32, hr*0.7, '#e2b487', -0.3);
-    // 头
-    circle(cx,hy,hr,'#f7e3c8');
-    ellipse(cx,hy+hr*0.45,hr*0.55,hr*0.42,'#fbeede'); // 嘴
-    // 眼
-    const blink=(Math.sin(t/1600)>0.96)?0.2:1;
-    ctx.fillStyle='#3a2a1c'; ellipse(cx-hr*0.36,hy-hr*0.05,hr*0.11,hr*0.13*blink); ellipse(cx+hr*0.36,hy-hr*0.05,hr*0.11,hr*0.13*blink);
-    circle(cx-hr*0.33,hy-hr*0.1,hr*0.04,'#fff'); circle(cx+hr*0.39,hy-hr*0.1,hr*0.04,'#fff');
-    // 鼻 / 嘴
-    ellipse(cx,hy+hr*0.3,hr*0.11,hr*0.08,'#3a2a1c');
-    ctx.strokeStyle='#3a2a1c'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx,hy+hr*0.38); ctx.quadraticCurveTo(cx-hr*0.12,hy+hr*0.5,cx-hr*0.22,hy+hr*0.46); ctx.moveTo(cx,hy+hr*0.38); ctx.quadraticCurveTo(cx+hr*0.12,hy+hr*0.5,cx+hr*0.22,hy+hr*0.46); ctx.stroke();
-    // 腮红
-    ctx.fillStyle='rgba(255,150,140,.4)'; circle(cx-hr*0.6,hy+hr*0.28,hr*0.12); circle(cx+hr*0.6,hy+hr*0.28,hr*0.12);
-    // 帽子（可拖）
-    const hatY=hy-hr*0.8 - lift*hr*2.4, tilt=lift*0.5;
-    ctx.save(); ctx.translate(cx,hatY); ctx.rotate(-tilt);
-    ctx.fillStyle='#e0654a'; ctx.beginPath(); ctx.moveTo(0,-hr*0.9); ctx.lineTo(-hr*0.55,hr*0.1); ctx.lineTo(hr*0.55,hr*0.1); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#f0a92e'; ctx.fillRect(-hr*0.62,hr*0.05,hr*1.24,hr*0.16);
-    ctx.fillStyle='#fff2c4'; circle(hr*0.05,-hr*0.95,hr*0.14);
-    ctx.restore();
+    const cx=W/2, hy=H*0.405, hr=Math.min(W,H)*0.225;
+    // soft spotlight and a small atelier floor
+    const glow=ctx.createRadialGradient(cx,hy,hr*.2,cx,hy,hr*2.4);
+    glow.addColorStop(0,'rgba(255,255,255,.7)'); glow.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=glow; ctx.fillRect(0,0,W,H);
+    const fur=ctx.createLinearGradient(cx-hr,hy-hr,cx+hr,hy+hr);
+    fur.addColorStop(0,'#fff4dc'); fur.addColorStop(.55,'#e9c9a2'); fur.addColorStop(1,'#bd916c');
+    const cream=ctx.createLinearGradient(cx,hy, cx,hy+hr);
+    cream.addColorStop(0,'#fff9ed'); cream.addColorStop(1,'#e8d5bd');
+    // shadow + body
+    ctx.save(); ctx.fillStyle='#8c624322'; ctx.beginPath(); ctx.ellipse(cx,hy+hr*1.42,hr*1.15,hr*.2,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+    ellipse(cx,hy+hr*1.08,hr*.92,hr*.78,fur);
+    // paws
+    ellipse(cx-hr*.56,hy+hr*1.55,hr*.34,hr*.22,cream);
+    ellipse(cx+hr*.56,hy+hr*1.55,hr*.34,hr*.22,cream);
+    // floppy ears with inner warm shadow
+    ellipse(cx-hr*.94,hy-hr*.23,hr*.31,hr*.68,'#bd8d68',.27);
+    ellipse(cx+hr*.94,hy-hr*.23,hr*.31,hr*.68,'#bd8d68',-.27);
+    ellipse(cx-hr*.91,hy-hr*.2,hr*.17,hr*.48,'#d8ae8b',.27);
+    ellipse(cx+hr*.91,hy-hr*.2,hr*.17,hr*.48,'#d8ae8b',-.27);
+    // head and muzzle
+    ctx.save(); ctx.shadowColor='#8d664322'; ctx.shadowBlur=22; circle(cx,hy,hr,fur); ctx.restore();
+    ellipse(cx,hy+hr*.38,hr*.58,hr*.42,cream);
+    // eyes, nose, smile
+    const blink=Math.sin(t/1800)>0.985?.12:1;
+    ellipse(cx-hr*.34,hy-hr*.08,hr*.075,hr*.105*blink,'#392d28');
+    ellipse(cx+hr*.34,hy-hr*.08,hr*.075,hr*.105*blink,'#392d28');
+    circle(cx-hr*.36,hy-hr*.115,hr*.022,'#fff'); circle(cx+hr*.32,hy-hr*.115,hr*.022,'#fff');
+    ellipse(cx,hy+hr*.28,hr*.105,hr*.075,'#4a3932');
+    ctx.strokeStyle='#76584a';ctx.lineWidth=Math.max(1.5,hr*.018);ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(cx,hy+hr*.34);ctx.quadraticCurveTo(cx-hr*.02,hy+hr*.52,cx-hr*.19,hy+hr*.45);
+    ctx.moveTo(cx,hy+hr*.34);ctx.quadraticCurveTo(cx+hr*.02,hy+hr*.52,cx+hr*.19,hy+hr*.45);ctx.stroke();
+    ctx.fillStyle='#e9a49a66';circle(cx-hr*.59,hy+hr*.27,hr*.13);circle(cx+hr*.59,hy+hr*.27,hr*.13);
+    // collar and little bell
+    ctx.strokeStyle='#a96e67';ctx.lineWidth=hr*.12;ctx.beginPath();ctx.arc(cx,hy+hr*.73,hr*.57,.18*Math.PI,.82*Math.PI);ctx.stroke();
+    circle(cx,hy+hr*.95,hr*.09,'#d9b66f');circle(cx,hy+hr*.93,hr*.025,'#fff2c9');
+    // draggable party hat, gently floating
+    const hatY=hy-hr*.8-lift*hr*2.4, tilt=lift*.5+Math.sin(t/900)*.025;
+    ctx.save();ctx.translate(cx,hatY);ctx.rotate(-tilt);
+    const hat=ctx.createLinearGradient(-hr*.5,0,hr*.5,0);hat.addColorStop(0,'#a9789b');hat.addColorStop(.5,'#d9a7b9');hat.addColorStop(1,'#926b91');
+    ctx.fillStyle=hat;ctx.beginPath();ctx.moveTo(0,-hr*.95);ctx.quadraticCurveTo(-hr*.08,-hr*.8,-hr*.57,hr*.08);ctx.quadraticCurveTo(0,hr*.2,hr*.57,hr*.08);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#f2dfb5';ctx.fillRect(-hr*.62,hr*.06,hr*1.24,hr*.13);
+    ctx.fillStyle='#fff2c7';circle(0,-hr*.97,hr*.12);ctx.restore();
+    // floating tiny sparkles
+    ctx.globalAlpha=.55;ctx.fillStyle='#b48d68';
+    for(let i=0;i<5;i++){const x=cx+Math.cos(t/1500+i*1.25)*hr*1.55,y=hy-hr*.8+Math.sin(t/1200+i*1.7)*hr*.8;ctx.fillRect(x-1,y-1,2,2);}
+    ctx.globalAlpha=1;
     if(!opened) requestAnimationFrame(draw);
   }
   function nearHat(x,y){ const cx=W/2, hy=H*0.42, hr=Math.min(W,H)*0.24, hatY=hy-hr*0.8-lift*hr*2.4; return Math.hypot(x-cx,y-hatY)<hr*1.1; }
