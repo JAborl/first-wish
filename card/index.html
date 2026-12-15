@@ -197,7 +197,7 @@
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
   ]});
-  TEMPLATES.push({id:'ferris-v6',name:'回忆摩天轮 · 书本版 V7',play:'轮架固定在左页中央，右页竖起与轮面平行。点按开合，运动时有音乐。',fields:[
+  TEMPLATES.push({id:'ferris-v6',name:'回忆摩天轮 · 原花边版 V8',play:'保留原花边；纸脚固定在左页，轮架顺着折线收起。点按开合，运动时有音乐。',fields:[
     {k:'name',type:'text',label:'写给谁',max:12,required:true},
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
@@ -216,7 +216,7 @@
   });
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris'),id:'ferris-canvas',name:'回忆摩天轮 · Canvas 版',play:'点按打开折纸，旋转摩天轮或拖动查看；可将照片放入吊舱。'});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
-  const previewUrl=id=>`/${id}/?preview${id==='ferris-v5'?'&rev=music1':id==='ferris-v6'?'&rev=anchor1':''}`;
+  const previewUrl=id=>`/${id}/?preview${id==='ferris-v5'?'&rev=music1':id==='ferris-v6'?'&rev=lace8':''}`;
   const listedTemplates=TEMPLATES.filter(t=>!wheels.includes(t.id));
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张

@@ -1,5 +1,5 @@
 import { createMotionMusic } from '/lib/motion-music.js?v=1';
-import { readFerrisGLB, makeOrbit } from './model.js';
+import { readFerrisGLB, makeOrbit } from './model.js?v=lace8';
 
 const el=id=>document.getElementById(id);
 const stage=el('stage'), poster=el('poster'),film=el('film'),loop=el('loop'),status=el('status');
@@ -68,7 +68,7 @@ function finishVideo(open){
     if(film.readyState)film.currentTime=to;
     view('open');
     if(!reduce.matches){
-      if(!loop.getAttribute('src'))loop.src='./spin-loop.mp4?v=anchor1';
+      if(!loop.getAttribute('src'))loop.src='./spin-loop.mp4?v=lace8';
       safePlay(loop,()=>{});
     }
   }else{
@@ -90,7 +90,7 @@ function videoMode(){
   if(mode==='video')return;
   mode='video';stage.dataset.mode='video';stage.removeAttribute('aria-busy');
   renderer?.domElement.remove();
-  film.src='./motion.mp4?v=anchor1';
+  film.src='./motion.mp4?v=lace8';
   if(phase!=='closed')view('closed');
   film.addEventListener('loadeddata',()=>{
     if(phase==='closed'&&!wantOpen){poster.hidden=false;return;}
@@ -146,7 +146,7 @@ async function init(){
     for(const [x,y,z,intensity] of [[-5,10,5,1.95],[5,5,-4,.8]]){
       const l=new T.DirectionalLight(0xfff8e8,intensity);l.position.set(x,y,z);scene.add(l);
     }
-    const response=await fetch('./model.glbpack?v=anchor1');
+    const response=await fetch('./model.glbpack?v=lace8');
     if(!response.ok||!response.body)throw Error('model unavailable');
     const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     const gltf=readFerrisGLB(T,bytes);
