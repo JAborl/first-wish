@@ -185,6 +185,25 @@
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
   ]});
+  const wheels=['paperfold','paperwheel'];
+  wheels.forEach((id,i)=>TEMPLATES.push({id,name:['白金纸雕 · 立起','白金纸雕 · 环游'][i],play:'拖动滑块翻开，切换纸雕款式',fields:[
+    {k:'photos',type:'album',count:1,label:'替换纸雕图（可选，推荐白底）'},
+    {k:'name',type:'text',label:'写给谁',max:12,required:true},
+    {k:'blessing',type:'long',label:'生日寄语',max:80},
+    {k:'from',type:'text',label:'署名',max:12}
+  ]}));
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.source!==target()?.contentWindow||!wheels.includes(tpl.id))return;
+    const d=e.data;
+    if(d?.type==='wheel-mode'&&wheels.includes(d.id)) {
+      vals[d.id]??={...vals[tpl.id],photos:[],style:undefined};
+      choose(TEMPLATES.find(t=>t.id===d.id));
+    }
+    if(d?.type==='wheel-art'&&[22,23].includes(d.style)){
+      Object.assign(vals[tpl.id],{style:d.style,photos:d.photo?[d.photo]:[]});
+      renderFields();
+    }
+  });
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张
   const target = () => pending || frame;
@@ -445,6 +464,7 @@
     }
     $('go').disabled = true; setStatus('正在加密并上传…');
     try {
+      if(wheels.includes(tpl.id))data.style=v.style;
       const current=tpl; const link = await CardCrypto.upload(data, current.id);
       links[current.id] = link; view[current.id] = 'result'; if(current!==tpl){renderTabs();return} showPanel(); renderTabs();
       setStatus('');
@@ -470,7 +490,7 @@
     scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  choose(TEMPLATES[0]);
+  choose(TEMPLATES.find(t=>t.id===new URLSearchParams(location.search).get('tpl'))||TEMPLATES[0]);
 })();
 </script>
 </body>
