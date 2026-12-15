@@ -14,3 +14,16 @@
 #stage img{max-width:90%;max-height:95%;object-fit:contain}
 @media(max-height:450px){.atelier .display{font-size:20px}}
 #zoom span{width:85%;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:24%;overflow:auto}#action:disabled{opacity:.7}
+
+
+.atelier.instant .caption{height:64px;flex:none}
+.atelier.instant #stage:before{bottom:8%}
+.atelier.butterfly{--light:#fff6e5;--deep:#ecbba7;--ink:#73233c}
+.atelier.carousel{--light:#fff8de;--deep:#81b4b0;--ink:#124842}
+.atelier.capsule{--light:#fff0bd;--deep:#e1a161}
+.atelier.ferris{--light:#314578;--deep:#090d28}
+.atelier #stage{isolation:isolate}
+.atelier #stage canvas{left:0;top:0}
+.atelier.instant #note{font-size:14px;line-height:1.45}
+.atelier .keepsake:after{content:"";position:absolute;inset:5px;border:1px solid currentColor;opacity:.13;border-radius:13px;pointer-events:none}
+
