@@ -5,7 +5,7 @@ try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{import('/lib
 document.body.classList.add('player');
 document.querySelector('main').innerHTML=`<header>STEREO　/　33⅓</header><h1>Birthday Records</h1><div id="who"></div>
 <div id="stage"></div><section><div id="note"></div><div id="by"></div></section>
-<footer><button id="lid">合上箱盖</button><button id="play">▶　落针播放</button></footer>`;
+<footer><button id="play">打开并播放</button></footer>`;
 const reset=document.querySelector('aside button:last-child');
 if(reset){reset.removeAttribute('style');reset.id='reset';document.querySelector('footer').append(reset)}
 const stage=$('stage');stage.append(renderer.domElement);
@@ -57,12 +57,12 @@ for(const x of [-.39,0,.39]){
 }
 const lamp=mat(0xffc461);disc(deck,lamp,.04,.04,0,-.127,1.77);
 // A hinged lid with a cavity for the platter and raised arm
-const hinge=group(deck,0,.035,-1.76);
-box(hinge,green,4.64,3.52,.135,0,1.76,-.565);
-box(hinge,cream,4.4,3.28,.035,0,1.76,-.482);
+const hinge=group(deck,0,.003,-1.76);
+box(hinge,green,4.64,3.52,.135,0,1.76,-.599);
+box(hinge,cream,4.4,3.28,.035,0,1.76,-.514);
 for(const side of [-1,1]){
- box(hinge,green,.115,3.52,.53,side*2.26,1.76,-.265);
- box(hinge,green,4.45,.112,.53,0,1.76+side*1.7,-.265);
+ box(hinge,green,.115,3.52,.53,side*2.2625,1.76,-.265);
+ box(hinge,green,4.41,.112,.53,0,1.76+side*1.704,-.265);
  cylinder(deck,gold,.086,.57,side*1.47,.03,-1.76).rotation.z=pi/2
 }
 box(hinge,gold,.74,.085,.27,0,3.55,-.24);
@@ -70,8 +70,8 @@ const logo=texture((g,w,h)=>{
  g.fillStyle='#ffd880';g.font='italic 90px Georgia';g.textAlign='center';g.fillText('Birthday Records',w/2,123);
  g.font='22px Georgia';g.fillText('H I G H   F I D E L I T Y     ✦     3 3 ⅓',w/2,190)
 },780,230);
-const outside=print(hinge,3.51,1.04,0,1.76,-.638,logo);outside.rotation.x=pi;
-const panel=print(hinge,4.31,3.19,0,1.76,-.457,null);
+const outside=print(hinge,3.51,1.04,0,1.76,-.67,logo);outside.rotation.x=pi;
+const panel=print(hinge,4.31,3.19,0,1.76,-.493,null);
 function artwork(data,img){
  const map=texture((g,w,h)=>{
   g.fillStyle='#fcf1c9';g.fillRect(0,0,w,h);g.strokeStyle='#5e9cab';g.lineWidth=2;
@@ -116,22 +116,19 @@ box(arm,blue,.22,.14,.4,0,0,1.82);
 cylinder(arm,gold,.023,.1,0,-.098,1.88);
 cylinder(arm,blue,.17,.104,0,.043,0);
 for(let i=0;i<3;i++)cylinder(deck,i===0?blue:gold,.072,.04,1.45+i*.24,.05,1.36);
-let open=true,playing=false,lift=0,spin=0,theta=0,reach=0,dt=0,prev=0,dirty=true,visible=true;
-let pitch=.44,yaw=-.39,drag=null,noteAt=0,index=0;
+let open=false,playing=false,lift=0,spin=0,theta=0,reach=0,dt=0,prev=0,dirty=true,visible=true;
+let pitch=.49,yaw=0,drag=null,noteAt=0,index=0;
 const tune=[0,0,2,0,5,4,null,0,0,2,0,7,5,null,0,0,12,9,5,4,2,null,10,10,9,5,7,5,null,null];
-function controlsUI(){
- $('lid').textContent=open?'合上箱盖':'打开箱盖';
- $('play').textContent=playing?'Ⅱ　暂停':'▶　落针播放';$('play').classList.toggle('active',playing);
- dirty=true
+function setOpen(next){
+ open=playing=next;index=0;noteAt=0;dirty=true;
+ if(open)cardTone(523,0,.16);
+ else window.stopCardAudio?.();
+ $('play').textContent=open?'合上并停止':'打开并播放';
+ $('play').classList.toggle('active',open);
 }
-function toggle(){
- if(!open)open=true;
- playing=!playing;noteAt=0;
- if(index===tune.length)index=0;
- controlsUI()
-}
+function toggle(){setOpen(!open)}
 $('play').onclick=toggle;
-$('lid').onclick=()=>{open=!open;playing=false;index=0;controlsUI()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setOpen(false)});
 const ease=(v,target,rate)=>v+Math.sign(target-v)*Math.min(Math.abs(target-v),dt*rate);
 function frame(now){
  requestAnimationFrame(frame);
@@ -139,9 +136,9 @@ function frame(now){
  dt=Math.min(.1,(now-prev)/1000);prev=now;
  lift=ease(lift,open||reach>0?1:0,1.25);
  const eased=lift*lift*(3-2*lift);
- hinge.rotation.x=pi/2-eased*1.86;
- deck.position.y=.13-eased*1.52;
- root.rotation.set(pitch+.23*(1-eased),yaw,0);
+ hinge.rotation.x=pi/2-eased*1.72;
+ deck.position.y= .13-eased*1.54;
+ root.rotation.set(pitch+.28*(1-eased),yaw,0);
  reach=ease(reach,playing&&lift>.96?1:0,1.68);
  arm.rotation.y=-.57*Math.min(1,reach*1.25);
  arm.rotation.x=-.052*Math.sin(pi*reach);
@@ -152,7 +149,7 @@ function frame(now){
  if(playing&&reach===1&&now>=noteAt){
   const n=tune[index++];if(n!==null){cardTone(330*2**(n/12),0,.48);cardTone(165*2**(n/12),.03,.36)}
   noteAt=now+245;
-  if(index===tune.length){playing=false;controlsUI()}
+  if(index===tune.length)index=0;
  }
  stage.dataset.angle=[pitch,yaw].join(',');stage.dataset.lid=lift;stage.dataset.needle=reach;
  renderer.render(scene,cam);dirty=false
@@ -164,8 +161,8 @@ function resize(){
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);dirty=true
 }
 new ResizeObserver(resize).observe(stage);
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(stage);
-window.resetCard=()=>{pitch=.44;yaw=-.39;dirty=true};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible&&open)setOpen(false);dirty=true}).observe(stage);
+window.resetCard=()=>{pitch=.49;yaw=0;dirty=true};
 stage.onpointerdown=e=>{if(!e.isPrimary||e.button)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};stage.setPointerCapture(e.pointerId)};
 stage.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return;
@@ -173,7 +170,7 @@ stage.onpointermove=e=>{
  if(!drag.moved&&Math.hypot(x,y)<6)return;
  drag.moved=true;yaw=drag.yaw+x*2*pi/(stage.clientWidth*.83);pitch=drag.pitch+y*2*pi/(stage.clientHeight*.83);dirty=true
 };
-stage.onpointerup=e=>{if(drag&&drag.id===e.pointerId&&!drag.moved){if(!open)$('lid').click();else toggle()}drag=null};
+stage.onpointerup=e=>{if(drag&&drag.id===e.pointerId&&!drag.moved){toggle()}drag=null};
 stage.onlostpointercapture=stage.onpointercancel=()=>drag=null;
 let version=0;
 function apply(d){
