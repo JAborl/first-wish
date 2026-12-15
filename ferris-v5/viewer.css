@@ -2,12 +2,15 @@
 *{box-sizing:border-box}body{margin:0;text-align:center}main{width:min(100%,760px);margin:auto;padding:17px 16px 12px}
 header span{letter-spacing:.15em;font:700 10px ui-monospace,monospace}
 h1{margin:5px 0 2px;font:italic clamp(28px,6vw,44px) Georgia,serif;color:#634a23}p{margin:6px 0}
-#stage{position:relative;width:100%;height:clamp(220px,60vw,430px);height:clamp(210px,calc(100svh - 190px),430px);isolation:isolate;overflow:hidden;background:#eeebe4;border:1px solid #e5dfd3;border-radius:15px;margin:10px 0}
+#stage{position:relative;width:100%;height:clamp(220px,60vw,430px);height:clamp(210px,calc(100svh - 162px),470px);isolation:isolate;overflow:hidden;background:#eeebe4;border:1px solid #e5dfd3;border-radius:15px;margin:10px 0}
 #stage img,#stage video,#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 #stage [hidden], [hidden]{display:none!important}#stage canvas{touch-action:none}#wish{white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:11px 0}
-button{border:1px solid #b49c6e;background:#fffdf8;color:#46381f;border-radius:99px;min-height:38px;padding:6px 13px;font:inherit;cursor:pointer}
-button:first-child{background:#67532e;color:white;border-color:#67532e}button:disabled{opacity:.45;cursor:default}
-button:focus-visible{outline:2px solid #604513;outline-offset:2px}#status{font-size:12px;color:#6c624f;min-height:1.25em}
+#stage{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+#stage:focus-visible{outline:2px solid #7b6137;outline-offset:3px}
+#stage:active{cursor:grabbing}
+#stage img,#stage video{object-fit:contain}
+#status{font-size:12px;color:#6c624f;min-height:1.25em;margin:8px 0}
 .cu-notice{margin:10px auto;padding:8px;color:#6b3722}
-@media (max-width:380px){main{padding-inline:9px}.actions{gap:5px}button{padding-inline:10px}}
+@media (max-width:380px){main{padding-inline:9px}}
+
+@media(max-width:520px){#stage{max-height:min(410px,114vw)}}
