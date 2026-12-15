@@ -1,3 +1,5 @@
+import { readFerrisGLB, makeOrbit } from './model.js';
+
 const el=id=>document.getElementById(id);
 const stage=el('stage'), poster=el('poster'),film=el('film');
 const flip=el('flip'),spin=el('spin'),reset=el('reset'),status=el('status');
@@ -102,13 +104,8 @@ function webglAvailable(){
 async function init(){
   if(!webglAvailable()||!window.DecompressionStream)return videoMode();
   try{
-    const [{default: T0},OT,GL]=await Promise.all([
-      import('three').then(x=>({default:x})),
-      import('three/addons/controls/OrbitControls.js'),
-      import('three/addons/loaders/GLTFLoader.js')
-    ]);
-    if(mode!=='loading')return;
-    const T=T0;
+    const T=window.THREE;
+    if(!T)throw Error('Three.js unavailable');
     renderer=new T.WebGLRenderer({antialias:true,alpha:false});
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
     renderer.domElement.setAttribute('aria-label','拖动旋转摩天轮视角');
@@ -116,9 +113,7 @@ async function init(){
     scene=new T.Scene();scene.background=new T.Color(0xeeebe4);
     camera=new T.PerspectiveCamera(35,1,.1,100);
     camera.position.set(8,10,19);
-    orbit=new OT.OrbitControls(camera,renderer.domElement);
-    orbit.target.set(0,1.4,.0);orbit.enablePan=false;orbit.enableDamping=true;
-    orbit.minDistance=8;orbit.maxDistance=38;orbit.maxPolarAngle=Math.PI/2+.08;orbit.update();orbit.saveState();
+    orbit=makeOrbit(T,camera,renderer.domElement,new T.Vector3(0,1.4,0));
     scene.add(new T.HemisphereLight(0xfff9ee,0x9d967f,2.3));
     for(const [x,y,z,intensity] of [[-5,10,5,2.3],[5,5,-4,.9]]){
       const l=new T.DirectionalLight(0xfff8e8,intensity);l.position.set(x,y,z);scene.add(l);
@@ -126,7 +121,7 @@ async function init(){
     const response=await fetch('./model.glbpack');
     if(!response.ok||!response.body)throw Error('model unavailable');
     const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    const gltf=await new GL.GLTFLoader().parseAsync(bytes,location.href);
+    const gltf=readFerrisGLB(T,bytes);
     if(mode!=='loading')return;
     if(!gltf.animations.length)throw Error('animation unavailable');
     scene.add(gltf.scene);
@@ -141,7 +136,7 @@ async function init(){
     };
     stage.append(renderer.domElement);size();new ResizeObserver(size).observe(stage);
     poster.hidden=true;mode='3d';stage.dataset.mode=mode;
-    status.textContent='拖动查看侧面，上下滑动或双指缩放。';
+    status.textContent='拖动查看侧面，滚轮或双指缩放。';
     update();if(desired!==null&&desired!==(pose==='open'))start(desired);
   }catch{if(mode==='loading')videoMode();}
 }
