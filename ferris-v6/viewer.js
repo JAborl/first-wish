@@ -1,9 +1,11 @@
+import { createMotionMusic } from '/lib/motion-music.js?v=1';
 import { readFerrisGLB, makeOrbit } from './model.js';
 
 const el=id=>document.getElementById(id);
 const stage=el('stage'), poster=el('poster'),film=el('film'),loop=el('loop'),status=el('status');
 const from=6/24, to=54/24, closeFrom=115/24, closeTo=161/24;
 const period=20;
+const music=createMotionMusic(stage,el('music-toggle'));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let mode='loading', phase='closed', wantOpen=false, clipTime=from, angle=0,last=0;
 let renderer,scene,camera,orbit,mixer,action,rotors=[],turn;
@@ -42,17 +44,17 @@ stage.addEventListener('pointermove',e=>{
 stage.addEventListener('pointerup',e=>{
   const start=pointers.get(e.pointerId);if(!start)return;
   const tap=!moved&&pointers.size===1&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<=8;
-  pointers.delete(e.pointerId);if(tap)requestOpen(!wantOpen);
+  pointers.delete(e.pointerId);if(tap){music.arm();requestOpen(!wantOpen);}
 });
 for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{
   if(pointers.delete(e.pointerId))moved=true;
 });
 stage.addEventListener('keydown',e=>{
   if(e.repeat||!['Enter',' '].includes(e.key))return;
-  e.preventDefault();requestOpen(!wantOpen);
+  e.preventDefault();music.arm();requestOpen(!wantOpen);
 });
 stage.addEventListener('click',e=>{
-  if(e.detail===0&&!e.pointerType)requestOpen(!wantOpen);
+  if(e.detail===0&&!e.pointerType){music.arm();requestOpen(!wantOpen);}
 });
 function showFilm(node){
   poster.hidden=true;film.hidden=node!==film;loop.hidden=node!==loop;
@@ -66,7 +68,7 @@ function finishVideo(open){
     if(film.readyState)film.currentTime=to;
     view('open');
     if(!reduce.matches){
-      if(!loop.getAttribute('src'))loop.src='./spin-loop.mp4';
+      if(!loop.getAttribute('src'))loop.src='./spin-loop.mp4?v=anchor1';
       safePlay(loop,()=>{});
     }
   }else{
@@ -88,7 +90,7 @@ function videoMode(){
   if(mode==='video')return;
   mode='video';stage.dataset.mode='video';stage.removeAttribute('aria-busy');
   renderer?.domElement.remove();
-  film.src='./motion.mp4';
+  film.src='./motion.mp4?v=anchor1';
   if(phase!=='closed')view('closed');
   film.addEventListener('loadeddata',()=>{
     if(phase==='closed'&&!wantOpen){poster.hidden=false;return;}
@@ -119,6 +121,8 @@ function tick(now){
     if(phase==='opening'&&film.currentTime>=to)finishVideo(true);
     if(phase==='closing'&&film.currentTime>=closeTo-.025)finishVideo(false);
   }
+  const moving=mode==='3d' ? phase==='opening'||phase==='closing'||(phase==='open'&&wantOpen&&!reduce.matches) : mode==='video'&&(!film.paused||!loop.paused);
+  music.setMotion(moving);
   requestAnimationFrame(tick);
 }
 function webglAvailable(){
@@ -142,7 +146,7 @@ async function init(){
     for(const [x,y,z,intensity] of [[-5,10,5,1.95],[5,5,-4,.8]]){
       const l=new T.DirectionalLight(0xfff8e8,intensity);l.position.set(x,y,z);scene.add(l);
     }
-    const response=await fetch('./model.glbpack');
+    const response=await fetch('./model.glbpack?v=anchor1');
     if(!response.ok||!response.body)throw Error('model unavailable');
     const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     const gltf=readFerrisGLB(T,bytes);

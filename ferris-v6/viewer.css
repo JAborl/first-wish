@@ -14,3 +14,7 @@ h1{margin:5px 0 2px;font:italic clamp(28px,6vw,44px) Georgia,serif;color:#634a23
 @media (max-width:380px){main{padding-inline:9px}}
 
 @media(max-width:520px){#stage{max-height:min(410px,114vw)}}
+
+.card-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#music-toggle{font:inherit;font-size:11px;color:#615842;background:none;border:1px solid #cfc5ad;border-radius:30px;padding:4px 8px;cursor:pointer}
+#music-toggle:focus-visible{outline:2px solid #6c5027;outline-offset:2px}
