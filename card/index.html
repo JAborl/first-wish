@@ -171,6 +171,20 @@
     {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用这张卡的专属祝福'},
     {k:'from',type:'text',label:'署名',max:12}
   ]});
+  for(const [id,name,count,play] of [
+    ['instant','拍立得时光机',5,'按快门，让照片逐张显影'],
+    ['butterfly','蝴蝶爆炸礼盒',4,'打开礼盒放飞蝴蝶，点照片放大'],
+    ['ferris','回忆摩天轮',6,'拨动座舱，转一圈看烟花，轻点照片放大'],
+    ['capsule','幸运扭蛋机',1,'转动旋钮，轻点扭蛋揭晓奖品'],
+    ['carousel','水晶旋转木马',1,'轻点启动八音盒，再点暂停']
+  ]) TEMPLATES.push({id,name,play:play+'，拖动可旋转视角',fields:[
+    {k:'photos',type:'album',count,label:'照片（选填，最多 '+count+' 张）'},
+    {k:'name',type:'text',label:'写给谁',max:12,required:true},
+    ...(id==='ferris'?[{k:'memories',type:'long',label:'照片回忆（按顺序每行一句）',max:240,ph:'第一次见面\n一起看海的那天'}]:[]),
+    ...(id==='capsule'?[{k:'prizes',type:'long',label:'奖品（每行一个，随机抽取）',max:160,ph:'一顿大餐\n一次电影约会\n一个拥抱'}]:[]),
+    {k:'blessing',type:'long',label:'生日寄语',max:80,ph:'留空使用专属祝福'},
+    {k:'from',type:'text',label:'署名',max:12}
+  ]});
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张
   const target = () => pending || frame;
@@ -289,7 +303,28 @@
     tpl.fields.forEach((f, fi) => {
       const no = `<span class="idx">${String(fi + 1).padStart(2, '0')}</span>`;
       const wrap = document.createElement('div'); wrap.className = 'field';
-      if (f.type === 'photo'){
+      if(f.type==='album'){
+        const t=tpl,items=v.photos||=[];
+        wrap.innerHTML='<div class="label"><span>'+no+f.label+'</span></div><div class="pick" style="flex-wrap:wrap"></div>';
+        const row=wrap.lastChild;
+        items.forEach((src,i)=>{
+          const b=document.createElement('button');b.type='button';b.textContent='×';b.title='移除照片 '+(i+1);
+          b.style.cssText='border:0;border-radius:9px;width:58px;height:64px;text-align:right;padding:0 4px 36px;color:white;font-size:20px;text-shadow:0 1px 4px black;cursor:pointer;background:center/cover url('+src+')';
+          b.onclick=()=>{items.splice(i,1);renderFields();send()};row.append(b)
+        });
+        if(items.length<f.count){
+          const add=document.createElement('button'),input=document.createElement('input');
+          input.type='file';input.accept='image/*';input.multiple=f.count>1;input.hidden=true;
+          add.className='btn-ghost';add.textContent='＋ 选照片';add.onclick=()=>input.click();
+          input.onchange=async()=>{
+            const files=Array.from(input.files).slice(0,f.count-items.length);
+            processing++;$('go').disabled=add.disabled=true;
+            try{for(const file of files)items.push(await preparePhoto(file,1));if(t===tpl)setStatus('')}
+            catch{if(t===tpl)setStatus('照片读取失败，请换一张重试',true)}
+            finally{if(!--processing)$('go').disabled=false;if(t===tpl){renderFields();send()}}
+          };row.append(add,input)
+        }
+      }else if (f.type === 'photo'){
         wrap.innerHTML = `<div class="label"><span>${no}${f.label}</span></div>
           <div class="pick"><div class="thumb"></div><button class="btn-ghost">${v.photo ? '换一张' : '选一张照片'}</button></div>` +
           (f.cutout ? `<label class="opt"><input type="checkbox"> 自动抠出照片里的人，描一圈白边</label>` : '');
@@ -405,7 +440,7 @@
     }
     const data = { v: 1, tpl: tpl.id };
     for (const f of tpl.fields){
-      data[f.k] = f.type === 'photo' ? v[f.k] : (v[f.k] || '').trim();
+      data[f.k] = f.type==='album' ? (v.photos||[]) : f.type === 'photo' ? v[f.k] : (v[f.k] || '').trim();
       if (f.type === 'photo' && f.cutout){ data.cutout = !!v.cutout; data.hat = v.hat || null; }
     }
     $('go').disabled = true; setStatus('正在加密并上传…');

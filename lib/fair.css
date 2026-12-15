@@ -1,0 +1,16 @@
+.atelier.instant{--light:#ffefc6;--deep:#edaf86;--ink:#722a1b}
+.atelier.butterfly{--light:#fff1ef;--deep:#e1acd1;--ink:#812355}
+.atelier.ferris{--light:#344a88;--deep:#090c29;--ink:#ffdfa0}
+.atelier.capsule{--light:#ffebad;--deep:#ed8757;--ink:#692231}
+.atelier.carousel{--light:#fffbeb;--deep:#91c8ca;--ink:#155365}
+#stage{overflow:hidden}#stage canvas{touch-action:none}
+.atelier .display{font-size:min(10vw,5.5dvh,48px)}
+.atelier.ferris #stage{background:radial-gradient(circle,#ffe8b687 .8px,transparent 1px) 0 0/53px 67px,radial-gradient(circle,#fff9 .6px,transparent 1px) 11px 19px/73px 81px}
+.atelier nav{align-items:center}
+#zoom{position:absolute;inset:0;z-index:4;border:0;background:#181228bb;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+#zoom[hidden]{display:none}#zoom img{width:min(76vw,56vh,440px);border:10px solid white;border-bottom-width:36px;transform:rotate(-4deg);box-shadow:0 12px 28px #0004}
+.atelier #note{font-size:14px}
+.atelier .spark{z-index:3}
+#stage img{max-width:90%;max-height:95%;object-fit:contain}
+@media(max-height:450px){.atelier .display{font-size:20px}}
+#zoom span{width:85%;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:24%;overflow:auto}#action:disabled{opacity:.7}
