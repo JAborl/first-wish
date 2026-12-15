@@ -27,3 +27,4 @@
 .atelier.instant #note{font-size:14px;line-height:1.45}
 .atelier .keepsake:after{content:"";position:absolute;inset:5px;border:1px solid currentColor;opacity:.13;border-radius:13px;pointer-events:none}
 
+.atelier.ferris{--light:#fff;--deep:#ede9e0;--ink:#655027}.atelier.ferris #stage{background:none}.atelier.ferris #stage:before{display:none}
