@@ -214,6 +214,8 @@
       renderFields();
     }
   });
+  // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
+  const listedTemplates=TEMPLATES.filter(t=>!wheels.includes(t.id));
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张
   const target = () => pending || frame;
@@ -285,7 +287,7 @@
     }
     if (!prefetched && !navigator.connection?.saveData){   // 第一张显示出来后，把其他贺卡提前下载好，之后切换更快
       prefetched = true;
-      for (const t of TEMPLATES){
+      for (const t of listedTemplates){
         if(t===tpl)continue; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `/${t.id}/?preview`;
         document.head.append(l);
       }
@@ -300,7 +302,7 @@
   /* ---------- 切换模板 ---------- */
   function renderTabs(){
     $('tpls').innerHTML = '';
-    for (const t of TEMPLATES){
+    for (const t of listedTemplates){
       const b = document.createElement('button');
       b.className = 'tpl' + (t === tpl ? ' on' : '') + (links[t.id] ? ' done' : '');
       b.innerHTML = `<i>${String(TEMPLATES.indexOf(t) + 1).padStart(2, '0')}</i>`; b.append(t.name);
@@ -440,7 +442,7 @@
     const f = e.target.files[0]; if (!f) return;
     try {
       photoFile = f;
-      for (const t of TEMPLATES) if (t !== tpl && vals[t.id]) delete vals[t.id].photo;   // 其他模板到时候重新处理
+      for (const t of listedTemplates) if (t !== tpl && vals[t.id]) delete vals[t.id].photo;   // 其他模板到时候重新处理
       const t = tpl;
       await processPhoto(t);
       if (tpl !== t){ e.target.value = ''; return; }
@@ -500,7 +502,7 @@
     scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  choose(TEMPLATES.find(t=>t.id===new URLSearchParams(location.search).get('tpl'))||TEMPLATES[0]);
+  choose(listedTemplates.find(t=>t.id===new URLSearchParams(location.search).get('tpl'))||TEMPLATES[0]);
 })();
 </script>
 </body>
