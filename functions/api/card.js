@@ -3,7 +3,7 @@ export async function onRequestPost({request,env}) {
   if (!env.CARD_KV) return fail('storage_unavailable',503);
   const limit = 8 * 1024 * 1024;
   if (+request.headers.get('Content-Length') > limit) return fail('too_large',413);
-  if (!/^(popup|wish|puppy|hollow|star|bloom|orbit|vinyl|cake|shell|bouquet|turntable|gatsby)$/.test(request.headers.get('X-Card-Template'))) return fail('invalid',400);
+  if (!/^(popup|wish|puppy|hollow|star|bloom|orbit|vinyl|cake|shell|bouquet|turntable|gatsby|daisy|rose|poppy)$/.test(request.headers.get('X-Card-Template'))) return fail('invalid',400);
   const bytes = await request.arrayBuffer();
   if (bytes.byteLength > limit) return fail('too_large',413);
   if (bytes.byteLength < 29 || new Uint8Array(bytes)[0] !== 1) return fail('invalid',400);
