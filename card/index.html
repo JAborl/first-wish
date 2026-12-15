@@ -214,6 +214,7 @@
       renderFields();
     }
   });
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris'),id:'ferris-canvas',name:'回忆摩天轮 · Canvas 版',play:'点按打开折纸，旋转摩天轮或拖动查看；可将照片放入吊舱。'});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const previewUrl=id=>`/${id}/?preview${id==='ferris-v5'?'&rev=music1':id==='ferris-v6'?'&rev=anchor1':''}`;
   const listedTemplates=TEMPLATES.filter(t=>!wheels.includes(t.id));

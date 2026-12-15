@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>回忆摩天轮 · Canvas 纸雕</title>
+<link rel="stylesheet" href="/lib/keepsake.css"><link rel="stylesheet" href="/lib/fair.css"><link rel="stylesheet" href="./paper.css">
+<script defer src="/lib/card-crypto.js"></script><script defer src="/lib/card-host.js"></script><script type="module" src="./paper.js"></script>
+</head><body class="atelier ferris canvas-ferris">
+<main class="keepsake">
+ <div class="folio">26 · PAPER ART / CANVAS</div>
+ <div class="display">Grande Roue</div><h1 id="to"></h1>
+ <div id="stage"><canvas id="paper" tabindex="0" role="button" aria-label="回忆摩天轮，点按开合，拖动查看"></canvas></div>
+ <div class="caption"><div id="note" aria-live="polite"></div><div id="signature"></div></div>
+ <nav aria-label="贺卡操作"><button id="extra" hidden>看照片</button><button id="spin" hidden>旋转摩天轮</button><button id="action">打开折纸</button><button id="reset" aria-label="回正视角">回正</button><button id="music">静音</button></nav>
+ <button id="zoom" type="button" hidden aria-label="关闭回忆照片"><img alt="回忆照片"><span>轻点收起</span></button>
+</main></body></html>
