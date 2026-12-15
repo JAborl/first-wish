@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>回忆摩天轮 · 薄合版 V5</title>
+<link rel="stylesheet" href="./viewer.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<script defer src="/lib/card-crypto.js"></script><script defer src="/lib/card-host.js"></script>
+<script type="module" src="./viewer.js"></script></head>
+<body><main>
+  <header><span>24 · PAPER ART / V5</span><h1>Grande Roue</h1><p id="for">生日快乐</p></header>
+  <div id="stage" aria-label="白金纸雕摩天轮预览">
+    <img id="poster" src="./closed.png" alt="合拢的白金纸雕贺卡">
+    <video id="film" muted playsinline preload="metadata" hidden aria-label="摩天轮动画预览"></video>
+  </div>
+  <p id="wish">又陪你绕过一年，下一圈也一起吧。</p><p id="from" hidden></p>
+  <div class="actions"><button type="button" id="flip" disabled>打开折纸</button><button type="button" id="spin" disabled>转动摩天轮</button><button type="button" id="reset" disabled>回正</button></div>
+  <p role="status" id="status">正在载入纸雕…</p>
+</main></body></html>
