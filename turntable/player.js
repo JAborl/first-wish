@@ -35,14 +35,17 @@ const shadow=texture((g,w)=>{
 print(deck,6.7,5.1,.14,-.94,.1,shadow).rotation.x=-pi/2;
 // Cabinet and recessed cream deck
 box(deck,green,4.64,.77,3.52,0,-.385,0);
-box(deck,forest,4.56,.08,3.46,0,-.79,0);
+box(deck,forest,4.64,.08,3.52,0,-.79,0);
 box(deck,cream,4.44,.034,3.32,0,.007,0);
 for(const x of [-1,1]){
  for(const z of [-1,1]){
   cylinder(deck,rubber,.16,.12,x*1.97,-.87,z*1.46);
   cylinder(deck,gold,.044,.012,x*2.13,.031,z*1.57)
  }
- box(deck,gold,.065,.71,3.55,x*2.263,-.4,0);
+ for(const z of [-1.59,1.59]){
+  box(deck,gold,.018,.65,.055,x*2.321,-.385,z);
+ }
+ box(deck,forest,.018,.035,3.52,x*2.321,-.019,0);
  box(deck,blue,1.32,.47,.05,x*1.42,-.39,1.78);
 }
 const weave=texture((g,w,h)=>{
@@ -66,11 +69,29 @@ for(const side of [-1,1]){
  cylinder(deck,gold,.086,.57,side*1.47,.03,-1.76).rotation.z=pi/2
 }
 box(hinge,gold,.74,.085,.27,0,3.55,-.24);
-const logo=texture((g,w,h)=>{
- g.fillStyle='#ffd880';g.font='italic 90px Georgia';g.textAlign='center';g.fillText('Birthday Records',w/2,123);
- g.font='22px Georgia';g.fillText('H I G H   F I D E L I T Y     ✦     3 3 ⅓',w/2,190)
-},780,230);
-const outside=print(hinge,3.51,1.04,0,1.76,-.67,logo);outside.rotation.x=pi;
+const outside=print(hinge,4.3,3.14,0,1.76,-.67,null);outside.rotation.x=pi;
+function dedication(d){
+ const name=(d.name||'披萨').trim()||'披萨';
+ const line=Array.from((d.blessing||'').trim().replace(/\s+/g,' '));
+ const short=line.length&&line.length<=20?line.join(''):'愿新一岁的你，日日有欢喜';
+ const map=texture((g,w,h)=>{
+  const foil=g.createLinearGradient(0,0,w,h);
+  foil.addColorStop(0,'#efbe68');foil.addColorStop(.43,'#fff3b6');foil.addColorStop(1,'#ffd07a');
+  g.fillStyle=g.strokeStyle=foil;g.textAlign='center';g.textBaseline='middle';
+  g.lineWidth=6;g.strokeRect(22,22,w-44,h-44);
+  g.lineWidth=3;g.strokeRect(36,36,w-72,h-72);
+  function fit(text,size,y,font){
+   g.font=font(size);
+   const scale=Math.min(1,(w-144)/g.measureText(text).width);
+   g.font=font(size*scale);g.fillText(text,w/2,y);
+  }
+  fit('To  '+name,102,184,s=>'600 '+s+'px Georgia,serif');
+  fit('生日快乐',163,393,s=>'bold '+s+'px "Songti SC","SimSun",serif');
+  fit('✦   ─────    ♫    ─────   ✦',39,552,s=>s+'px Georgia,serif');
+  fit(short,71,680,s=>'600 '+s+'px serif');
+ },1120,818);
+ outside.material.map?.dispose();outside.material.map=map;outside.material.needsUpdate=true;
+}
 const panel=print(hinge,4.31,3.19,0,1.76,-.493,null);
 function artwork(data,img){
  const map=texture((g,w,h)=>{
@@ -174,7 +195,7 @@ stage.onpointerup=e=>{if(drag&&drag.id===e.pointerId&&!drag.moved){toggle()}drag
 stage.onlostpointercapture=stage.onpointercancel=()=>drag=null;
 let version=0;
 function apply(d){
- const v=++version;
+ const v=++version;dedication(d);
  $('who').textContent=(d.name||'披萨')+'，生日快乐';
  $('note').textContent=d.blessing||'今天的第一首歌，只放给你听。';
  $('by').textContent=d.from?'— '+d.from:'';
