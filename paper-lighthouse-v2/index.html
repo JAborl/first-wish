@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5ea">
+<title>海岸灯塔 · 重做对照版</title>
+<link rel="stylesheet" href="./lighthouse.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./lighthouse.js"></script>
+</head>
+<body>
+<main>
+ <header>
+  <p class="eyebrow">THE COASTAL LIGHT</p>
+  <h1 id="to">生日快乐</h1>
+ </header>
+ <div id="stage" data-revision="lp7350-rework" data-renderer="canvas-paper-3d" data-state="open" data-motion="still" data-angle="0" data-lamp="quiet">
+  <canvas id="coast" role="img" aria-label="青碧水面上立起红白条纹纸灯塔，旁边是白篱笆、两艘小船和有瀑布的绿色叠纸山崖。">红白海岸灯塔纸雕</canvas>
+  <div id="inspect" title="拖动查看纸雕侧面，轻点看封面" role="button" tabindex="0" aria-label="立体灯塔已展示，拖动可换角度，轻点或按回车看封面" aria-pressed="true"></div>
+ </div>
+ <footer>
+  <p class="hint" id="hint">拖动查看灯塔侧面，也可以点一阵微光。</p>
+  <p id="note" aria-live="polite"></p>
+  <p id="signature"></p>
+  <div class="actions">
+   <button type="button" id="glow" aria-controls="coast"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M3.6 3.6l2.1 2.1m8.6 8.6 2.1 2.1m-.1-12.7-2 2m-8.6 8.7-2 2"/></svg><span>点亮灯塔</span></button>
+   <button type="button" id="toggle" aria-controls="inspect note"><svg viewBox="0 0 23 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 3.5Q8 2 11.5 5.1Q15 2 21 3.5v12.8Q15 14.7 11.5 18 8 14.7 2 16.3Z M11.5 5v12.6m-7-9q2.6-.7 4.7.5m4.6-.3q2.4-1.15 4.6-.5"/></svg><span>看封面</span></button>
+  </div>
+ </footer>
+</main>
+</body>
+</html>
