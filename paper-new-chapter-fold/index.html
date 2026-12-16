@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ede9de">
+<title>书页新章 · 折叠版 · 生日贺卡</title>
+<link rel="stylesheet" href="./chapter.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./chapter.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A CHAPTER IN BLOOM <span>·</span> 58</p>
+    <h1>书页新章<span class="variant">折叠版</span></h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-renderer="canvas2d" data-state="closed" data-fold="0" data-paper-angle="0.00" data-bouquet="still">
+    <canvas id="books" role="button" tabindex="0" aria-expanded="false" aria-describedby="guide" aria-label="打开书页新章纸艺贺卡"></canvas>
+    <figcaption id="guide">点封面，展开书页里的雏菊。</figcaption>
+  </figure>
+  <footer>
+    <section class="postcard" aria-label="书签留言">
+      <p class="postmark">一枚书签 · 写给你</p>
+      <p id="note"></p>
+      <p id="signature"></p>
+      <svg class="stamp" viewBox="0 0 44 45" aria-hidden="true">
+        <path d="M6 12Q15 8 22 14Q29 8 38 12V34Q29 31 22 37Q15 31 6 34ZM22 14V37M10 18Q16 16 19 20M10 24Q16 23 19 26M25 20Q30 16 34 18M25 26Q30 23 34 24" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+    </section>
+    <p class="credit">设计参考：<a href="https://www.lovepop.com/products/cheers-to-a-new-chapter-birthday-pop-up-card" target="_blank" rel="noopener noreferrer">Lovepop 官方实物图</a></p>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>
