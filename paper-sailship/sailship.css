@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{--ink:#244f4e;--muted:#655a43;--gold:#997537;--serif:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;color:var(--ink);background:#f5f4ed;font-family:var(--serif)}
+body{background:radial-gradient(ellipse at 51% 41%,#fffef8,#f3f5ef 68%,#e9eee7);overflow:hidden;-webkit-font-smoothing:antialiased;display:grid;align-items:center;-webkit-tap-highlight-color:transparent}
+main{height:100%;height:100dvh;width:100%;max-width:1120px;max-height:1060px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;text-align:center;padding:max(13px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(11px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+header,footer{position:relative;min-width:0;z-index:1}
+header{padding-top:clamp(7px,2.1vh,24px)}
+.kicker{font:10px/1.4 Georgia,serif;letter-spacing:.18em;color:var(--muted)}
+h1{font-size:clamp(19px,4.5vmin,36px);font-weight:500;letter-spacing:.055em;margin:.38em auto .36em;line-height:1.37;max-width:92%;text-wrap:balance;overflow-wrap:anywhere}
+.ornament{display:flex;align-items:center;justify-content:center;gap:7px;color:#a68143}
+.ornament span{width:35px;height:1px;background:linear-gradient(90deg,#b3965a00,#b3965a)}
+.ornament span:last-child{transform:scaleX(-1)}
+button{cursor:pointer;color:inherit;border:0;background:transparent;font:13px/1.2 system-ui,sans-serif;min-width:42px;min-height:37px;padding:7px 9px;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:1px solid #9d7b42;outline-offset:-3px;border-radius:7px}
+button[aria-disabled="true"]{opacity:.57;cursor:default}
+header button{position:absolute;top:-6px;right:6px;border-radius:20px;color:#5d654f;font-size:12px;letter-spacing:.05em}
+#music:before{content:'♫';display:inline-block;margin-right:.35em;color:#947439}
+#music[aria-pressed="true"]:before{text-decoration:line-through}
+#reset{right:auto;left:6px}
+#reset:before{content:'↺';margin-right:.31em}
+#stage{position:relative;min-height:0;min-width:0}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas.drag{cursor:grabbing}
+footer{padding:0 4% clamp(2px,1.05vh,13px)}
+p{margin:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}
+#note{max-width:32em;font-size:clamp(15px,3.3vmin,24px);line-height:1.62;letter-spacing:.055em;max-height:5lh;overflow-y:auto;overscroll-behavior:contain}
+#signature{margin:.32em auto .61em;color:#796337;font-size:clamp(13px,2.55vmin,20px);letter-spacing:.07em;line-height:1.44}
+#signature:empty{margin:0}
+.actions{min-height:34px;display:flex;justify-content:center;align-items:center;gap:14px;color:#6f654f;font:12px/1.4 system-ui,sans-serif;letter-spacing:.075em}
+#wind{border:1px solid #9f885f99;border-radius:22px;min-height:31px;padding:5px 12px;font-size:12px}
+#wind:before{content:'✧';margin-right:6px}
+.cu-notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(90%,500px);background:#fffbef;color:#594932;padding:14px;text-align:center;border:1px solid #bea266;z-index:10}
+@media(max-height:575px){main{padding-block:9px}header{padding-top:3px}.ornament svg{width:16px;height:16px}h1{font-size:19px;margin:.31em auto .19em}footer{padding-bottom:0}#note{font-size:15px;line-height:1.52}#signature{font-size:13px}.actions{min-height:32px;gap:10px}}
+@media(max-aspect-ratio:4/5){main{max-height:calc(76vw + 202px)}header button{position:fixed;top:max(4px,env(safe-area-inset-top))}#note{font-size:15px;line-height:1.54}}
+@media(max-height:430px) and (min-aspect-ratio:13/10){main{grid-template-columns:58% 42%;grid-template-rows:1fr 1fr}#stage{grid-column:1;grid-row:1/span 2}header{align-self:end;padding-bottom:12px}footer{align-self:start;padding-top:3px}header button{position:fixed;top:3px}#note{font-size:14px}}
+@media(max-height:352px){#note{max-height:3lh}}
+@media(max-width:330px){.kicker{font-size:9px;letter-spacing:.12em}header button{font-size:11px;right:0}#reset{left:0}h1{font-size:18px}#wind{padding-inline:8px;font-size:11px}.actions{font-size:11px}}
+
+#wind{min-width:105px}
+#note:focus-visible{outline:1px solid #ad9563;outline-offset:2px;border-radius:2px}
+@media(max-aspect-ratio:4/5) and (min-height:490px){
+  main:has(#note.long){max-height:calc(76vw + 252px)}
+  #note.long{max-height:7lh}
+}
