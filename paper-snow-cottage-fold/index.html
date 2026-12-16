@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151f2e">
+<title>雪落小屋 · 折叠版 · 生日贺卡</title>
+<link rel="stylesheet" href="./snow.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./snow.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A LITTLE WINTER WISH <span>·</span> 61</p>
+    <h1>雪落小屋 · 折叠版</h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-renderer="canvas2d" data-state="closed" data-fold="0" data-snow="ready" data-flakes="0">
+    <canvas id="globe" role="button" tabindex="0" aria-expanded="false" aria-describedby="instructions" aria-label="打开雪落小屋贺卡"></canvas>
+    <figcaption id="guide">轻点封面，翻开冬夜里的小屋。</figcaption><p id="instructions" class="sr-only">回车或空格开合贺卡。打开后按 S 落雪，按 Escape 合上。也可以轻触或拖动小屋前的雪球落雪，点左右纸页合上。</p>
+  </figure>
+  <footer>
+    <section class="postcard" aria-label="生日留言">
+      <p class="postmark" id="postmark">冬夜来信</p>
+      <p id="note"></p>
+      <p id="signature"></p>
+      <svg class="stamp" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4V44M7 14L41 34M7 34L41 14M19 10L24 16L29 10M19 38L24 32L29 38M9 20L17 18L16 10M32 38L31 30L39 28M9 28L17 30L16 38M32 10L31 18L39 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>
