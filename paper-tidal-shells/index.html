@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9eee6">
+<title>潮汐拾贝 · 生日贺卡</title>
+<link rel="stylesheet" href="./tide.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./tide.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A LETTER FROM THE TIDE <span>·</span> 34</p>
+    <h1>潮汐拾贝</h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-renderer="canvas2d" data-state="high" data-tide="0">
+    <canvas id="surf" tabindex="0" role="slider" aria-label="潮水退去程度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="涨潮" aria-describedby="guide"></canvas>
+    <figcaption id="guide">把潮水往上或往左拨，看看沙滩留下了什么。</figcaption>
+  </figure>
+  <footer>
+    <section class="postcard" aria-label="生日留言">
+      <p class="postmark" id="postmark">岸边留言</p>
+      <p id="note"></p>
+      <p id="signature"></p>
+      <svg class="stamp" viewBox="0 0 52 43" aria-hidden="true">
+        <path d="M7 35C2 30 2 22 7 19C5 12 10 7 16 8C19 3 24 3 26 5C31 2 37 5 38 9C45 8 51 16 46 22C52 28 46 34 41 35L30 40H21Z" fill="none" stroke="currentColor" stroke-width="1.15"/>
+        <path d="M7 28L25 36M9 19L25 36M14 11L25 36M22 6L25 36M31 6L25 36M40 12L25 36M45 22L25 36M44 30L25 36" fill="none" stroke="currentColor" stroke-width=".95"/>
+      </svg>
+    </section>
+    <button type="button" id="tide"><span class="glyph" aria-hidden="true">↖</span><span id="cta">退潮寻宝</span></button>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>
