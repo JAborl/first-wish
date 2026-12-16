@@ -222,10 +222,12 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-peacock',name:'孔雀展屏',play:'左右轻拖尾羽，随时停在喜欢的角度。也可轻点「一键展屏」读祝福。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-balloon',name:'乘风寄愿',play:'把主气球轻轻往上拖，让它带着生日祝福升空；也可以点按钮升空。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-fireflies',name:'萤火小径',play:'点选萤火虫，借四点微光点亮纸灯，再读写给你的祝福。'});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:35,id:'paper-flower-press',name:'花笺拓印',play:'轻擦描图纸，留下一朵朵植物印迹；也可点「拓印一朵」。'});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;
-  const listedTemplates=TEMPLATES.filter(t=>!wheels.includes(t.id));
+  const numberOf=t=>t.sku??(TEMPLATES.indexOf(t)+1);
+  const listedTemplates=TEMPLATES.filter(t=>!wheels.includes(t.id)).sort((a,b)=>numberOf(a)-numberOf(b));
   const $ = id => document.getElementById(id);
   let frame = null, pending = null, revealTimer = 0;   // frame：正在显示的预览；pending：在后面悄悄加载的下一张
   const target = () => pending || frame;
@@ -315,7 +317,7 @@
     for (const t of listedTemplates){
       const b = document.createElement('button');
       b.className = 'tpl' + (t === tpl ? ' on' : '') + (links[t.id] ? ' done' : '');
-      b.innerHTML = `<i>${String(TEMPLATES.indexOf(t) + 1).padStart(2, '0')}</i>`; b.append(t.name);
+      b.innerHTML = `<i>${String(numberOf(t)).padStart(2, '0')}</i>`; b.append(t.name);
       if (links[t.id]) b.title = '已经生成过链接';
       b.onclick = () => { if (t !== tpl) choose(t); };
       $('tpls').append(b);
