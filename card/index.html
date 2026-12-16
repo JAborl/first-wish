@@ -235,6 +235,7 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:44,id:'paper-new-chapter-reference',name:'书页新章',play:'拖动看看两本纸书的书脊、书签和雏菊。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:45,id:"paper-coffee-reference",name:"一杯暖意",play:"轻点咖啡杯看三缕纸蒸汽轻摆，或拖动查看杯口格栅与侧面的杯把。"});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:47,id:"paper-camping-reference",name:"林间营地",play:"点营火让原有纸焰轻摆，也可拖动看帐篷的交错纸片与深绿罗盘封面。"});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:46,id:"paper-lighthouse-reference",name:"海岸灯塔",play:"拖动看纸崖和灯塔侧面，点亮灯塔看一阵微光，也可以单独查看海洋图案封面。"});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;
