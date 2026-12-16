@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ede9de">
+<title>林间营地 · 折叠版</title>
+<link rel="stylesheet" href="./camp.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./camp.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A CAMPSITE IN THE WOODS · 50</p>
+    <h1>林间营地 <small>折叠版</small></h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-revision="lp10188-camp-fold" data-renderer="canvas2d" data-view="cover" data-state="closed" data-motion="still" data-fold="0" data-paper-angle="0.00" data-fire="still">
+    <div class="scene">
+      <canvas id="camp" role="img" aria-label="无文字的深绿色纸卡封面，印有罗盘。"></canvas>
+      <button type="button" id="inspect" aria-controls="camp message" aria-pressed="false" aria-label="深绿罗盘封面，轻点或按回车打开。"></button>
+    </div>
+    <figcaption id="guide">轻点深绿罗盘封面，看营地立起。</figcaption>
+  </figure>
+  <footer>
+    <section id="message" class="postcard" aria-hidden="true" inert aria-label="营地留言">
+      <p class="postmark">营地留言 · 写给你</p>
+      <p id="note">愿你有勇气去远方，也有一处温暖的营地可以回来。</p>
+      <p id="signature"> </p>
+      <svg class="stamp" viewBox="0 0 44 45" aria-hidden="true">
+        <path d="M5 34L21 9L39 34ZM21 9V34M21 34L28 23L33 34M6 38H38" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+    </section>
+    <p class="credit">设计参考：<a href="https://www.lovepop.com/products/camping-trip-pop-up-card-2" target="_blank" rel="noopener noreferrer">Lovepop 实物图</a></p>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>
