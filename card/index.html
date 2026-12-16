@@ -240,6 +240,7 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:55,id:"paper-too-many-candles",name:"烛光蛋糕 · Cake Time",play:"点墨绿封面打开：蛋糕随纸页撑起来，烛火渐亮。再点卡面合上。"});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:50,id:"paper-camping-fold",name:"林间营地 · 折叠版",play:"点封面打开，帐篷、营火和三把纸椅随纸页立起。再点卡面合上。"});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:49,id:"paper-new-chapter-motion",name:"书页新章 · 花语版",play:"翻看雏菊书封。点书上的花束，纸花轻轻摇动，再回到原位。"});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:51,id:"paper-monarch-motion",name:"帝王蝶 · 轻翼版",play:"点奶油色封面展开，帝王蝶随纸页立起，纸翼轻拍一下。再点合上。"});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;

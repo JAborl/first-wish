@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f0ea">
+<title>帝王蝶 · 轻翼版 | 生日贺卡</title>
+<link rel="stylesheet" href="./monarch.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./monarch.js"></script>
+</head>
+<body>
+<main>
+ <header>
+  <p class="eyebrow">THE MONARCH · PAPER WINGS</p>
+  <h1 id="to">生日快乐</h1>
+ </header>
+ <div id="stage" data-renderer="canvas-paper-3d" data-state="cover" data-motion="still" data-flight="still" data-fold="0" data-angle="0">
+  <canvas id="model" role="img" aria-label="紫色镂花纸缘包住金橙色翼片，帝王蝶从紫蓝牡丹纸卡的中折缝立起。">金橙帝王蝶纸雕</canvas>
+  <div id="optic" title="轻点卡面开合，展开后也可左右拖动" role="button" tabindex="0" aria-label="贺卡封面，轻点或按回车展开" aria-pressed="false"></div>
+ </div>
+ <footer>
+  <p class="hint" id="hint">轻点卡面，展开纸雕。</p>
+  <p id="note" aria-live="polite"></p>
+  <p id="signature"></p>
+  <p id="status" class="sr-only" role="status"></p>
+ </footer>
+</main>
+</body>
+</html>
