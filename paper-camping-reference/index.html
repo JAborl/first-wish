@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ede9de">
+<title>林间营地 · 生日贺卡</title>
+<link rel="stylesheet" href="./camp.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./camp.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A CAMPSITE IN THE WOODS <span>·</span> 47</p>
+    <h1>林间营地</h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-renderer="canvas2d" data-view="interior" data-yaw="-0.39" data-elevation="0.53" data-fire="still">
+    <canvas id="camp" role="img" aria-label="纸艺贺卡，浅薄荷色林地上架着珊瑚色帐篷，金色营火旁有三把蓝紫色椅子"></canvas>
+    <figcaption id="guide">拖动画面换个角度，或点按钮查看封面。</figcaption>
+  </figure>
+  <footer>
+    <section class="postcard" aria-label="书签留言">
+      <p class="postmark">营地留言 · 写给你</p>
+      <p id="note"></p>
+      <p id="signature"></p>
+      <svg class="stamp" viewBox="0 0 44 45" aria-hidden="true">
+        <path d="M5 34L21 9L39 34ZM21 9V34M21 34L28 23L33 34M6 38H38" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+    </section>
+    <div class="actions"><button type="button" id="view"><span id="cta">看封面</span></button><button type="button" id="fire">看营火微动</button><button type="button" id="reset" hidden>回正</button></div>
+    <p class="credit">设计参考：<a href="https://www.lovepop.com/products/camping-trip-pop-up-card-2" target="_blank" rel="noopener noreferrer">Lovepop 官方实物图</a></p>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>
