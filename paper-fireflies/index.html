@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d242b">
+<title>萤火小径 · 生日贺卡</title>
+<link rel="stylesheet" href="./lantern.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./lantern.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow"><span aria-hidden="true"></span> HAPPY BIRTHDAY <span aria-hidden="true"></span></div>
+    <h1 id="to">生日快乐</h1>
+  </header>
+  <div id="stage" data-renderer="canvas2d" data-state="ready" data-motion="still" data-lights="0">
+    <canvas id="garden" role="img" aria-label="暮色纸雕花园，小径深处有一盏琥珀色灯笼，四只萤火虫在草木间发光。">萤火小径的纸雕花园</canvas>
+    <div id="insects" role="group" aria-label="四只萤火虫"></div>
+  </div>
+  <footer>
+    <div id="counter" role="progressbar" aria-label="已点亮的萤火" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="点亮 0 / 4">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </div>
+    <p id="note" aria-live="polite">点亮四只萤火，看看灯下的祝福。</p>
+    <p id="signature"></p>
+    <button type="button" id="gather" aria-controls="note">
+      <svg viewBox="0 0 26 23" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+        <path d="M4 11.5C9.8 10.5 11.2 8.8 12.5 3c1.2 5.8 2.7 7.5 8.5 8.5-5.8 1.1-7.3 2.6-8.5 8.5C11.2 14.1 9.8 12.6 4 11.5Z"/>
+        <path d="M20.8 2v5.4M18.1 4.7h5.4"/>
+      </svg>
+      <span>借一点光</span>
+    </button>
+  </footer>
+</main>
+</body>
+</html>
