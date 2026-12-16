@@ -218,6 +218,8 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris'),id:'ferris-anniversary',name:'鎏金年轮 · 白金纸雕',play:'轻点开合，白金摩天轮随纸页立起并慢转。拖动可换视角，所选照片会进入吊舱。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-sailship',name:'白金帆船',play:'轻点开合，三桅船随纸页立起。点「起风」看风帆轻动，拖动可换视角。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'starry-swing',name:'星月秋千',play:'轻点开合，月牙和云层随纸页立起。秋千轻摆，拖动可换视角。'});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-life-tree',name:'岁岁生花',play:'轻点或划过枝条，让纸花一枝枝绽放；也可用按钮点亮一枝。'});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-peacock',name:'孔雀展屏',play:'左右轻拖尾羽，随时停在喜欢的角度。也可轻点「一键展屏」读祝福。'});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;

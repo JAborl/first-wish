@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eee2">
+<title>岁岁生花 · 生日贺卡</title>
+<link rel="stylesheet" href="./grove.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./grove.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="edition">A LIFE IN BLOOM <span>·</span> 30</p>
+    <h1>岁岁生花</h1>
+    <p id="to"></p>
+  </header>
+  <figure id="stage" data-renderer="canvas2d" data-bloom="0" data-state="ready">
+    <canvas id="tree" role="img" aria-label="一棵由金色与象牙白纸枝叠成的生命之树"></canvas>
+    <figcaption><span></span> 生命之树 <span></span></figcaption>
+  </figure>
+  <footer>
+    <p id="note"></p>
+    <p id="signature"></p>
+    <button type="button" id="bloom"><span aria-hidden="true" class="mark">✧</span><span id="cta">点亮一枝</span></button>
+    <p id="hint">轻点或沿枝轻扫，让花循着指尖开。</p>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span id="progress"></span></div>
+    <span id="announce" class="sr-only" role="status" aria-live="polite"></span>
+  </footer>
+</main>
+</body>
+</html>

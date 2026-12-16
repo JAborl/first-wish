@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6eb">
+<title>孔雀展屏 · 生日贺卡</title>
+<link rel="stylesheet" href="./plume.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./plume.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">HAPPY BIRTHDAY</div>
+    <h1 id="to"></h1>
+    <svg viewBox="0 0 144 23" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M1 15H53m38 0h52M72 20C66 13 66 7 72 2c6 5 6 11 0 18Zm0 0C63 17 59 14 59 8c6 0 10 4 13 12Zm0 0c9-3 13-6 13-12-6 0-10 4-13 12Z"/>
+      <circle cx="53" cy="15" r="1.7" fill="currentColor"/><circle cx="91" cy="15" r="1.7" fill="currentColor"/>
+    </svg>
+  </header>
+  <div id="stage" data-renderer="canvas2d" data-state="ready" data-motion="still">
+    <canvas id="paper" role="slider" aria-label="拖动尾羽，展开雀屏" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="horizontal" tabindex="0">左右拖动尾羽或点击下方按钮，为孔雀开屏。</canvas>
+  </div>
+  <footer>
+    <p id="note" aria-live="polite"></p>
+    <p id="signature"></p>
+    <button type="button" id="fan" aria-controls="paper">
+      <svg viewBox="0 0 28 23" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+       <path d="M14 21C10 13 9 7 14 2c5 5 4 11 0 19Zm0 0C7 17 4 14 4 8c6 0 8 5 10 13Zm0 0c7-4 10-7 10-13-6 0-8 5-10 13Z"/>
+      </svg>
+      <span>一键展屏</span>
+    </button>
+  </footer>
+</main>
+</body>
+</html>
