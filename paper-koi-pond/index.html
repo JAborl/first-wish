@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#edf0e9">
+  <title>纸荷游鲤 · 生日贺卡</title>
+  <link rel="stylesheet" href="./pond.css">
+  <script defer src="/lib/card-crypto.js"></script>
+  <script defer src="/lib/card-host.js"></script>
+  <script defer src="./pond.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="overline">L O T U S &nbsp; P O N D &nbsp; · &nbsp; 夏 日 小 池</p>
+    <h1 id="to"></h1>
+    <div class="crests" aria-hidden="true"><span></span><svg width="25" height="17" viewBox="0 0 28 18" fill="none"><path d="M14 15C6 12 8 6 14 1c6 5 8 11 0 14Zm0 0C4 17 .5 11 1.5 6 7 6 11 9 14 15Zm0 0c10 2 13.5-4 12.5-9C21 6 17 9 14 15Z" stroke="currentColor" stroke-width=".9"/></svg><span></span></div>
+  </header>
+  <div id="stage" data-state="still" data-ripples="0">
+    <svg id="scene" viewBox="49 23 666 486" aria-label="纸雕荷塘与两尾锦鲤"></svg>
+  </div>
+  <footer>
+    <p id="note"></p>
+    <p id="signature"></p>
+    <div class="actions"><button id="summon" type="button"><svg width="22" height="15" viewBox="0 0 24 16" fill="none" aria-hidden="true"><ellipse cx="12" cy="8" rx="10.5" ry="6.4" stroke="currentColor"/><ellipse cx="12" cy="8" rx="6.5" ry="3.7" stroke="currentColor"/><ellipse cx="12" cy="8" rx="2" ry="1.1" fill="currentColor"/></svg>让锦鲤游来</button></div>
+    <p id="hint">轻点池面，或指尖划过水纹</p>
+    <span id="notice" class="sr" aria-live="polite" aria-atomic="true"></span>
+  </footer>
+</main>
+</body>
+</html>
