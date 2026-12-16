@@ -244,6 +244,7 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:58,id:"paper-new-chapter-fold",name:"书页新章 · 折叠版",play:"点雏菊封面打开，双书和花瓶随纸页撑起来。点雏菊看它轻晃，点内页可以合回。"});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:54,id:"paper-lighthouse-relief",name:"海岸灯塔 · 深雕折叠版",play:"直接点卡面打开，灯塔随书脊立起并渐亮。再点卡面合拢，拖动可看山崖的前后层次。"});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:59,id:"paper-coffee-fold",name:"一杯暖意 · 折叠版",play:"点白杯碟图案封面打开，纸咖啡杯随折线撑起，蒸汽轻摆；再点合回。"});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:60,id:"paper-hummingbird-fold",name:"蜂鸟花信 · 折叠版",play:"点薄荷封面打开，蜂鸟跟着纸页立起并轻拍翅膀。再点卡面合拢。"});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;
