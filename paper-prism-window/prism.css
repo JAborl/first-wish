@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{--ink:#383b2d;--soft:#76694f;--line:#bda579;--serif:Georgia,"Times New Roman","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif}
+html,body{margin:0;width:100%;height:100%;background:#f1ede4;color:var(--ink);font-family:var(--serif)}
+body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#fffef7 0%,#f7f3e9 50%,#ebe6d9 100%);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+main{width:100%;height:100%;height:100dvh;max-width:1048px;max-height:960px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;padding:max(9px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+p,h1{margin:0;overflow-wrap:anywhere}
+header{padding-top:clamp(2px,1.8vh,23px)}
+.upper{color:#785d38;font:clamp(9px,1.5vmin,12px)/1.4 Georgia,"Songti SC",serif;letter-spacing:.16em}
+h1{font-size:clamp(20px,4.3vmin,37px);font-weight:500;letter-spacing:.057em;line-height:1.38;margin:.32em auto .15em;max-width:96%;text-wrap:balance}
+.arm{display:flex;align-items:center;gap:7px;justify-content:center;color:#977941;font-size:14px;height:18px}
+.arm:before,.arm:after{content:"";display:block;height:1px;width:35px;background:linear-gradient(90deg,#bca26700,#ae8c50)}
+.arm:after{transform:scaleX(-1)}
+#stage{position:relative;min-width:0;min-height:0;touch-action:none}
+#scene{touch-action:none;position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;user-select:none}
+#prism-grip{cursor:grab;touch-action:none;outline:none}
+#stage[data-state="dragging"] #prism-grip{cursor:grabbing}
+#scene #focusring{opacity:0}
+#prism-grip:focus-visible + #focusring{opacity:1}
+footer{position:relative;padding:0 4% clamp(2px,1vh,10px)}
+#note{margin:auto;max-width:31em;font-size:clamp(15px,3.1vmin,24px);line-height:1.6;letter-spacing:.055em;text-wrap:balance;white-space:pre-line;max-height:5lh;overflow-y:auto;overscroll-behavior:contain}
+#signature{font-size:clamp(13px,2.55vmin,19px);letter-spacing:.076em;line-height:1.42;color:#695936;margin:.24em auto .54em}
+#signature:empty{margin-bottom:.35em}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px;font:13px/1.2 system-ui,sans-serif;min-height:40px;color:#514e40}
+button{cursor:pointer;background:#fffdf29b;color:#54503d;border:1px solid #ab9165c9;border-radius:20px;min-height:36px;min-width:42px;font:inherit;padding:7px 12px;touch-action:manipulation;white-space:nowrap}
+button span{font-size:1.03em;margin-left:.21em}
+button:focus-visible,#note:focus-visible{outline:2px solid #97703a;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+#reset{border:none;background:none;padding-inline:4px}
+.readout{display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:58px;font-family:var(--serif);color:#5f5137;letter-spacing:.065em}
+#swatch{width:12px;height:12px;border-radius:100%;border:1px solid #59452b42;background:#c99549}
+#hint{font:11px/1.5 system-ui,sans-serif;color:#726850;letter-spacing:.04em;margin:.32em auto 0}
+.cu-notice{position:fixed;z-index:5;bottom:13px;left:50%;width:min(420px,90%);transform:translateX(-50%);padding:12px;background:#fffdf3;color:#594932;border:1px solid #bba170;text-align:center}
+@media(max-aspect-ratio:4/5){main{max-height:calc(93vw + 214px)}main:has(#note.long){max-height:calc(93vw + 265px)}#note.long{max-height:7lh}}
+@media(max-height:560px){main{padding-block:7px}header{padding-top:2px}h1{font-size:18px}.arm{height:13px}footer{padding-bottom:0}#note{font-size:15px;line-height:1.5}#signature{font-size:13px;margin-bottom:.35em}.actions{min-height:36px}button{min-height:32px}#hint{margin-top:.19em}}
+@media(max-height:440px) and (min-aspect-ratio:13/10){main{grid-template-columns:55% 45%;grid-template-rows:1fr 1fr}header{align-self:end;padding-bottom:7px}#stage{grid-column:1;grid-row:1/span 2}footer{align-self:start;padding-top:7px}#note{font-size:14px;line-height:1.5}#signature{margin-bottom:.6em}}
+@media(max-height:340px){#note{max-height:3lh}}
+@media(max-width:335px){.upper{letter-spacing:.08em}.actions{gap:8px}.readout{min-width:49px}.actions button{font-size:12px}}

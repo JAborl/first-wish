@@ -224,6 +224,7 @@
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),id:'paper-fireflies',name:'萤火小径',play:'点选萤火虫，借四点微光点亮纸灯，再读写给你的祝福。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:34,id:'paper-tidal-shells',name:'潮汐拾贝',play:'沿海岸拖动潮水，退潮后拾起纸贝，读写给你的祝福。'});
   TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:35,id:'paper-flower-press',name:'花笺拓印',play:'轻擦描图纸，留下一朵朵植物印迹；也可点「拓印一朵」。'});
+  TEMPLATES.push({...TEMPLATES.find(t=>t.id==='ferris-v6'),sku:36,id:'paper-prism-window',name:'花窗流光',play:'拖动花窗外环，让彩光在信纸上变换；也可以点「换一道光」。'});
   // Retired products retain legacy recipient routes and never shift the displayed SKU numbers.
   const silentCards=new Set(['ferris-v5','ferris-v6','ferris-canvas','ferris-anniversary','paper-sailship','starry-swing']);
   const previewUrl=id=>`/${id}/?preview${silentCards.has(id)?'&rev=silent1':''}`;
