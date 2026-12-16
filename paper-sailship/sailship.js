@@ -1,5 +1,5 @@
 // #28 · 白金帆船. Hand-drawn procedural paper, without scanned art or external fonts.
-import {createMotionMusic} from '/lib/motion-music.js?v=1';
+import {createMotionMusic} from '/lib/motion-music.js?v=silent1';
 
 const $=id=>document.getElementById(id);
 const {PI,abs,cos,sin,hypot,min,max,atan2}=Math,TAU=PI*2;

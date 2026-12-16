@@ -1,4 +1,4 @@
-import { createMotionMusic } from '/lib/motion-music.js?v=1';
+import { createMotionMusic } from '/lib/motion-music.js?v=silent1';
 
 const $=id=>document.getElementById(id), {PI:pi,sin,cos}=Math,tau=pi*2;
 const canvas=$('paper'),stage=$('stage'),ctx=canvas.getContext('2d',{alpha:true});

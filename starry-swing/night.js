@@ -1,5 +1,5 @@
 // 29 · 星月秋千. All paper, ornaments and silhouettes are drawn locally.
-import {createMotionMusic} from '/lib/motion-music.js?v=1';
+import {createMotionMusic} from '/lib/motion-music.js?v=silent1';
 const $=id=>document.getElementById(id), main=$('stage'), paper=$('paper'), ctx=paper.getContext('2d');
 const music=createMotionMusic(main,$('music')), quiet=matchMedia('(prefers-reduced-motion: reduce)');
 const {PI,sin,cos,abs,hypot,min,max}=Math, TAU=PI*2, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

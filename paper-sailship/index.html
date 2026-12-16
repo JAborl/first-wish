@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="./sailship.css">
 <script defer src="/lib/card-crypto.js"></script>
 <script defer src="/lib/card-host.js"></script>
-<script type="module" src="./sailship.js"></script>
+<script type="module" src="./sailship.js?v=silent1"></script>
 </head>
 <body>
 <main>
@@ -17,7 +17,7 @@
     <h1 id="to"></h1>
     <div class="ornament" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 1v22M1 12h22M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" stroke="currentColor" stroke-width="1.15"/><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width=".6"/></svg><span></span></div>
     <button id="reset" type="button" title="回正视角" aria-label="回正视角" hidden>回正</button>
-    <button id="music" type="button" title="静音" aria-label="静音" aria-pressed="false">静音</button>
+    <button id="music" type="button" title="静音" aria-label="静音" aria-pressed="false" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button>
   </header>
   <div id="stage" data-state="closed" data-renderer="canvas2d">
     <canvas id="paper" role="button" aria-expanded="false" tabindex="0" aria-label="展开贺卡"></canvas>

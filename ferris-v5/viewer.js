@@ -1,4 +1,4 @@
-import { createMotionMusic } from '/lib/motion-music.js?v=1';
+import { createMotionMusic } from '/lib/motion-music.js?v=silent1';
 import { readFerrisGLB, makeOrbit } from './model.js';
 
 const el=id=>document.getElementById(id);

@@ -1,4 +1,4 @@
-import { createMotionMusic } from '/lib/motion-music.js?v=1';
+import { createMotionMusic } from '/lib/motion-music.js?v=silent1';
 // Reader for the intentionally narrow subset emitted by the Blender paper-card exports:
 // one embedded buffer, indexed or non-indexed triangles, solid PBR, skinning, linear TRS.
 function readFerrisGLB(T,bytes){

@@ -1,5 +1,5 @@
 // 27 · 鎏金年轮. Original procedural paper cutwork; no catalogue scans or external assets.
-import { createMotionMusic } from '/lib/motion-music.js?v=1';
+import { createMotionMusic } from '/lib/motion-music.js?v=silent1';
 
 const $ = id => document.getElementById(id);
 const {PI,sin,cos,abs,min,max,atan2,hypot} = Math, TAU = 2 * PI;
