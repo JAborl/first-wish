@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141732">
+<title>星月秋千 · 生日贺卡</title>
+<link rel="stylesheet" href="./night.css">
+<script defer src="/lib/card-crypto.js"></script>
+<script defer src="/lib/card-host.js"></script>
+<script type="module" src="./night.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <button type="button" id="reset" hidden>回正</button>
+    <button type="button" id="music" aria-pressed="false">静音</button>
+    <div class="eyebrow">A BIRTHDAY WISH</div>
+    <h1 id="to"></h1>
+    <svg viewBox="0 0 126 20" aria-hidden="true" fill="none" stroke="currentColor">
+      <path d="M4 10H49 M77 10H122 M63 1Q64 9 72 10Q64 11 63 19Q62 11 54 10Q62 9 63 1Z"/>
+      <circle cx="44" cy="10" r="1.5" fill="currentColor"/><circle cx="82" cy="10" r="1.5" fill="currentColor"/>
+    </svg>
+  </header>
+  <div id="stage" data-renderer="canvas2d" data-state="closed">
+    <canvas id="paper" role="button" aria-label="打开贺卡" aria-expanded="false" tabindex="0"></canvas>
+  </div>
+  <footer>
+    <p id="note" aria-live="polite"></p>
+    <p id="signature"></p>
+    <p id="tip">轻点展开</p>
+  </footer>
+</main>
+</body>
+</html>
